@@ -634,3 +634,444 @@ describe('Karyawan dan penggajian', () => {
     assert.equal(active.find((e) => e.name === 'Rani').payroll_count, 2);
   });
 });
+
+// ---------------------------------------------------------------------------------------------
+// Keterkaitan antar fitur: harga bahan, resep, pesanan, produksi, stok, omzet, gaji, dan dasbor.
+// Semua angka di bawah dihitung tangan dari data uji, bukan disalin dari hasil API.
+// ---------------------------------------------------------------------------------------------
+describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
+  let adminToken2;
+  let tepung;
+  let mentega;
+  let telur;
+  let vanili;
+  let k1;
+  let k2;
+  let k3;
+  let s8;
+  let o1;
+  let o2;
+  let o3;
+  let o4;
+
+  const asToken = async (tok, method, path, body) => {
+    const saved = token;
+    token = tok;
+    try {
+      return await api(method, path, body);
+    } finally {
+      token = saved;
+    }
+  };
+  const mkIng = async (body) => (await api('POST', '/api/ingredients', body)).body.data;
+  const buy = (id, body) => api('POST', `/api/ingredients/${id}/movements`, { movement_type: 'masuk', ...body });
+  const ingredient = async (id) => (await api('GET', '/api/ingredients')).body.data.find((x) => x.id === id);
+  const stockOf = async (id) => (await ingredient(id)).stock;
+  const productRow = async (id) => (await api('GET', '/api/products')).body.data.find((p) => p.id === id);
+  const setRecipe = (id, items) => api('PUT', `/api/products/${id}/recipe`, { items });
+  const revenue = async (from, to) => (await api('GET', `/api/revenue?from=${from}&to=${to}`)).body.data;
+  const recap = async (date) => (await api('GET', `/api/production?date=${date}`)).body.data;
+  const need = (data, id) => data.needs.ingredients.find((i) => i.ingredient_id === id);
+  const sum = (arr, key) => arr.reduce((s, x) => s + x[key], 0);
+
+  before(async () => {
+    await db.query(`INSERT INTO users (username, name, role, password_hash) VALUES ('admin2', 'Admin Dua', 'admin', $1)`, [await bcrypt.hash('rahasia-admin2', 4)]);
+    adminToken2 = (await api('POST', '/api/auth/login', { username: 'admin2', password: 'rahasia-admin2' }, { auth: false })).body.token;
+  });
+
+  it('harga bahan diisi manual atau otomatis dari pembelian, dan input yang salah ditolak', async () => {
+    tepung = await mkIng({ name: 'Tepung K', unit: 'kg', initial_stock: 2 });
+    assert.equal(tepung.unit_cost, null);
+    assert.equal(tepung.stock_value, null);
+    const bought = await buy(tepung.id, { quantity: 10, total_cost: 140_000, occurred_on: '2026-12-10' });
+    assert.equal(bought.status, 201);
+    assert.equal(bought.body.data.unit_cost, 14_000);
+    assert.equal(bought.body.data.stock, 12);
+    assert.equal(bought.body.data.stock_value, 168_000);
+    assert.equal(bought.body.data.last_purchase_on, '2026-12-10');
+
+    mentega = await mkIng({ name: 'Mentega K', unit: 'kg', initial_stock: 1, unit_cost: 100_000 });
+    assert.equal(mentega.unit_cost, 100_000);
+    telur = await mkIng({ name: 'Telur K', unit: 'butir' });
+    assert.equal((await buy(telur.id, { quantity: 30, total_cost: 75_000 })).body.data.unit_cost, 2_500);
+    vanili = await mkIng({ name: 'Vanili K', unit: 'kg', initial_stock: 0.5 });
+    assert.equal(vanili.unit_cost, null);
+
+    const path = `/api/ingredients/${tepung.id}/movements`;
+    const bad = (body) => api('POST', path, body);
+    assert.equal((await bad({ movement_type: 'digunakan', quantity: 1, total_cost: 5000 })).status, 400, 'harga hanya untuk bahan masuk');
+    assert.equal((await bad({ movement_type: 'masuk', quantity: 1, total_cost: 1000.5 })).status, 400);
+    assert.equal((await bad({ movement_type: 'masuk', quantity: 1, total_cost: 0 })).status, 400);
+    assert.equal((await bad({ movement_type: 'masuk', quantity: 1, total_cost: -5 })).status, 400);
+    assert.equal((await bad({ movement_type: 'masuk', quantity: 1000, total_cost: 1 })).status, 400, 'harga per satuan di bawah Rp0,01');
+    assert.equal((await api('POST', '/api/ingredients', { name: 'Bahan salah', unit: 'kg', unit_cost: -1 })).status, 400);
+    assert.equal((await api('POST', '/api/ingredients', { name: 'Bahan salah', unit: 'kg', unit_cost: 1.234 })).status, 400);
+    assert.equal(await stockOf(tepung.id), 12, 'penolakan tidak mengubah stok');
+  });
+
+  it('pembelian bertanggal lama tidak menimpa harga terbaru, dan koreksi harga mengikuti pembelian terbaru', async () => {
+    const gula = await mkIng({ name: 'Gula K', unit: 'kg' });
+    const path = `/api/ingredients/${gula.id}/movements`;
+    await buy(gula.id, { quantity: 10, total_cost: 100_000, occurred_on: '2026-12-01' });
+    const b = await buy(gula.id, { quantity: 10, total_cost: 120_000, occurred_on: '2026-12-05' });
+    assert.equal(b.body.data.unit_cost, 12_000);
+    const old = await buy(gula.id, { quantity: 10, total_cost: 90_000, occurred_on: '2026-11-20' });
+    assert.equal(old.body.data.unit_cost, 12_000, 'struk lama tidak menimpa harga terkini');
+    const noUpdate = await buy(gula.id, { quantity: 10, total_cost: 200_000, occurred_on: '2026-11-25', update_price: false });
+    assert.equal(noUpdate.body.data.unit_cost, 12_000);
+
+    const history = (await api('GET', path)).body.data;
+    const at = (d) => history.find((m) => m.occurred_on === d);
+    assert.equal(at('2026-12-05').unit_cost, 12_000);
+    assert.equal(at('2026-12-05').total_cost, 120_000);
+
+    const fixed = await api('PATCH', `${path}/${at('2026-12-05').id}`, { total_cost: 130_000 });
+    assert.equal(fixed.status, 200);
+    assert.equal(fixed.body.data.unit_cost, 13_000);
+    assert.equal(fixed.body.data.stock, 40, 'koreksi harga tidak mengubah jumlah stok');
+    const cleared = await api('PATCH', `${path}/${at('2026-12-05').id}`, { total_cost: null });
+    assert.equal(cleared.body.data.unit_cost, 10_000, 'kembali ke pembelian berharga terbaru yang tersisa (1 Des)');
+
+    await api('POST', path, { movement_type: 'keluar', quantity: 1 });
+    const keluar = (await api('GET', path)).body.data.find((m) => m.movement_type === 'keluar');
+    assert.equal((await api('PATCH', `${path}/${keluar.id}`, { total_cost: 1000 })).body.error.code, 'NOT_A_PURCHASE');
+    assert.equal((await api('PATCH', `${path}/999999`, { total_cost: 1000 })).status, 404);
+    assert.equal((await api('PATCH', `${path}/${at('2026-12-01').id}`, { total_cost: 0 })).status, 400);
+  });
+
+  it('biaya bahan dan margin produk dihitung dari resep x harga bahan', async () => {
+    k1 = await mkProduct('Roti K1', 20_000);
+    k2 = await mkProduct('Roti K2', 30_000);
+    k3 = await mkProduct('Roti K3', 25_000);
+    assert.equal(k1.cost_reason, 'tanpa_resep');
+    assert.equal(k1.margin, null);
+
+    const r1 = await setRecipe(k1.id, [
+      { ingredient_id: tepung.id, quantity: 0.2 },
+      { ingredient_id: mentega.id, quantity: 0.05 },
+      { ingredient_id: telur.id, quantity: 1 },
+    ]);
+    assert.equal(r1.status, 200);
+    // 0,2 x 14.000 = 2.800; 0,05 x 100.000 = 5.000; 1 x 2.500 = 2.500
+    assert.equal(r1.body.data.lines.reduce((s, l) => s + l.line_cost, 0), 10_300);
+    const row = await productRow(k1.id);
+    assert.equal(row.material_cost, 10_300);
+    assert.equal(row.margin, 9_700);
+    assert.equal(row.margin_pct, 48.5);
+    assert.equal(row.cost_complete, true);
+    assert.equal(row.recipe_count, 3);
+    assert.equal((await ingredient(tepung.id)).recipe_count, 1);
+
+    // Bahan tanpa harga membuat biaya produk ditandai belum lengkap, bukan dianggap gratis.
+    assert.equal((await setRecipe(k3.id, [{ ingredient_id: tepung.id, quantity: 0.1 }, { ingredient_id: vanili.id, quantity: 0.01 }])).status, 200);
+    const partial = await productRow(k3.id);
+    assert.equal(partial.material_cost, 1_400);
+    assert.equal(partial.cost_reason, 'bahan_tanpa_harga');
+    assert.equal(partial.unpriced_count, 1);
+    assert.equal(partial.cost_complete, false);
+    assert.equal(partial.margin, null);
+    assert.equal(partial.margin_pct, null);
+  });
+
+  it('resep menolak data salah dan bisa dikosongkan', async () => {
+    const scratch = await mkProduct('Roti K Coba', 10_000);
+    const dup = await setRecipe(scratch.id, [{ ingredient_id: tepung.id, quantity: 1 }, { ingredient_id: tepung.id, quantity: 2 }]);
+    assert.equal(dup.status, 400);
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: tepung.id, quantity: 0 }])).status, 400);
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: tepung.id, quantity: -1 }])).status, 400);
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: tepung.id, quantity: 0.00001 }])).status, 400, 'maksimal 4 angka di belakang koma');
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: 999_999, quantity: 1 }])).body.error.code, 'INGREDIENT_NOT_FOUND');
+    assert.equal((await api('PUT', `/api/products/${scratch.id}/recipe`, {})).status, 400);
+    assert.equal((await setRecipe(999_999, [])).status, 404);
+
+    const off = await mkIng({ name: 'Bahan K Mati', unit: 'kg' });
+    await api('PUT', `/api/ingredients/${off.id}`, { is_active: false });
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: off.id, quantity: 1 }])).body.error.code, 'INGREDIENT_INACTIVE');
+
+    assert.equal((await setRecipe(scratch.id, [{ ingredient_id: tepung.id, quantity: 0.0125 }])).status, 200);
+    assert.equal((await productRow(scratch.id)).recipe_count, 1);
+    assert.equal((await setRecipe(scratch.id, [])).status, 200);
+    assert.equal((await productRow(scratch.id)).recipe_count, 0);
+    assert.equal((await ingredient(tepung.id)).recipe_count, 2, 'tinggal dipakai K1 dan K3; produk coba sudah lepas');
+  });
+
+  it('pesanan mengalir ke omzet, biaya bahan, dan laba kotor; produk tanpa resep ditandai belum lengkap', async () => {
+    s8 = await mkSchedule('2028-02-08', 200);
+    const confirmed = { status: 'terkonfirmasi' };
+    o1 = (await mkOrder(s8.id, [{ product_id: k1.id, quantity: 3 }, { product_id: k2.id, quantity: 2 }], confirmed)).body.data;
+    o2 = (await mkOrder(s8.id, [{ product_id: k1.id, quantity: 1 }])).body.data; // menunggu
+    o3 = (await mkOrder(s8.id, [{ product_id: k1.id, quantity: 4 }], confirmed)).body.data;
+    assert.equal((await api('POST', `/api/orders/${o3.id}/cancel`)).status, 200);
+    o4 = (await mkOrder(s8.id, [{ product_id: k3.id, quantity: 1 }], confirmed)).body.data;
+    assert.equal(o1.total_amount, 120_000);
+
+    const rev = await revenue('2028-02-01', '2028-02-29');
+    assert.equal(rev.estimated_revenue, 145_000, 'hanya pesanan terkonfirmasi yang tidak dibatalkan');
+    assert.equal(rev.material_cost, 3 * 10_300 + 1_400, 'K2 tanpa resep dihitung 0 tetapi ditandai');
+    assert.equal(rev.gross_profit, 145_000 - 32_300);
+    assert.equal(rev.cost_coverage.complete, false);
+    assert.equal(rev.cost_coverage.uncosted_revenue, 85_000);
+    assert.equal(rev.cost_coverage.uncosted_share_pct, 58.6);
+    const reasons = Object.fromEntries(rev.cost_coverage.incomplete_products.map((p) => [p.product_name, p.reason]));
+    assert.deepEqual(reasons, { 'Roti K2': 'tanpa_resep', 'Roti K3': 'bahan_tanpa_harga' });
+
+    const p1 = rev.by_product.find((p) => p.product_name === 'Roti K1');
+    assert.deepEqual([p1.quantity, p1.value, p1.material_cost, p1.gross_profit], [3, 60_000, 30_900, 29_100]);
+    const ord1 = rev.orders.find((o) => o.id === o1.id);
+    assert.deepEqual([ord1.total_amount, ord1.material_cost, ord1.cost_complete], [120_000, 30_900, false]);
+    assert.equal(rev.orders.some((o) => o.id === o2.id || o.id === o3.id), false, 'menunggu dan dibatalkan tidak dihitung');
+    // Setiap pemecahan harus menjumlah tepat ke total yang sama.
+    assert.equal(sum(rev.orders, 'material_cost'), rev.material_cost);
+    assert.equal(sum(rev.by_product, 'material_cost'), rev.material_cost);
+    assert.equal(sum(rev.by_date, 'material_cost'), rev.material_cost);
+    assert.equal(sum(rev.orders, 'total_amount'), rev.estimated_revenue);
+
+    // Melengkapi resep dan harga membuat semuanya lengkap.
+    assert.equal((await setRecipe(k2.id, [{ ingredient_id: tepung.id, quantity: 0.3 }])).status, 200);
+    assert.equal((await api('PUT', `/api/ingredients/${vanili.id}`, { unit_cost: 200_000 })).body.data.unit_cost, 200_000);
+    const full = await revenue('2028-02-01', '2028-02-29');
+    // K1 10.300 x 3 + K2 4.200 x 2 + K3 (1.400 + 2.000) x 1
+    assert.equal(full.material_cost, 30_900 + 8_400 + 3_400);
+    assert.equal(full.gross_profit, 145_000 - 42_700);
+    assert.equal(full.gross_margin_pct, 70.6);
+    assert.equal(full.cost_coverage.complete, true);
+    assert.equal(full.cost_coverage.uncosted_revenue, 0);
+    assert.deepEqual(full.cost_coverage.incomplete_products, []);
+  });
+
+  it('mengubah harga bahan langsung mengubah biaya di produk, omzet, dan rekap produksi, tanpa mengubah harga jual pesanan lama', async () => {
+    assert.equal((await api('PUT', `/api/ingredients/${tepung.id}`, { unit_cost: 15_000 })).body.data.unit_cost, 15_000);
+    assert.equal((await productRow(k1.id)).material_cost, 10_500);
+    assert.equal((await productRow(k2.id)).material_cost, 4_500);
+    assert.equal((await productRow(k3.id)).material_cost, 3_500);
+
+    const rev = await revenue('2028-02-01', '2028-02-29');
+    assert.equal(rev.estimated_revenue, 145_000, 'harga jual pesanan tidak ikut berubah');
+    assert.equal(rev.material_cost, 3 * 10_500 + 2 * 4_500 + 3_500);
+    assert.equal(rev.gross_profit, 145_000 - 44_000);
+
+    const day = await recap('2028-02-08');
+    // rekap produksi menghitung semua pesanan aktif (termasuk yang menunggu), tanpa yang dibatalkan: K1 x4, K2 x2, K3 x1
+    assert.equal(day.needs.material_cost, 4 * 10_500 + 2 * 4_500 + 3_500);
+    assert.equal(day.needs.cost_complete, true);
+    assert.equal(day.items.find((i) => i.product_name === 'Roti K1').quantity, 4);
+  });
+
+  it('rekap produksi menghitung kebutuhan bahan dari resep dan membandingkannya dengan stok', async () => {
+    const day = await recap('2028-02-08');
+    // tepung 4 x 0,2 + 2 x 0,3 + 1 x 0,1 = 1,5; mentega 4 x 0,05 = 0,2; telur 4 x 1 = 4; vanili 1 x 0,01 = 0,01
+    assert.equal(need(day, tepung.id).needed, 1.5);
+    assert.equal(need(day, mentega.id).needed, 0.2);
+    assert.equal(need(day, telur.id).needed, 4);
+    assert.equal(need(day, vanili.id).needed, 0.01);
+    assert.equal(need(day, tepung.id).stock, 12);
+    assert.equal(need(day, tepung.id).enough, true);
+    assert.equal(day.needs.has_pending_usage, true);
+    assert.equal(need(day, tepung.id).recorded, 0);
+  });
+
+  it('mencatat pemakaian bahan ke stok tepat satu kali, hanya selisihnya bila pesanan bertambah', async () => {
+    const first = await api('POST', '/api/production/consume', { date: '2028-02-08' });
+    assert.equal(first.status, 201);
+    assert.equal(first.body.data.recorded.length, 4);
+    assert.equal(await stockOf(tepung.id), 10.5);
+    assert.equal(await stockOf(mentega.id), 0.8);
+    assert.equal(await stockOf(telur.id), 26);
+    assert.equal(await stockOf(vanili.id), 0.49);
+    assert.equal(need(first.body.data.recap, tepung.id).recorded, 1.5);
+    assert.equal(first.body.data.recap.needs.has_pending_usage, false);
+
+    // ditekan lagi: tidak ada pengurangan ganda
+    const again = await api('POST', '/api/production/consume', { date: '2028-02-08' });
+    assert.equal(again.status, 409);
+    assert.equal(again.body.error.code, 'NOTHING_TO_RECORD');
+    assert.equal(await stockOf(tepung.id), 10.5);
+    assert.equal(await stockOf(telur.id), 26);
+
+    const history = (await api('GET', `/api/ingredients/${tepung.id}/movements`)).body.data.find((m) => m.schedule_id === s8.id);
+    assert.equal(history.movement_type, 'digunakan');
+    assert.equal(history.schedule_date, '2028-02-08');
+
+    // pesanan baru di tanggal yang sama: hanya tambahan yang dicatat (2 x K1 = tepung 0,4, mentega 0,1, telur 2)
+    const o5 = (await mkOrder(s8.id, [{ product_id: k1.id, quantity: 2 }], { status: 'terkonfirmasi' })).body.data;
+    const pending = await recap('2028-02-08');
+    assert.equal(need(pending, tepung.id).needed, 1.9);
+    assert.equal(need(pending, tepung.id).remaining_need, 0.4);
+    assert.equal(need(pending, telur.id).remaining_need, 2);
+    assert.equal((await api('POST', '/api/production/consume', { date: '2028-02-08' })).status, 201);
+    assert.equal(await stockOf(tepung.id), 10.1);
+    assert.equal(await stockOf(mentega.id), 0.7);
+    assert.equal(await stockOf(telur.id), 24);
+
+    // pesanan dibatalkan setelah dicatat: kebutuhan turun, selisih ditampilkan, stok tidak berubah diam-diam
+    assert.equal((await api('POST', `/api/orders/${o5.id}/cancel`)).status, 200);
+    const surplus = await recap('2028-02-08');
+    assert.equal(need(surplus, tepung.id).needed, 1.5);
+    assert.equal(need(surplus, tepung.id).surplus_recorded, 0.4);
+    assert.equal(need(surplus, tepung.id).remaining_need, 0);
+    assert.equal((await api('POST', '/api/production/consume', { date: '2028-02-08' })).body.error.code, 'NOTHING_TO_RECORD');
+    assert.equal(await stockOf(tepung.id), 10.1);
+  });
+
+  it('menolak pencatatan pemakaian bila stok kurang, tanpa mengubah stok bahan lain', async () => {
+    const s15 = await mkSchedule('2028-02-15', 100);
+    const besar = await mkProduct('Roti K Besar', 50_000);
+    const polos = await mkProduct('Roti K Polos', 10_000);
+    await setRecipe(besar.id, [{ ingredient_id: tepung.id, quantity: 20 }, { ingredient_id: mentega.id, quantity: 0.01 }]);
+    await mkOrder(s15.id, [{ product_id: besar.id, quantity: 1 }, { product_id: polos.id, quantity: 2 }], { status: 'terkonfirmasi' });
+
+    const day = await recap('2028-02-15');
+    assert.equal(need(day, tepung.id).enough, false);
+    assert.equal(need(day, tepung.id).shortage, 9.9);
+    assert.deepEqual(day.needs.incomplete_products.map((p) => [p.product_name, p.reason]), [['Roti K Polos', 'tanpa_resep']]);
+
+    const res = await api('POST', '/api/production/consume', { date: '2028-02-15' });
+    assert.equal(res.status, 409);
+    assert.equal(res.body.error.code, 'INSUFFICIENT_STOCK');
+    assert.equal(res.body.error.details.shortages[0].name, 'Tepung K');
+    assert.equal(await stockOf(tepung.id), 10.1);
+    assert.equal(await stockOf(mentega.id), 0.7, 'tidak ada pencatatan sebagian');
+
+    assert.equal((await api('POST', '/api/production/consume', { date: '2030-01-01' })).status, 404);
+    assert.equal((await api('POST', '/api/production/consume', { date: 'bukan-tanggal' })).status, 400);
+  });
+
+  it('total belanja bahan di omzet, daftar pembelian, dan dasbor memakai angka yang sama', async () => {
+    await buy(telur.id, { quantity: 5, occurred_on: '2026-12-10' }); // pembelian tanpa harga
+    const list = (await api('GET', '/api/ingredients/purchases?from=2026-12-01&to=2026-12-31')).body.data;
+    assert.equal(list.total, sum(list.items.filter((i) => i.total_cost != null), 'total_cost'));
+    assert.equal(list.count, list.items.length);
+    assert.ok(list.without_price_count >= 1);
+    assert.ok(list.items.some((i) => i.ingredient_name === 'Tepung K' && i.total_cost === 140_000 && i.unit_cost === 14_000));
+
+    const rev = await revenue('2026-12-01', '2026-12-31');
+    assert.deepEqual(rev.purchases, { total: list.total, count: list.count, without_price_count: list.without_price_count });
+    const dash = (await api('GET', '/api/dashboard')).body.data;
+    assert.equal(dash.month_revenue.purchases_total, list.total);
+    assert.equal((await api('GET', '/api/ingredients/purchases?from=2026-12-31&to=2026-12-01')).status, 400);
+  });
+
+  it('dasbor, omzet, dan halaman penggajian menampilkan laba yang sama untuk bulan yang sama', async () => {
+    const rev = await revenue('2026-12-01', '2026-12-31');
+    const dash = (await api('GET', '/api/dashboard')).body.data.month_revenue;
+    const pay = (await api('GET', '/api/payroll?period=2026-12')).body.data.summary;
+
+    assert.equal(rev.gross_profit, rev.estimated_revenue - rev.material_cost);
+    assert.equal(rev.net_profit, rev.gross_profit - rev.payroll.cost);
+    assert.equal(rev.payroll.cost, pay.total_net, 'bulan penuh memakai total slip apa adanya (draft dan dibayar)');
+    for (const key of ['estimated_revenue', 'material_cost', 'gross_profit', 'gross_margin_pct', 'net_profit', 'net_margin_pct']) {
+      assert.equal(dash[key], rev[key], `dasbor.${key}`);
+    }
+    assert.equal(dash.payroll_cost, rev.payroll.cost);
+    assert.deepEqual(dash.payroll_gaps, rev.payroll.gaps);
+    for (const key of ['estimated_revenue', 'material_cost', 'gross_profit', 'net_profit', 'net_margin_pct']) {
+      assert.equal(pay[key], rev[key], `penggajian.${key}`);
+    }
+  });
+
+  it('gaji dihubungkan ke laba per bulan, dibagi per hari untuk rentang parsial, dan celah slip diberi tanda', async () => {
+    // Pesanan Maret dibuat sebelum jam uji dimajukan.
+    const s = await mkSchedule('2028-03-05', 100);
+    await mkOrder(s.id, [{ product_id: k1.id, quantity: 2 }], { status: 'terkonfirmasi' });
+    const worker = (await api('POST', '/api/employees', { name: 'Gaji K', position: 'Baker', pay_type: 'bulanan', pay_rate: 3_100_000, joined_on: '2028-01-01' })).body.data;
+    assert.ok(worker.id);
+
+    setToday('2028-03-20');
+    try {
+      const before = await revenue('2028-03-01', '2028-03-31');
+      const gapMarch = before.payroll.gaps.find((g) => g.period === '2028-03');
+      assert.ok(gapMarch.names.includes('Gaji K'));
+      assert.equal(gapMarch.future, false);
+
+      assert.equal((await api('POST', '/api/payroll/generate', { period: '2028-03' })).status, 201);
+      const marchNet = (await api('GET', '/api/payroll?period=2028-03')).body.data.summary.total_net;
+      assert.ok(marchNet >= 3_100_000);
+
+      const full = await revenue('2028-03-01', '2028-03-31');
+      assert.equal(full.payroll.gaps.some((g) => g.period === '2028-03'), false, 'celah hilang setelah slip dibuat');
+      assert.equal(full.payroll.cost, marchNet);
+      assert.equal(full.estimated_revenue, 40_000);
+      assert.equal(full.material_cost, 2 * 10_500);
+      assert.equal(full.gross_profit, 40_000 - 21_000);
+      assert.equal(full.net_profit, 19_000 - marchNet);
+      assert.equal((await api('GET', '/api/payroll?period=2028-03')).body.data.summary.net_profit, full.net_profit);
+
+      // 10 hari dari 31 hari
+      const tenDays = await revenue('2028-03-01', '2028-03-10');
+      assert.equal(tenDays.payroll.cost, Math.round((marchNet * 10) / 31));
+
+      // membayar slip tidak mengubah biaya (draft dan dibayar sama-sama dihitung)
+      assert.equal((await api('POST', '/api/payroll/pay-all', { period: '2028-03', paid_on: '2028-03-20' })).status, 200);
+      assert.equal((await revenue('2028-03-01', '2028-03-31')).payroll.cost, marchNet);
+
+      // dua bulan: Februari belum punya slip sehingga ditandai, lalu dibagi per hari setelah dibuat
+      const two = await revenue('2028-02-20', '2028-03-10');
+      assert.ok(two.payroll.gaps.find((g) => g.period === '2028-02').names.includes('Gaji K'));
+      assert.equal((await api('POST', '/api/payroll/generate', { period: '2028-02' })).status, 201);
+      const febNet = (await api('GET', '/api/payroll?period=2028-02')).body.data.summary.total_net;
+      const two2 = await revenue('2028-02-20', '2028-03-10');
+      assert.deepEqual(two2.payroll.by_period.map((p) => [p.period, p.days, p.days_in_month]), [['2028-02', 10, 29], ['2028-03', 10, 31]]);
+      assert.equal(two2.payroll.cost, Math.round((febNet * 10) / 29) + Math.round((marchNet * 10) / 31));
+      assert.equal(two2.payroll.gaps.some((g) => g.period === '2028-02'), false);
+
+      // bulan depan belum bisa dibuatkan slip: ditandai sebagai celah masa depan
+      const next = await revenue('2028-03-01', '2028-04-30');
+      assert.equal(next.payroll.gaps.find((g) => g.period === '2028-04').future, true);
+      assert.equal((await api('POST', '/api/payroll/generate', { period: '2028-04' })).status, 400);
+    } finally {
+      setToday('2026-12-10');
+    }
+  });
+
+  it('akun admin tidak menerima data gaji atau laba bersih, tetapi tetap bisa mengelola harga dan resep', async () => {
+    const rev = await asToken(adminToken2, 'GET', '/api/revenue?from=2026-12-01&to=2026-12-31');
+    assert.equal(rev.status, 200);
+    assert.equal(typeof rev.body.data.material_cost, 'number');
+    assert.equal(typeof rev.body.data.gross_profit, 'number');
+    for (const key of ['payroll', 'net_profit', 'net_margin_pct']) assert.equal(key in rev.body.data, false, `admin tidak boleh menerima ${key}`);
+
+    const dash = (await asToken(adminToken2, 'GET', '/api/dashboard')).body.data.month_revenue;
+    assert.equal(typeof dash.gross_profit, 'number');
+    for (const key of ['payroll_cost', 'net_profit', 'net_margin_pct', 'payroll_gaps']) assert.equal(key in dash, false, `admin tidak boleh menerima ${key}`);
+    assert.equal(JSON.stringify(rev.body).includes('Gaji K'), false);
+
+    assert.equal((await asToken(adminToken2, 'GET', '/api/payroll?period=2026-12')).status, 403);
+    const purchase = await asToken(adminToken2, 'POST', `/api/ingredients/${telur.id}/movements`, { movement_type: 'masuk', quantity: 10, total_cost: 30_000 });
+    assert.equal(purchase.status, 201);
+    assert.equal(purchase.body.data.unit_cost, 3_000);
+    assert.equal((await asToken(adminToken2, 'PUT', `/api/products/${k2.id}/recipe`, { items: [{ ingredient_id: tepung.id, quantity: 0.3 }] })).status, 200);
+    // harga telur berubah: K1 = 2.800 + ... dihitung ulang dengan 1 x 3.000
+    assert.equal((await productRow(k1.id)).material_cost, 3_000 + 5_000 + 3_000);
+  });
+
+  it('melindungi data yang saling terikat: satuan, penghapusan bahan dan produk, rentang waktu, kelengkapan biaya', async () => {
+    const lock = await api('PUT', `/api/ingredients/${tepung.id}`, { unit: 'gram' });
+    assert.equal(lock.status, 409);
+    assert.equal(lock.body.error.code, 'UNIT_LOCKED');
+    assert.equal((await api('PUT', `/api/ingredients/${tepung.id}`, { unit: 'kg', min_stock: 3 })).status, 200, 'satuan yang sama tidak dianggap perubahan');
+    const fresh = await mkIng({ name: 'Bahan K Baru', unit: 'pak' });
+    assert.equal((await api('PUT', `/api/ingredients/${fresh.id}`, { unit: 'kg' })).body.data.unit, 'kg', 'bahan kosong boleh ganti satuan');
+
+    const inUse = await api('DELETE', `/api/ingredients/${tepung.id}`);
+    assert.equal(inUse.status, 409);
+    assert.match(inUse.body.error.message, /Roti K1/);
+
+    const temp = await mkProduct('Roti K Hapus', 5_000);
+    await setRecipe(temp.id, [{ ingredient_id: fresh.id, quantity: 1 }]);
+    assert.equal((await api('DELETE', `/api/ingredients/${fresh.id}`)).status, 409);
+    assert.equal((await api('DELETE', `/api/products/${temp.id}`)).status, 204);
+    assert.equal((await ingredient(fresh.id)).recipe_count, 0, 'resep ikut terhapus bersama produk');
+    assert.equal((await api('DELETE', `/api/ingredients/${fresh.id}`)).status, 204);
+    assert.equal((await api('DELETE', `/api/products/${k1.id}`)).body.error.code, 'PRODUCT_IN_USE');
+
+    assert.equal((await api('GET', '/api/revenue?from=2020-01-01&to=2026-12-31')).status, 400, 'rentang lebih dari 36 bulan ditolak');
+    assert.equal((await api('GET', '/api/revenue?from=2024-01-01&to=2026-12-31')).status, 200);
+
+    const gaps = (await api('GET', '/api/dashboard')).body.data.cost_gaps;
+    const products = (await api('GET', '/api/products')).body.data;
+    const ingredients = (await api('GET', '/api/ingredients')).body.data;
+    assert.equal(gaps.products_without_recipe, products.filter((p) => p.is_active && p.recipe_count === 0).length);
+    assert.equal(gaps.unpriced_ingredients, ingredients.filter((i) => i.is_active && i.unit_cost == null && i.recipe_count > 0).length);
+    assert.ok(gaps.products_without_recipe >= 1);
+  });
+});

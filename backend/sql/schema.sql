@@ -129,3 +129,41 @@ CREATE TABLE IF NOT EXISTS payroll_entries (
   CHECK ((status = 'dibayar') = (paid_on IS NOT NULL))
 );
 CREATE INDEX IF NOT EXISTS payroll_entries_period_idx ON payroll_entries (period);
+
+-- Harga bahan, pembelian, dan resep produk (menghubungkan stok, pesanan, omzet, dan laba).
+-- unit_cost: harga per satuan bahan (rupiah) yang dipakai untuk menghitung biaya bahan.
+-- Diisi manual atau otomatis dari pembelian terbaru yang mencantumkan total harga.
+ALTER TABLE ingredients ADD COLUMN IF NOT EXISTS unit_cost NUMERIC(14, 2) CHECK (unit_cost IS NULL OR unit_cost >= 0);
+-- total_cost: total uang yang dibayar untuk satu pembelian (hanya untuk catatan "masuk").
+ALTER TABLE stock_movements ADD COLUMN IF NOT EXISTS total_cost INTEGER CHECK (total_cost IS NULL OR total_cost > 0);
+-- schedule_id: pemakaian bahan yang dicatat dari rekap produksi satu jadwal kirim (hanya untuk "digunakan").
+ALTER TABLE stock_movements ADD COLUMN IF NOT EXISTS schedule_id INTEGER REFERENCES delivery_schedules (id) ON DELETE SET NULL;
+ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS stock_movements_cost_only_purchase;
+ALTER TABLE stock_movements ADD CONSTRAINT stock_movements_cost_only_purchase CHECK (total_cost IS NULL OR movement_type = 'masuk');
+ALTER TABLE stock_movements DROP CONSTRAINT IF EXISTS stock_movements_schedule_only_usage;
+ALTER TABLE stock_movements ADD CONSTRAINT stock_movements_schedule_only_usage CHECK (schedule_id IS NULL OR movement_type = 'digunakan');
+CREATE INDEX IF NOT EXISTS stock_movements_schedule_idx ON stock_movements (schedule_id) WHERE schedule_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS stock_movements_purchase_idx ON stock_movements (occurred_on) WHERE movement_type = 'masuk';
+
+-- Resep: jumlah bahan untuk SATU unit produk, dalam satuan bahan tersebut.
+CREATE TABLE IF NOT EXISTS product_ingredients (
+  product_id    INTEGER NOT NULL REFERENCES products (id) ON DELETE CASCADE,
+  ingredient_id INTEGER NOT NULL REFERENCES ingredients (id) ON DELETE RESTRICT,
+  quantity      NUMERIC(12, 4) NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (product_id, ingredient_id)
+);
+CREATE INDEX IF NOT EXISTS product_ingredients_ingredient_idx ON product_ingredients (ingredient_id);
+
+-- Biaya bahan (HPP bahan) per unit produk = jumlah dari (jumlah resep x harga bahan) tiap bahan, dibulatkan ke rupiah per baris,
+-- sehingga baris-baris resep selalu menjumlah tepat ke angka HPP.
+-- Satu-satunya sumber angka HPP, dipakai oleh daftar produk, omzet, rekap produksi, dan dasbor.
+-- recipe_count = 0 berarti resep belum diisi; unpriced_count > 0 berarti ada bahan yang belum punya harga.
+CREATE OR REPLACE VIEW product_costs AS
+SELECT p.id AS product_id,
+       COUNT(pi.ingredient_id)::int AS recipe_count,
+       COUNT(pi.ingredient_id) FILTER (WHERE i.unit_cost IS NULL)::int AS unpriced_count,
+       COALESCE(SUM(ROUND(pi.quantity * i.unit_cost)), 0) AS unit_cost
+FROM products p
+LEFT JOIN product_ingredients pi ON pi.product_id = p.id
+LEFT JOIN ingredients i ON i.id = pi.ingredient_id
+GROUP BY p.id;

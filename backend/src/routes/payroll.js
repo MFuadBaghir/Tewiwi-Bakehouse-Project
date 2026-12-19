@@ -50,7 +50,8 @@ export default function payrollRouter({ db }) {
       const entries = rows.map(computeEntry);
       const summary = summarize(rows);
       const { from, to } = periodRange(period);
-      const { estimated_revenue } = await revenueSummary(db, from, to);
+      const rev = await revenueSummary(db, from, to, { includePayroll: true });
+      const { estimated_revenue } = rev;
       res.json({
         data: {
           period,
@@ -59,6 +60,12 @@ export default function payrollRouter({ db }) {
           summary: {
             ...summary,
             estimated_revenue,
+            // Angka laba di sini sama dengan halaman omzet untuk bulan yang sama (gaji semua slip bulan ini sudah ikut dihitung).
+            material_cost: rev.material_cost,
+            gross_profit: rev.gross_profit,
+            net_profit: rev.net_profit,
+            net_margin_pct: rev.net_margin_pct,
+            cost_complete: rev.cost_coverage.complete,
             // Perbandingan kasar saja: omzet adalah estimasi dari pesanan, bukan uang yang sudah diterima atau laba.
             payroll_ratio: estimated_revenue > 0 ? Math.round((summary.total_net / estimated_revenue) * 1000) / 10 : null,
           },

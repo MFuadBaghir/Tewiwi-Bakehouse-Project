@@ -1301,3 +1301,98 @@ table.table {
     transition: none !important;
   }
 }
+
+/* Harga bahan, resep, dan laba */
+.stat-button {
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+.stat-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+}
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--royal);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.form-grid .check.span-2 {
+  grid-column: 1 / -1;
+}
+.profit-rows {
+  display: grid;
+  gap: 0;
+}
+.profit-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--sky);
+  align-items: baseline;
+}
+.profit-rows > div:last-child {
+  border-bottom: 0;
+}
+.profit-rows .total {
+  font-weight: 800;
+  font-size: 17px;
+  border-top: 2px solid var(--royal);
+  border-bottom: 0;
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.profit-rows .minus {
+  color: var(--muted);
+}
+.neg {
+  color: var(--danger);
+}
+.pos {
+  color: var(--ok);
+}
+.recipe-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--sky);
+}
+.recipe-line .meta {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
+}
+.recipe-total {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--mist);
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.need-short td {
+  background: #fdecea;
+}
+@media (max-width: 640px) {
+  .recipe-line {
+    grid-template-columns: 1fr auto;
+  }
+  .recipe-line > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+.clip {
+  max-width: 230px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

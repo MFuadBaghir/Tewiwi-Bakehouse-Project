@@ -133,6 +133,13 @@ export default function PayrollPage() {
                 {summary.estimated_revenue > 0 ? `Estimasi omzet ${rupiah(summary.estimated_revenue)}.` : 'Belum ada estimasi omzet pada bulan ini.'} Perbandingan kasar, bukan laba.
               </div>
             </div>
+            <div className="card stat">
+              <div className="label">Estimasi laba bulan ini</div>
+              <div className={`value num ${summary.net_profit < 0 ? 'neg' : ''}`}>{rupiah(summary.net_profit)}</div>
+              <div className="hint">
+                Laba kotor {rupiah(summary.gross_profit)} dikurangi gaji {rupiah(summary.total_net)}.{summary.cost_complete ? '' : ' Biaya bahan belum lengkap.'} <Link to="/omzet">Lihat rincian</Link>
+              </div>
+            </div>
           </div>
 
           {entries.length === 0 ? (

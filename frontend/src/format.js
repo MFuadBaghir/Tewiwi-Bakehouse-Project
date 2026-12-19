@@ -58,7 +58,7 @@ export const EDITABLE = ['menunggu', 'terkonfirmasi'];
 
 export const CHANNEL_LABEL = { tally: 'Tally', whatsapp: 'WhatsApp', lainnya: 'Lainnya' };
 
-export const MOVEMENT_LABEL = { awal: 'Stok awal', masuk: 'Masuk', keluar: 'Keluar', digunakan: 'Digunakan', terbuang: 'Terbuang' };
+export const MOVEMENT_LABEL = { awal: 'Stok awal', masuk: 'Masuk (belanja)', keluar: 'Keluar', digunakan: 'Digunakan', terbuang: 'Terbuang' };
 
 export const PREP_LABEL = {
   belum: 'Belum waktunya',
@@ -80,4 +80,32 @@ export function recentPeriods(count = 12, from = currentPeriodLocal()) {
     const d = new Date(Date.UTC(y, m - 1 - i, 1));
     return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
   });
+}
+
+// Harga per satuan bahan bisa punya desimal (mis. Rp14,5 per gram), jadi ditampilkan sampai 2 angka di belakang koma.
+const unitPriceFmt = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+export const unitPrice = (n) => (n == null ? '' : unitPriceFmt.format(n).replace(/\s/g, ''));
+
+const pctFmt = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 1 });
+export const pct = (n) => (n == null ? '-' : `${pctFmt.format(n)}%`);
+
+export const COST_REASON_LABEL = {
+  tanpa_resep: 'Resep belum diisi',
+  bahan_tanpa_harga: 'Ada bahan tanpa harga',
+};
+
+// Bantuan membaca jumlah: 0,09 kg sama dengan 90 gram.
+export function smallUnitHint(quantity, unit) {
+  const q = Number(quantity);
+  if (!(q > 0)) return '';
+  const u = String(unit).toLowerCase();
+  if (u === 'kg') return `${num(Math.round(q * 1000 * 10) / 10)} gram`;
+  if (u === 'liter' || u === 'l') return `${num(Math.round(q * 1000 * 10) / 10)} ml`;
+  return '';
+}
+
+// Biaya satu baris resep dalam rupiah utuh. Memakai bilangan bulat supaya pembulatan sama persis dengan database.
+export function lineCost(quantity, unitCostValue) {
+  if (unitCostValue == null || !(Number(quantity) > 0)) return null;
+  return Math.round((Math.round(Number(quantity) * 10000) * Math.round(Number(unitCostValue) * 100)) / 1_000_000);
 }

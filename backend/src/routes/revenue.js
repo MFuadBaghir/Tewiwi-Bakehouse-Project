@@ -4,24 +4,37 @@ import { ah, ApiError } from '../lib/errors.js';
 import { parse, isoDate } from '../lib/validate.js';
 import { monthRange, today } from '../lib/clock.js';
 import { REVENUE_STATUSES } from '../lib/orders.js';
+import { COST_REASON_LABEL, costReason, purchaseSummary, r1 } from '../lib/costs.js';
+import { monthsBetween, payrollCost } from '../lib/payroll.js';
 
 const querySchema = z.object({ from: isoDate('Tanggal awal').optional(), to: isoDate('Tanggal akhir').optional() });
+const MAX_MONTHS = 36;
 
 export const REVENUE_DEFINITION =
   'Estimasi omzet adalah jumlah nilai pesanan terkonfirmasi yang tidak dibatalkan pada periode tanggal kirim terpilih. ' +
   'Nilai pesanan = jumlah x harga satuan yang tersimpan pada pesanan. Angka ini bukan uang yang sudah diterima dan bukan laba.';
 
-export async function revenueSummary(db, from, to) {
+export const PROFIT_DEFINITION =
+  'Biaya bahan = jumlah pesanan x biaya bahan per produk (resep x harga bahan terbaru). ' +
+  'Laba kotor = omzet dikurangi biaya bahan. ' +
+  'Estimasi laba = laba kotor dikurangi gaji karyawan (total slip bulan yang tercakup, dibagi per hari bila rentang tidak sebulan penuh). ' +
+  'Belum termasuk biaya lain seperti sewa, listrik, kemasan, dan ongkos kirim.';
+
+// includePayroll hanya true untuk akun owner: data gaji tidak boleh bocor lewat ringkasan laba.
+export async function revenueSummary(db, from, to, { includePayroll = false } = {}) {
   const params = [from, to, REVENUE_STATUSES];
   const base = `FROM orders o
     JOIN delivery_schedules s ON s.id = o.schedule_id
     JOIN order_items oi ON oi.order_id = o.id
+    JOIN product_costs pc ON pc.product_id = oi.product_id
     WHERE s.delivery_date BETWEEN $1 AND $2`;
 
   const {
     rows: [totals],
   } = await db.query(
     `SELECT COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = ANY($3::text[])), 0)::int AS estimated_revenue,
+            COALESCE(SUM(oi.quantity * pc.unit_cost) FILTER (WHERE o.status = ANY($3::text[])), 0)::float8 AS material_cost,
+            COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = ANY($3::text[]) AND (pc.recipe_count = 0 OR pc.unpriced_count > 0)), 0)::int AS uncosted_revenue,
             COUNT(DISTINCT o.id) FILTER (WHERE o.status = ANY($3::text[]))::int AS order_count,
             COUNT(DISTINCT o.id) FILTER (WHERE o.status = 'menunggu')::int AS pending_count,
             COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = 'menunggu'), 0)::int AS pending_value,
@@ -34,42 +47,80 @@ export async function revenueSummary(db, from, to) {
   const { rows: byDate } = await db.query(
     `SELECT s.delivery_date AS date,
             COUNT(DISTINCT o.id)::int AS orders,
-            SUM(oi.unit_price * oi.quantity)::int AS value
+            SUM(oi.unit_price * oi.quantity)::int AS value,
+            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost
      ${base} AND o.status = ANY($3::text[])
      GROUP BY s.delivery_date ORDER BY s.delivery_date`,
     params,
   );
 
-  const { rows: byProduct } = await db.query(
-    `SELECT oi.product_name, SUM(oi.quantity)::int AS quantity, SUM(oi.unit_price * oi.quantity)::int AS value
+  const { rows: productRows } = await db.query(
+    `SELECT oi.product_id, oi.product_name, pc.recipe_count, pc.unpriced_count,
+            SUM(oi.quantity)::int AS quantity,
+            SUM(oi.unit_price * oi.quantity)::int AS value,
+            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost
      ${base} AND o.status = ANY($3::text[])
-     GROUP BY oi.product_name ORDER BY value DESC, oi.product_name`,
+     GROUP BY oi.product_id, oi.product_name, pc.recipe_count, pc.unpriced_count
+     ORDER BY value DESC, oi.product_name`,
     params,
   );
+  const byProduct = productRows.map(({ recipe_count: rc, unpriced_count: uc, ...p }) => {
+    const reason = costReason({ recipe_count: rc, unpriced_count: uc });
+    return { ...p, gross_profit: p.value - p.material_cost, cost_reason: reason };
+  });
 
-  const { rows: orders } = await db.query(
+  const { rows: orderRows } = await db.query(
     `SELECT o.id, o.code, o.customer_label, o.status, s.delivery_date,
-            SUM(oi.unit_price * oi.quantity)::int AS total_amount
+            SUM(oi.unit_price * oi.quantity)::int AS total_amount,
+            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost,
+            BOOL_AND(pc.recipe_count > 0 AND pc.unpriced_count = 0) AS cost_complete
      ${base} AND o.status = ANY($3::text[])
      GROUP BY o.id, s.delivery_date ORDER BY s.delivery_date, o.id`,
     params,
   );
+  const orders = orderRows.map((o) => ({ ...o, gross_profit: o.total_amount - o.material_cost }));
 
-  return {
+  const revenue = totals.estimated_revenue;
+  const grossProfit = revenue - totals.material_cost;
+  const incomplete = byProduct
+    .filter((p) => p.cost_reason)
+    .map((p) => ({ product_id: p.product_id, product_name: p.product_name, quantity: p.quantity, revenue: p.value, reason: p.cost_reason, reason_label: COST_REASON_LABEL[p.cost_reason] }));
+
+  const result = {
     period: { from, to },
-    estimated_revenue: totals.estimated_revenue,
+    estimated_revenue: revenue,
     order_count: totals.order_count,
-    average_order_value: totals.order_count ? Math.round(totals.estimated_revenue / totals.order_count) : 0,
+    average_order_value: totals.order_count ? Math.round(revenue / totals.order_count) : 0,
+    material_cost: totals.material_cost,
+    gross_profit: grossProfit,
+    gross_margin_pct: revenue > 0 ? r1((grossProfit / revenue) * 100) : null,
+    cost_coverage: {
+      complete: incomplete.length === 0,
+      uncosted_revenue: totals.uncosted_revenue,
+      uncosted_share_pct: revenue > 0 ? r1((totals.uncosted_revenue / revenue) * 100) : 0,
+      incomplete_products: incomplete,
+    },
+    purchases: await purchaseSummary(db, from, to),
     excluded: {
       menunggu: { count: totals.pending_count, value: totals.pending_value },
       dibatalkan: { count: totals.cancelled_count, value: totals.cancelled_value },
     },
-    by_date: byDate,
+    by_date: byDate.map((d) => ({ ...d, gross_profit: d.value - d.material_cost })),
     by_product: byProduct,
     orders,
     counted_statuses: REVENUE_STATUSES,
     definition: REVENUE_DEFINITION,
+    profit_definition: PROFIT_DEFINITION,
   };
+
+  if (includePayroll) {
+    const payroll = await payrollCost(db, from, to);
+    const net = grossProfit - payroll.total;
+    result.payroll = { cost: payroll.total, by_period: payroll.by_period, gaps: payroll.gaps };
+    result.net_profit = net;
+    result.net_margin_pct = revenue > 0 ? r1((net / revenue) * 100) : null;
+  }
+  return result;
 }
 
 export default function revenueRouter({ db }) {
@@ -83,7 +134,10 @@ export default function revenueRouter({ db }) {
       const from = q.from ?? range.from;
       const to = q.to ?? range.to;
       if (from > to) throw new ApiError(400, 'VALIDATION_ERROR', 'Tanggal awal tidak boleh setelah tanggal akhir');
-      res.json({ data: await revenueSummary(db, from, to) });
+      if (monthsBetween(from, to).length > MAX_MONTHS) {
+        throw new ApiError(400, 'VALIDATION_ERROR', `Rentang tanggal maksimal ${MAX_MONTHS} bulan`);
+      }
+      res.json({ data: await revenueSummary(db, from, to, { includePayroll: req.user?.role === 'owner' }) });
     }),
   );
 

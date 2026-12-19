@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { get } from '../api.js';
 import { useFetch } from '../hooks.js';
-import { EmptyState, ErrorBox, Field, Loading, PageHeader, StatusBadge } from '../ui.jsx';
-import { addDays, formatDate, formatDay, monthBounds, rupiah, todayLocal } from '../format.js';
+import { Alert, EmptyState, ErrorBox, Field, Loading, PageHeader, StatusBadge } from '../ui.jsx';
+import { addDays, formatDate, formatDay, monthBounds, pct, periodLabel, rupiah, todayLocal } from '../format.js';
 
 function presets(today) {
   const thisMonth = monthBounds(today);
@@ -32,7 +32,7 @@ export default function RevenuePage() {
 
   return (
     <>
-      <PageHeader title="Estimasi omzet" subtitle="Dihitung dari pesanan terkonfirmasi pada rentang tanggal kirim yang dipilih." />
+      <PageHeader title="Omzet dan laba" subtitle="Dihitung dari pesanan terkonfirmasi pada rentang tanggal kirim yang dipilih, lalu dikurangi biaya bahan dan gaji." />
 
       <div className="filters">
         <div className="field">
@@ -85,6 +85,82 @@ export default function RevenuePage() {
             </div>
           </section>
 
+
+          <section className="card">
+            <div className="card-head">
+              <div>
+                <h2>Laba</h2>
+                <p className="muted small">Omzet dikurangi biaya bahan{data.payroll ? ' dan gaji karyawan' : ''}.</p>
+              </div>
+            </div>
+            <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 28 }}>
+              <div className="profit-rows">
+                <div>
+                  <span>Estimasi omzet</span>
+                  <strong className="num">{rupiah(data.estimated_revenue)}</strong>
+                </div>
+                <div className="minus">
+                  <span>Biaya bahan (resep x harga bahan)</span>
+                  <span className="num">- {rupiah(data.material_cost)}</span>
+                </div>
+                <div className="total">
+                  <span>
+                    Laba kotor ({pct(data.gross_margin_pct)}) {!data.cost_coverage.complete && <span className="badge low">belum lengkap</span>}
+                  </span>
+                  <span className={`num ${data.gross_profit < 0 ? 'neg' : ''}`}>{rupiah(data.gross_profit)}</span>
+                </div>
+                {data.payroll && (
+                  <>
+                    <div className="minus">
+                      <span>Gaji karyawan</span>
+                      <span className="num">- {rupiah(data.payroll.cost)}</span>
+                    </div>
+                    <div className="total">
+                      <span>
+                        Estimasi laba ({pct(data.net_margin_pct)}){' '}
+                        {(!data.cost_coverage.complete || data.payroll.gaps.length > 0) && <span className="badge low">belum lengkap</span>}
+                      </span>
+                      <span className={`num ${data.net_profit < 0 ? 'neg' : 'pos'}`}>{rupiah(data.net_profit)}</span>
+                    </div>
+                  </>
+                )}
+              </div>
+              <div>
+                <div className="muted small" style={{ fontWeight: 700 }}>
+                  Belanja bahan pada periode ini (uang keluar)
+                </div>
+                <div className="hero-number num" style={{ fontSize: 34 }}>
+                  {rupiah(data.purchases.total)}
+                </div>
+                <div className="small muted">
+                  {data.purchases.count} pembelian{data.purchases.without_price_count ? `, ${data.purchases.without_price_count} belum ada harga` : ''}.
+                </div>
+                <p className="small muted" style={{ marginTop: 10 }}>
+                  Biaya bahan di kiri dihitung dari bahan yang terpakai untuk pesanan. Belanja adalah uang yang benar-benar keluar untuk membeli bahan, jadi bisa berbeda bila ada stok yang belum terpakai.
+                </p>
+              </div>
+            </div>
+            <div className="caveat" style={{ marginTop: 16 }}>
+              <Info size={15} style={{ verticalAlign: '-2px', marginRight: 6 }} aria-hidden="true" />
+              {data.profit_definition}
+            </div>
+          </section>
+
+          {!data.cost_coverage.complete && (
+            <Alert kind="warn">
+              <strong>Biaya bahan belum lengkap untuk {pct(data.cost_coverage.uncosted_share_pct)} omzet.</strong>{' '}
+              {data.cost_coverage.incomplete_products.map((p) => `${p.product_name} (${p.reason_label.toLowerCase()})`).join(', ')}. Laba kotor di atas kemungkinan lebih tinggi dari sebenarnya.{' '}
+              <Link to="/produk">Lengkapi di halaman Produk</Link>
+            </Alert>
+          )}
+          {data.payroll?.gaps.length > 0 && (
+            <Alert kind="warn">
+              <strong>Gaji belum lengkap.</strong>{' '}
+              {data.payroll.gaps.map((g) => `${periodLabel(g.period)}: ${g.names.join(', ')}${g.future ? ' (belum bisa dibuatkan slip)' : ''}`).join('; ')}. Estimasi laba belum memperhitungkan gaji mereka.{' '}
+              {data.payroll.gaps.some((g) => !g.future) && <Link to={`/gaji?period=${data.payroll.gaps.find((g) => !g.future).period}`}>Buat slip gaji</Link>}
+            </Alert>
+          )}
+
           <section className="card flat">
             <h2 style={{ fontSize: 18, marginBottom: 10 }}>Tidak ikut dihitung</h2>
             <div className="excluded">
@@ -110,7 +186,7 @@ export default function RevenuePage() {
               <EmptyState title="Belum ada pesanan terkonfirmasi" text="Coba periode lain, atau konfirmasi pesanan yang masih menunggu." action={<Link className="btn btn-primary" to="/pesanan?status=menunggu">Lihat pesanan menunggu</Link>} />
             </div>
           ) : (
-            <div className="grid grid-2">
+            <div className="grid grid-2" style={{ alignItems: 'start' }}>
               <section className="card">
                 <h2 style={{ marginBottom: 8 }}>Per tanggal kirim</h2>
                 {data.by_date.map((d) => (
@@ -137,6 +213,9 @@ export default function RevenuePage() {
                     <span className="num right">
                       <strong>{rupiah(p.value)}</strong>
                       <div className="small muted">{p.quantity} terjual</div>
+                      <div className={`small ${p.cost_reason ? '' : 'muted'}`} style={p.cost_reason ? { color: 'var(--danger)' } : undefined}>
+                        {p.cost_reason ? 'biaya belum lengkap' : `laba kotor ${rupiah(p.gross_profit)}`}
+                      </div>
                     </span>
                   </div>
                 ))}
@@ -154,6 +233,8 @@ export default function RevenuePage() {
                     <th>Tanggal kirim</th>
                     <th>Status</th>
                     <th className="right">Nilai</th>
+                    <th className="right">Biaya bahan</th>
+                    <th className="right">Laba kotor</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -172,16 +253,29 @@ export default function RevenuePage() {
                       <td data-label="Nilai" className="right num">
                         <strong>{rupiah(o.total_amount)}</strong>
                       </td>
+                      <td data-label="Biaya bahan" className="right num">
+                        {rupiah(o.material_cost)}
+                        {!o.cost_complete && <div className="small" style={{ color: 'var(--danger)' }}>belum lengkap</div>}
+                      </td>
+                      <td data-label="Laba kotor" className="right num">
+                        {rupiah(o.gross_profit)}
+                      </td>
                     </tr>
                   ))}
                 </tbody>
                 <tfoot>
                   <tr>
                     <td data-label="" colSpan={4}>
-                      Total estimasi omzet
+                      Total
                     </td>
                     <td data-label="" className="right num">
                       {rupiah(data.estimated_revenue)}
+                    </td>
+                    <td data-label="" className="right num">
+                      {rupiah(data.material_cost)}
+                    </td>
+                    <td data-label="" className="right num">
+                      {rupiah(data.gross_profit)}
                     </td>
                   </tr>
                 </tfoot>

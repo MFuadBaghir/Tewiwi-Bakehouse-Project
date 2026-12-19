@@ -3,8 +3,8 @@ import { AlertTriangle, ChefHat, ClipboardList, Hourglass, PackageX, Sparkles, W
 import { get } from '../api.js';
 import { useFetch } from '../hooks.js';
 import { useAuth } from '../auth.jsx';
-import { CapacityBar, DateBox, EmptyState, ErrorBox, Loading, PageHeader, StatusBadge } from '../ui.jsx';
-import { formatDateLong, formatDay, num, rupiah, PREP_LABEL } from '../format.js';
+import { Alert, CapacityBar, DateBox, EmptyState, ErrorBox, Loading, PageHeader, StatusBadge } from '../ui.jsx';
+import { formatDateLong, formatDay, num, pct, periodLabel, rupiah, PREP_LABEL } from '../format.js';
 
 const STATUS_ORDER = ['menunggu', 'terkonfirmasi', 'diproduksi', 'dikirim', 'selesai', 'dibatalkan'];
 
@@ -21,7 +21,8 @@ export default function DashboardPage() {
     );
   }
 
-  const { month_revenue: rev } = data;
+  const { month_revenue: rev, cost_gaps: gaps } = data;
+  const isOwner = rev.payroll_cost !== undefined;
   const firstName = user?.name?.split(' ')[0] ?? '';
 
   return (
@@ -78,6 +79,87 @@ export default function DashboardPage() {
           <div className="hint">{data.low_stock.length ? 'Cek daftar di bawah' : 'Semua stok di atas batas minimum'}</div>
         </div>
       </div>
+
+      <section className="card" style={{ marginBottom: 24 }}>
+        <div className="card-head">
+          <div>
+            <h2>Laba bulan ini</h2>
+            <p className="muted small">
+              Pesanan dengan tanggal kirim bulan ini, dikurangi biaya bahan{isOwner ? ' dan gaji' : ''}.
+            </p>
+          </div>
+          <Link className="btn btn-sm" to="/omzet">
+            Lihat rincian
+          </Link>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 28 }}>
+          <div className="profit-rows">
+            <div>
+              <span>Estimasi omzet</span>
+              <strong className="num">{rupiah(rev.estimated_revenue)}</strong>
+            </div>
+            <div className="minus">
+              <span>Biaya bahan</span>
+              <span className="num">- {rupiah(rev.material_cost)}</span>
+            </div>
+            <div className="total">
+              <span>
+                Laba kotor ({pct(rev.gross_margin_pct)}) {!rev.cost_complete && <span className="badge low">belum lengkap</span>}
+              </span>
+              <span className={`num ${rev.gross_profit < 0 ? 'neg' : ''}`}>{rupiah(rev.gross_profit)}</span>
+            </div>
+            {isOwner && (
+              <>
+                <div className="minus">
+                  <span>Gaji karyawan</span>
+                  <span className="num">- {rupiah(rev.payroll_cost)}</span>
+                </div>
+                <div className="total">
+                  <span>
+                    Estimasi laba ({pct(rev.net_margin_pct)}){' '}
+                    {(!rev.cost_complete || rev.payroll_gaps.length > 0) && <span className="badge low">belum lengkap</span>}
+                  </span>
+                  <span className={`num ${rev.net_profit < 0 ? 'neg' : 'pos'}`}>{rupiah(rev.net_profit)}</span>
+                </div>
+              </>
+            )}
+          </div>
+          <div className="stack" style={{ gap: 10 }}>
+            <div>
+              <div className="muted small" style={{ fontWeight: 700 }}>
+                Belanja bahan bulan ini (uang keluar)
+              </div>
+              <div className="hero-number num" style={{ fontSize: 30 }}>
+                {rupiah(rev.purchases_total)}
+              </div>
+            </div>
+            {!rev.cost_complete && (
+              <Alert kind="warn">
+                Biaya bahan belum lengkap untuk {pct(rev.uncosted_share_pct)} omzet, jadi laba terlihat lebih tinggi dari sebenarnya.{' '}
+                <Link to="/produk">Lengkapi resep dan harga</Link>
+              </Alert>
+            )}
+            {isOwner && rev.payroll_gaps.length > 0 && (
+              <Alert kind="warn">
+                Gaji belum lengkap:{' '}
+                {rev.payroll_gaps.map((g) => `${periodLabel(g.period)} (${g.count} karyawan belum punya slip)`).join('; ')}.{' '}
+                <Link to="/gaji">Buka penggajian</Link>
+              </Alert>
+            )}
+            {rev.cost_complete && gaps.unpriced_ingredients === 0 && (!isOwner || rev.payroll_gaps.length === 0) && gaps.products_without_recipe === 0 && (
+              <p className="muted small">Semua produk punya resep dan semua bahan punya harga.</p>
+            )}
+            {rev.cost_complete && gaps.products_without_recipe > 0 && (
+              <p className="muted small">{gaps.products_without_recipe} produk dijual belum punya resep, tetapi belum ada pesanan bulan ini yang memakainya.</p>
+            )}
+            {gaps.unpriced_ingredients > 0 && (
+              <p className="muted small">
+                {gaps.unpriced_ingredients} bahan yang dipakai resep belum punya harga. <Link to="/stok">Isi di stok bahan</Link>
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
 
       <div className="grid grid-2">
         <section className="card">

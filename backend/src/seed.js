@@ -26,41 +26,63 @@ export const PRODUCTS = [
   ['Paket Alit (Semua Varian)', 'Paket', 60000, null],
 ];
 
-// [nama, satuan, batas minimum, stok awal]
+// [nama, satuan, batas minimum, stok awal, harga per satuan (rupiah, angka contoh)]
 const INGREDIENTS = [
-  ['Starter sourdough (ragi alami)', 'kg', 2, 5],
-  ['Tepung roti (bread flour)', 'kg', 10, 40],
-  ['Gula pasir', 'kg', 3, 10],
-  ['Garam', 'kg', 1, 5],
-  ['Mentega', 'kg', 3, 12],
-  ['Telur', 'butir', 60, 200],
-  ['Susu cair', 'liter', 5, 20],
-  ['Cream cheese', 'kg', 3, 6],
-  ['Selai blueberry', 'kg', 1, 4],
-  ['Cranberry kering', 'kg', 1, 3],
-  ['Walnut', 'kg', 1, 3],
-  ['Selai cokelat hazelnut', 'kg', 1, 4],
-  ['Dark chocolate', 'kg', 2, 6],
-  ['Bubuk espresso', 'kg', 0.5, 1.5],
-  ['Bawang putih', 'kg', 0.5, 2],
-  ['Daging sei sapi', 'kg', 1, 3],
+  ['Starter sourdough (ragi alami)', 'kg', 2, 5, 20000],
+  ['Tepung roti (bread flour)', 'kg', 10, 40, 14000],
+  ['Gula pasir', 'kg', 3, 10, 17000],
+  ['Garam', 'kg', 1, 5, 12000],
+  ['Mentega', 'kg', 3, 12, 110000],
+  ['Telur', 'butir', 60, 200, 2200],
+  ['Susu cair', 'liter', 5, 20, 18000],
+  ['Cream cheese', 'kg', 3, 6, 120000],
+  ['Selai blueberry', 'kg', 1, 4, 65000],
+  ['Cranberry kering', 'kg', 1, 3, 90000],
+  ['Walnut', 'kg', 1, 3, 160000],
+  ['Selai cokelat hazelnut', 'kg', 1, 4, 85000],
+  ['Dark chocolate', 'kg', 2, 6, 120000],
+  ['Bubuk espresso', 'kg', 0.5, 1.5, 250000],
+  ['Bawang putih', 'kg', 0.5, 2, 38000],
+  ['Daging sei sapi', 'kg', 1, 3, 180000],
 ];
 
-// [nama bahan, jenis, jumlah, hari relatif terhadap hari ini, catatan]
+// [nama bahan, jenis, jumlah, hari relatif terhadap hari ini, catatan, total belanja (hanya untuk "masuk")]
+// Total belanja dibuat sama dengan jumlah x harga bahan di atas supaya harga acuan konsisten dengan riwayat pembelian.
 const MOVEMENTS = [
   ['Tepung roti (bread flour)', 'digunakan', 12, -6, 'Produksi untuk jadwal Selasa'],
-  ['Tepung roti (bread flour)', 'masuk', 25, -4, 'Belanja mingguan'],
+  ['Tepung roti (bread flour)', 'masuk', 25, -4, 'Belanja mingguan', 350000],
   ['Tepung roti (bread flour)', 'digunakan', 9, -2, 'Produksi untuk jadwal Jumat'],
   ['Cream cheese', 'digunakan', 2.5, -3, null],
   ['Cream cheese', 'terbuang', 0.5, -1, 'Kemasan rusak'],
+  ['Cream cheese', 'masuk', 3, -2, 'Belanja cream cheese', 360000],
   ['Walnut', 'digunakan', 2.5, -2, null],
   ['Mentega', 'digunakan', 5, -3, null],
+  ['Mentega', 'masuk', 5, -3, 'Belanja mentega', 550000],
   ['Telur', 'digunakan', 70, -3, null],
   ['Telur', 'terbuang', 4, -2, 'Pecah saat pengiriman bahan'],
+  ['Telur', 'masuk', 120, -1, 'Belanja telur', 264000],
   ['Selai blueberry', 'digunakan', 1.2, -3, null],
-  ['Dark chocolate', 'masuk', 3, -5, 'Belanja bahan brownies'],
+  ['Dark chocolate', 'masuk', 3, -5, 'Belanja bahan brownies', 360000],
   ['Susu cair', 'keluar', 2, -1, 'Dipinjam untuk keperluan lain'],
 ];
+
+// Resep contoh: jumlah bahan untuk SATU unit produk, dalam satuan bahan (kg, liter, atau butir).
+// Angka ini rekaan untuk demo, bukan resep Tewiwi. "Paket Alit" sengaja dikosongkan karena isi paketnya belum dipastikan,
+// sehingga peringatan "resep belum diisi" bisa dilihat dan diisi lewat halaman Produk.
+const SD = 'Starter sourdough (ragi alami)';
+const FLOUR = 'Tepung roti (bread flour)';
+const RECIPES = {
+  'Korean Garlic Creamcheese': [[FLOUR, 0.09], [SD, 0.02], ['Mentega', 0.015], ['Cream cheese', 0.03], ['Bawang putih', 0.006], ['Garam', 0.002], ['Gula pasir', 0.005], ['Telur', 0.2]],
+  'Blueberry Cheese Crumble': [[FLOUR, 0.09], [SD, 0.02], ['Mentega', 0.02], ['Cream cheese', 0.03], ['Selai blueberry', 0.03], ['Gula pasir', 0.01], ['Garam', 0.002]],
+  'Cranberry Walnut Creamcheese': [[FLOUR, 0.09], [SD, 0.02], ['Mentega', 0.015], ['Cream cheese', 0.03], ['Cranberry kering', 0.02], ['Walnut', 0.02], ['Gula pasir', 0.008], ['Garam', 0.002]],
+  'Dusty Choco Hazelnut': [[FLOUR, 0.09], [SD, 0.02], ['Mentega', 0.02], ['Selai cokelat hazelnut', 0.035], ['Dark chocolate', 0.015], ['Gula pasir', 0.008], ['Garam', 0.002]],
+  'Salt Bread Original': [[FLOUR, 0.08], ['Mentega', 0.03], ['Susu cair', 0.04], ['Gula pasir', 0.005], ['Garam', 0.002], ['Telur', 0.2]],
+  'Sei Cheese Salt Bread (Sei Sapi + Cheese)': [[FLOUR, 0.08], ['Mentega', 0.03], ['Susu cair', 0.04], ['Daging sei sapi', 0.04], ['Cream cheese', 0.02], ['Garam', 0.002]],
+  'Shokupan Loaf (Roti Tawar)': [[FLOUR, 0.35], ['Susu cair', 0.2], ['Mentega', 0.04], ['Gula pasir', 0.03], ['Garam', 0.006], ['Telur', 1]],
+  'Country Bread': [[FLOUR, 0.6], [SD, 0.12], ['Garam', 0.012]],
+  'Espresso Fudgy Brownies (S, 10x5)': [['Dark chocolate', 0.04], ['Mentega', 0.03], ['Gula pasir', 0.04], ['Telur', 0.5], [FLOUR, 0.015], ['Bubuk espresso', 0.002]],
+  'Espresso Fudgy Brownies (L, 10x20)': [['Dark chocolate', 0.16], ['Mentega', 0.12], ['Gula pasir', 0.16], ['Telur', 2], [FLOUR, 0.06], ['Bubuk espresso', 0.008]],
+};
 
 function nextDeliveryDates(fromIso, toIso) {
   // Selasa (2) dan Jumat (5), sesuai pola pengiriman saat ini.
@@ -83,7 +105,7 @@ export async function seed(db, { reset = false } = {}) {
   }
   if (reset) {
     await db.query(
-      'TRUNCATE payroll_entries, employees, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
+      'TRUNCATE payroll_entries, employees, product_ingredients, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
     );
   }
 
@@ -170,10 +192,10 @@ export async function seed(db, { reset = false } = {}) {
 
   // Bahan dan riwayat stok.
   const ingredientIds = {};
-  for (const [name, unit, minStock, initial] of INGREDIENTS) {
+  for (const [name, unit, minStock, initial, unitCost] of INGREDIENTS) {
     const {
       rows: [i],
-    } = await db.query('INSERT INTO ingredients (name, unit, min_stock) VALUES ($1, $2, $3) RETURNING id', [name, unit, minStock]);
+    } = await db.query('INSERT INTO ingredients (name, unit, min_stock, unit_cost) VALUES ($1, $2, $3, $4) RETURNING id', [name, unit, minStock, unitCost]);
     ingredientIds[name] = i.id;
     await db.query(
       `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by)
@@ -181,12 +203,17 @@ export async function seed(db, { reset = false } = {}) {
       [i.id, initial, addDays(t, -10), owner.id],
     );
   }
-  for (const [name, type, qty, dayOffset, note] of MOVEMENTS) {
+  for (const [name, type, qty, dayOffset, note, totalCost] of MOVEMENTS) {
     await db.query(
-      `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by)
-       VALUES ($1, $2, $3, $4, $5, $6)`,
-      [ingredientIds[name], type, qty, addDays(t, dayOffset), note, owner.id],
+      `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by, total_cost)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [ingredientIds[name], type, qty, addDays(t, dayOffset), note, owner.id, totalCost ?? null],
     );
+  }
+  for (const [product, lines] of Object.entries(RECIPES)) {
+    for (const [ingredient, quantity] of lines) {
+      await db.query('INSERT INTO product_ingredients (product_id, ingredient_id, quantity) VALUES ($1, $2, $3)', [productIds[product], ingredientIds[ingredient], quantity]);
+    }
   }
 
   // Karyawan contoh (nama dan angka rekaan, bukan data Tewiwi). Slip bulan lalu sudah dibayar,

@@ -19,7 +19,9 @@ tewiwi-smart-order/
 - Alur status: menunggu, terkonfirmasi, diproduksi, dikirim, selesai, atau dibatalkan. Pesanan hanya bisa diubah saat menunggu atau terkonfirmasi.
 - Stok bahan berbasis catatan keluar masuk (ledger). Saldo selalu dihitung, bukan diketik. Stok tidak boleh minus.
 - Estimasi omzet berdasarkan tanggal kirim, hanya dari pesanan terkonfirmasi sampai selesai. Pesanan menunggu dan dibatalkan ditampilkan terpisah.
-- Karyawan dan penggajian (khusus akun owner, lihat bagian di bawah).
+- Harga bahan, catatan belanja, resep produk, dan biaya bahan (HPP) per produk. Semuanya menyambung ke laba di halaman Omzet dan Ringkasan (lihat bagian "Harga bahan, resep, dan laba").
+- Kebutuhan bahan per tanggal kirim dihitung dari resep dan pesanan, lengkap dengan tombol untuk mencatat pemakaian ke stok.
+- Karyawan dan penggajian (khusus akun owner, lihat bagian di bawah). Total gaji ikut mengurangi estimasi laba.
 - Login dengan JWT. Tidak ada data pribadi pelanggan di database (hanya label pemesan dan kanal).
 
 ## Belum ada (tahap berikutnya)
@@ -84,7 +86,31 @@ menjawab 403, jadi data gaji tidak bocor walau alamatnya diketik langsung.
 **Sudah pernah menjalankan versi sebelumnya?** Jalankan `npm run migrate` lagi di folder `backend` untuk membuat tabel baru.
 Untuk mengisi karyawan contoh, jalankan `npm run seed -- --reset` (ini mengosongkan seluruh data contoh lalu mengisinya ulang).
 
-### Pengujian backend
+## Harga bahan, resep, dan laba
+
+Alur datanya satu arah supaya angkanya tidak berbeda antar halaman:
+
+1. Belanja bahan (halaman Stok bahan) menghasilkan harga per satuan bahan.
+2. Resep produk (halaman Produk): biaya bahan per produk = jumlah bahan x harga per satuan.
+3. Pesanan (halaman Pesanan) menentukan berapa produk yang terjual.
+4. Omzet - biaya bahan = laba kotor.
+5. Laba kotor - gaji (halaman Penggajian, hanya owner) = estimasi laba.
+
+- **Harga bahan.** Isi harga per satuan di form bahan, atau cukup catat belanja dengan *total harga*. Aplikasi menghitung harga per satuan sendiri (contoh: 10 kg garam, total Rp130.000, menjadi Rp13.000 per kg) dan memperbarui harga bahan bila belanja itu yang terbaru. Belanja susulan bertanggal lebih lama tidak menimpa harga yang lebih baru. Harga di riwayat belanja bisa dikoreksi.
+- **Resep.** Tombol "Resep" di halaman Produk. Isi bahan dan jumlahnya untuk 1 produk, dalam satuan bahan itu. Biaya bahan dan margin langsung tampil. Produk tanpa resep atau dengan bahan yang belum berharga ditandai dan tidak diberi margin, bukan dianggap gratis.
+- **Biaya bahan tidak dibekukan per pesanan.** Biaya dihitung dari resep dan harga bahan terbaru, jadi kalau harga tepung naik, laba periode lama ikut berubah. Harga jual tetap dibekukan per pesanan seperti sebelumnya.
+- **Kebutuhan bahan.** Halaman Rekap produksi menjumlahkan resep x jumlah pesanan aktif (tanpa yang dibatalkan), membandingkannya dengan stok, dan memberi tanda bila ada yang kurang. Tombol "Catat pemakaian ke stok" membuat catatan "digunakan" sekali saja per jadwal. Bila ditekan lagi setelah ada pesanan tambahan, hanya selisihnya yang dicatat. Bila stok tidak cukup, tidak ada yang tercatat sama sekali.
+- **Laba kotor** = estimasi omzet - biaya bahan. Biaya bahan dihitung dari pesanan yang masuk omzet (terkonfirmasi sampai selesai, per tanggal kirim), bukan dari belanja. Belanja bahan pada periode itu (uang keluar) ditampilkan terpisah karena bisa berbeda dari bahan yang terpakai.
+- **Estimasi laba** (owner saja) = laba kotor - gaji. Gaji diambil dari total slip bulan yang tercakup (slip draft dan dibayar). Bila rentang tanggal hanya sebagian bulan, gaji dibagi per hari. Bulan yang belum punya slip untuk karyawan aktif ditandai "belum lengkap" supaya laba tidak terlihat lebih besar dari kenyataan.
+- **Akun admin** melihat biaya bahan dan laba kotor, tetapi tidak melihat gaji, estimasi laba, dan ringkasan penggajian (server tidak mengirimkannya).
+- **Belum termasuk**: sewa, listrik, kemasan, ongkos kirim, dan biaya lain. Estimasi laba di sini bukan laba akuntansi.
+- Satuan bahan tidak bisa diubah setelah bahan punya riwayat, resep, atau harga (kode `UNIT_LOCKED`). Bahan yang dipakai resep tidak bisa dihapus (`INGREDIENT_IN_USE`).
+- Data contoh: harga bahan dan resep di seed hanyalah angka karangan untuk demo. "Paket Alit" sengaja dibiarkan tanpa resep untuk memperlihatkan peringatannya, karena isi paketnya belum dikonfirmasi. Slip gaji bulan berjalan sengaja tidak dibuat di seed, jadi Omzet menampilkan peringatan "gaji belum lengkap" sampai Anda menekan "Buat slip gaji".
+
+**Sudah menjalankan versi sebelumnya?** Hentikan backend, ganti filenya, lalu jalankan `npm run migrate` di folder `backend` (aman diulang, data lama tetap).
+Bahan lama akan tampil "belum berharga" sampai harganya diisi. Untuk data contoh yang baru, jalankan `npm run seed -- --reset`.
+
+## Pengujian backend
 
 ```bash
 cd backend
@@ -92,9 +118,12 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/tewiwi_test npm te
 ```
 
 Nama database uji harus mengandung kata `test` karena pengujian mengosongkan skema `public`.
-Ada 30 tes: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
+Ada 44 tes: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
 ubah dan batalkan pesanan, rekap produksi dan H-2, ledger stok, omzet, dashboard, serta akses khusus owner,
-perhitungan slip gaji, penguncian setelah dibayar, dan ringkasan penggajian.
+perhitungan slip gaji, penguncian setelah dibayar, dan ringkasan penggajian. Empat belas tes terakhir khusus keterkaitan:
+harga belanja ke harga bahan, resep ke biaya bahan, pesanan ke omzet dan laba, kebutuhan dan pencatatan pemakaian bahan,
+gaji ke estimasi laba (termasuk pembagian per hari), dan angka yang sama di Omzet, Ringkasan, dan Penggajian. Hasil hitungan
+di tes ditulis dari hitungan tangan, bukan dari kode yang diuji.
 
 ## Ringkasan API
 
@@ -114,10 +143,14 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 | PATCH | /orders/:id/status | Ubah status sesuai alur yang diizinkan |
 | POST | /orders/:id/cancel | Batalkan pesanan |
 | GET | /production?date=YYYY-MM-DD | Rekap produksi satu tanggal kirim |
-| GET, POST | /ingredients | Bahan dan saldo stok |
-| PUT, DELETE | /ingredients/:id | Ubah dan hapus bahan |
-| GET, POST | /ingredients/:id/movements | Riwayat dan catat stok masuk, keluar, digunakan, terbuang |
-| GET | /revenue?from&to | Estimasi omzet per periode tanggal kirim |
+| GET, POST | /ingredients | Bahan, saldo stok, harga per satuan, dan nilai stok |
+| PUT, DELETE | /ingredients/:id | Ubah (termasuk harga) dan hapus bahan |
+| GET, POST | /ingredients/:id/movements | Riwayat dan catat stok masuk (dengan total harga belanja), keluar, digunakan, terbuang |
+| PATCH | /ingredients/:id/movements/:movementId | Koreksi total harga pada catatan belanja |
+| GET | /ingredients/purchases?from&to | Daftar belanja bahan pada periode dan totalnya |
+| GET, PUT | /products/:id/recipe | Baca dan ganti resep (bahan dan jumlah per 1 produk) |
+| POST | /production/consume | Catat pemakaian bahan satu tanggal kirim ke stok (hanya selisih yang belum tercatat) |
+| GET | /revenue?from&to | Estimasi omzet, biaya bahan, laba kotor, dan (owner saja) gaji serta estimasi laba per periode tanggal kirim (maksimal 36 bulan) |
 | GET | /dashboard | Ringkasan halaman utama |
 | GET, POST | /employees | Daftar dan tambah karyawan (owner saja, `?active=true`) |
 | PUT, DELETE | /employees/:id | Ubah dan hapus karyawan (hapus ditolak bila sudah punya slip) |
@@ -128,7 +161,8 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 
 Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang sering muncul:
 `CAPACITY_EXCEEDED`, `INVALID_TRANSITION`, `ORDER_LOCKED`, `INSUFFICIENT_STOCK`, `VALIDATION_ERROR`,
-`FORBIDDEN`, `PAYROLL_LOCKED`, `PAYROLL_INCOMPLETE`.
+`FORBIDDEN`, `PAYROLL_LOCKED`, `PAYROLL_INCOMPLETE`, `UNIT_LOCKED`, `INGREDIENT_IN_USE`, `INGREDIENT_INACTIVE`,
+`NOT_A_PURCHASE`, `NOTHING_TO_RECORD`.
 
 ## Asumsi yang perlu dikonfirmasi ke Tewiwi
 
@@ -136,10 +170,13 @@ Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang ser
 2. Kapasitas dihitung per tanggal kirim, bukan per produk. Angka kapasitas contoh (30 sampai 40) hanya tebakan.
 3. Persiapan dimulai H-2 sebelum tanggal kirim.
 4. Estimasi omzet dihitung berdasarkan tanggal kirim dan bukan berarti uang sudah diterima atau laba.
-5. Peran `owner` dan `admin` punya hak yang sama, kecuali karyawan dan penggajian yang hanya untuk `owner`.
+5. Peran `owner` dan `admin` punya hak yang sama, kecuali karyawan, penggajian, gaji dalam laba, dan estimasi laba yang hanya untuk `owner`.
 6. Pesanan baru dari Tally dicatat manual. Integrasi otomatis belum dibuat.
-7. Gaji bulanan dibayar penuh tanpa hitungan prorata. Karyawan yang masuk di tengah bulan perlu disesuaikan lewat kolom potongan.
+7. Pada slip, gaji bulanan dibayar penuh tanpa hitungan prorata. Karyawan yang masuk di tengah bulan perlu disesuaikan lewat kolom potongan. (Hanya saat menghitung laba untuk rentang sebagian bulan, total gaji bulan itu dibagi per hari.)
 8. Komisi karyawan diisi manual sampai aturannya jelas. Tunjangan dan potongan juga manual.
+9. Resep dan harga bahan di data contoh hanya angka karangan. Tewiwi perlu mengisi resep dan harga yang sebenarnya, termasuk susut atau bahan yang terbuang saat produksi.
+10. Biaya bahan memakai harga bahan terbaru, tidak dibekukan per pesanan. Bila Tewiwi ingin biaya dibekukan seperti harga jual, itu perubahan terpisah.
+11. Biaya lain (sewa, listrik, kemasan, ongkos kirim, komisi platform) belum dihitung dalam laba.
 
 ## Tema
 

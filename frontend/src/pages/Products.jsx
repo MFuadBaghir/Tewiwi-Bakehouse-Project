@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ListChecks, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { del, get, post, put } from '../api.js';
 import { useFetch } from '../hooks.js';
 import { Alert, ConfirmDialog, EmptyState, ErrorBox, Field, Loading, Modal, PageHeader, useToast } from '../ui.jsx';
-import { rupiah } from '../format.js';
+import { COST_REASON_LABEL, lineCost, num, pct, rupiah, smallUnitHint, unitPrice } from '../format.js';
 
 const CATEGORIES = ['Soft sourdough', 'Salt bread', 'Loaf', 'Brownies', 'Paket', 'Lainnya'];
 
@@ -11,6 +11,7 @@ export default function ProductsPage() {
   const toast = useToast();
   const { data, error, loading, reload } = useFetch(() => get('/api/products'), []);
   const [form, setForm] = useState(null);
+  const [recipe, setRecipe] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
   async function toggleActive(p) {
@@ -36,17 +37,23 @@ export default function ProductsPage() {
   }
 
   const list = data ?? [];
+  const incomplete = list.filter((p) => p.is_active && !p.cost_complete);
   return (
     <>
       <PageHeader
         title="Produk"
-        subtitle="Harga di sini dipakai untuk pesanan baru. Pesanan lama tetap memakai harga saat dicatat, jadi omzet lama tidak berubah."
+        subtitle="Harga jual dipakai untuk pesanan baru; pesanan lama tetap memakai harga saat dicatat. Biaya bahan dihitung dari resep dan harga bahan terbaru."
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setForm({ product: null })}>
             <Plus size={18} /> Tambah produk
           </button>
         }
       />
+      {incomplete.length > 0 && (
+        <Alert kind="warn">
+          <strong>{incomplete.length} produk dijual belum punya biaya bahan yang lengkap:</strong> {incomplete.map((p) => p.name).join(', ')}. Isi resep dan harga bahannya agar laba di halaman Omzet akurat.
+        </Alert>
+      )}
       <ErrorBox error={error} onRetry={reload} />
       {!data && loading ? (
         <Loading />
@@ -60,10 +67,9 @@ export default function ProductsPage() {
             <thead>
               <tr>
                 <th>Produk</th>
-                <th>Kategori</th>
-                <th className="right">Harga</th>
-                <th className="right">Unit kapasitas</th>
-                <th>Daya tahan</th>
+                <th className="right">Harga jual</th>
+                <th className="right">Biaya bahan</th>
+                <th className="right">Margin</th>
                 <th>Status</th>
                 <th />
               </tr>
@@ -72,17 +78,48 @@ export default function ProductsPage() {
               {list.map((p) => (
                 <tr key={p.id} className={p.is_active ? '' : 'is-muted'}>
                   <td data-label="Produk">
-                    <strong>{p.name}</strong>
+                    <div>
+                      <strong>{p.name}</strong>
+                      <div className="small muted">
+                        {p.category}, {p.capacity_units} unit kapasitas
+                      </div>
+                      {p.shelf_life_note && (
+                        <div className="small muted clip" title={p.shelf_life_note}>
+                          {p.shelf_life_note}
+                        </div>
+                      )}
+                    </div>
                   </td>
-                  <td data-label="Kategori">{p.category}</td>
-                  <td data-label="Harga" className="right num nowrap">
+                  <td data-label="Harga jual" className="right num nowrap">
                     {rupiah(p.price)}
                   </td>
-                  <td data-label="Unit kapasitas" className="right num">
-                    {p.capacity_units}
+                  <td data-label="Biaya bahan" className="right num nowrap">
+                    {p.recipe_count === 0 ? (
+                      <button type="button" className="badge low" style={{ border: 0, cursor: 'pointer' }} onClick={() => setRecipe(p)}>
+                        {COST_REASON_LABEL.tanpa_resep}
+                      </button>
+                    ) : (
+                      <div>
+                        <strong>{rupiah(p.material_cost)}</strong>
+                        {p.cost_reason === 'bahan_tanpa_harga' ? (
+                          <div className="small" style={{ color: 'var(--danger)' }}>
+                            belum lengkap, {p.unpriced_count} bahan tanpa harga
+                          </div>
+                        ) : (
+                          <div className="small muted">{p.recipe_count} bahan</div>
+                        )}
+                      </div>
+                    )}
                   </td>
-                  <td data-label="Daya tahan" className="small" style={{ maxWidth: 260 }}>
-                    {p.shelf_life_note ?? '-'}
+                  <td data-label="Margin" className="right num nowrap">
+                    {p.margin == null ? (
+                      '-'
+                    ) : (
+                      <div>
+                        <strong className={p.margin < 0 ? 'neg' : ''}>{rupiah(p.margin)}</strong>
+                        <div className="small muted">{pct(p.margin_pct)} dari harga</div>
+                      </div>
+                    )}
                   </td>
                   <td data-label="Status">
                     <button type="button" className={`badge ${p.is_active ? 'good' : 'neutral'}`} style={{ border: 0, cursor: 'pointer' }} onClick={() => toggleActive(p)} title="Klik untuk mengubah status">
@@ -91,6 +128,9 @@ export default function ProductsPage() {
                   </td>
                   <td data-label="">
                     <div className="row-actions">
+                      <button type="button" className="btn btn-sm" onClick={() => setRecipe(p)} aria-label={`Resep ${p.name}`} title="Resep dan biaya bahan">
+                        <ListChecks size={14} /> Resep
+                      </button>
                       <button type="button" className="btn btn-sm" onClick={() => setForm({ product: p })} aria-label={`Ubah ${p.name}`}>
                         <Pencil size={14} />
                       </button>
@@ -117,17 +157,177 @@ export default function ProductsPage() {
           }}
         />
       )}
+      {recipe && (
+        <RecipeForm
+          product={recipe}
+          onClose={() => setRecipe(null)}
+          onSaved={() => {
+            toast.success(`Resep ${recipe.name} disimpan`);
+            setRecipe(null);
+            reload();
+          }}
+        />
+      )}
       {confirmDelete && (
         <ConfirmDialog
           danger
           title={`Hapus ${confirmDelete.name}?`}
-          message="Produk yang sudah dipakai pada pesanan tidak bisa dihapus. Nonaktifkan saja agar tidak muncul saat mencatat pesanan."
+          message="Produk yang sudah dipakai pada pesanan tidak bisa dihapus. Nonaktifkan saja agar tidak muncul saat mencatat pesanan. Resepnya ikut terhapus bila produk dihapus."
           confirmLabel="Hapus produk"
           onConfirm={() => remove(confirmDelete)}
           onClose={() => setConfirmDelete(null)}
         />
       )}
     </>
+  );
+}
+
+function RecipeForm({ product, onClose, onSaved }) {
+  const recipe = useFetch(() => get(`/api/products/${product.id}/recipe`), [product.id]);
+  const ingredients = useFetch(() => get('/api/ingredients'), []);
+  const [lines, setLines] = useState(null);
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (recipe.data && lines === null) {
+      setLines(recipe.data.lines.map((l) => ({ ingredient_id: String(l.ingredient_id), quantity: String(l.quantity) })));
+    }
+  }, [recipe.data, lines]);
+
+  const all = ingredients.data ?? [];
+  const byId = new Map(all.map((i) => [String(i.id), i]));
+  const usedIds = new Set((lines ?? []).map((l) => l.ingredient_id));
+  const update = (index, patch) => setLines(lines.map((l, i) => (i === index ? { ...l, ...patch } : l)));
+
+  // Pratinjau memakai pembulatan yang sama dengan server (per baris, ke rupiah utuh).
+  const costs = (lines ?? []).map((l) => {
+    const ing = byId.get(l.ingredient_id);
+    return ing && Number(l.quantity) > 0 ? lineCost(l.quantity, ing.unit_cost) : null;
+  });
+  const missingPrice = (lines ?? []).some((l) => l.ingredient_id && byId.get(l.ingredient_id)?.unit_cost == null);
+  const total = costs.reduce((s, c) => s + (c ?? 0), 0);
+  const margin = product.price - total;
+
+  async function submit(e) {
+    e.preventDefault();
+    setError(null);
+    const items = [];
+    for (const l of lines) {
+      if (!l.ingredient_id && !l.quantity) continue;
+      const q = Number(l.quantity);
+      if (!l.ingredient_id) return setError({ message: 'Pilih bahan untuk setiap baris, atau hapus baris yang kosong' });
+      if (!(q > 0)) return setError({ message: `Jumlah ${byId.get(l.ingredient_id)?.name ?? 'bahan'} harus lebih dari 0` });
+      items.push({ ingredient_id: Number(l.ingredient_id), quantity: q });
+    }
+    setSaving(true);
+    try {
+      await put(`/api/products/${product.id}/recipe`, { items });
+      onSaved();
+    } catch (err) {
+      setError(err);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const ready = lines !== null && ingredients.data;
+  return (
+    <Modal
+      wide
+      title={`Resep ${product.name}`}
+      onClose={onClose}
+      footer={
+        <>
+          <button type="button" className="btn" onClick={onClose}>
+            Batal
+          </button>
+          <button type="submit" form="recipe-form" className="btn btn-primary" disabled={saving || !ready}>
+            {saving ? 'Menyimpan...' : 'Simpan resep'}
+          </button>
+        </>
+      }
+    >
+      <ErrorBox error={recipe.error ?? ingredients.error} />
+      {!ready ? (
+        <Loading />
+      ) : (
+        <form id="recipe-form" className="stack" onSubmit={submit} noValidate>
+          <p className="muted">
+            Isi jumlah bahan untuk <strong>satu</strong> {product.name}, dalam satuan bahan (misalnya 0,09 kg untuk 90 gram). Resep ini dipakai untuk biaya bahan, kebutuhan bahan di rekap produksi, dan laba.
+          </p>
+          {error && <Alert kind="error">{error.message}</Alert>}
+          {lines.length === 0 && <p className="muted">Belum ada bahan. Tambahkan bahan pertama di bawah.</p>}
+          <div>
+            {lines.map((l, index) => {
+              const ing = byId.get(l.ingredient_id);
+              return (
+                <div className="recipe-line" key={index}>
+                  <select className="select" value={l.ingredient_id} onChange={(e) => update(index, { ingredient_id: e.target.value })} aria-label="Bahan">
+                    <option value="">Pilih bahan...</option>
+                    {all
+                      .filter((i) => i.is_active || String(i.id) === l.ingredient_id)
+                      .map((i) => (
+                        <option key={i.id} value={i.id} disabled={usedIds.has(String(i.id)) && String(i.id) !== l.ingredient_id}>
+                          {i.name} ({i.unit})
+                        </option>
+                      ))}
+                  </select>
+                  <input
+                    className="input num"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputMode="decimal"
+                    value={l.quantity}
+                    onChange={(e) => update(index, { quantity: e.target.value })}
+                    placeholder={ing ? `Jumlah (${ing.unit})` : 'Jumlah'}
+                    aria-label="Jumlah"
+                  />
+                  <button type="button" className="btn btn-sm" onClick={() => setLines(lines.filter((_, i) => i !== index))} aria-label="Hapus baris">
+                    <X size={14} />
+                  </button>
+                  {ing && (
+                    <div className="meta">
+                      {Number(l.quantity) > 0 && smallUnitHint(l.quantity, ing.unit) ? `${smallUnitHint(l.quantity, ing.unit)}. ` : ''}
+                      {ing.unit_cost == null ? (
+                        <span style={{ color: 'var(--danger)' }}>Bahan ini belum punya harga, isi di halaman Stok bahan.</span>
+                      ) : (
+                        <>
+                          Harga {unitPrice(ing.unit_cost)} per {ing.unit}
+                          {costs[index] != null ? `, biaya ${rupiah(costs[index])}` : ''}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <div>
+            <button type="button" className="btn btn-sm" onClick={() => setLines([...lines, { ingredient_id: '', quantity: '' }])}>
+              <Plus size={14} /> Tambah bahan
+            </button>
+          </div>
+          <div className="recipe-total">
+            <div className="spread">
+              <span>Biaya bahan per unit</span>
+              <strong className="num">{rupiah(total)}</strong>
+            </div>
+            <div className="spread">
+              <span>Harga jual</span>
+              <span className="num">{rupiah(product.price)}</span>
+            </div>
+            <div className="spread">
+              <span>Margin</span>
+              <strong className={`num ${margin < 0 ? 'neg' : ''}`}>
+                {missingPrice || lines.length === 0 ? 'Belum lengkap' : `${rupiah(margin)} (${pct(product.price > 0 ? Math.round((margin / product.price) * 1000) / 10 : null)})`}
+              </strong>
+            </div>
+          </div>
+        </form>
+      )}
+    </Modal>
   );
 }
 
@@ -183,6 +383,7 @@ function ProductForm({ product, onClose, onSaved }) {
         {isEdit && product.price !== Number(price) && price !== '' && (
           <Alert kind="info">Harga baru hanya berlaku untuk pesanan yang dicatat setelah ini. Pesanan lama tidak berubah.</Alert>
         )}
+        {!isEdit && <Alert kind="info">Setelah produk disimpan, isi resepnya lewat tombol Resep agar biaya bahan dan laba produk ini ikut terhitung.</Alert>}
         <div className="form-grid">
           <Field label="Nama produk" className="span-2">
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />

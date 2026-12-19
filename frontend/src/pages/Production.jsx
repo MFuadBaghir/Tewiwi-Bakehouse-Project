@@ -1,13 +1,16 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Printer } from 'lucide-react';
-import { get } from '../api.js';
+import { PackageCheck, Printer } from 'lucide-react';
+import { get, post } from '../api.js';
 import { useFetch } from '../hooks.js';
-import { Alert, CapacityBar, EmptyState, ErrorBox, Field, Loading, PageHeader, StatusBadge } from '../ui.jsx';
-import { PREP_LABEL, formatDateLong, formatDay } from '../format.js';
+import { Alert, CapacityBar, ConfirmDialog, EmptyState, ErrorBox, Field, Loading, PageHeader, StatusBadge, useToast } from '../ui.jsx';
+import { COST_REASON_LABEL, PREP_LABEL, formatDateLong, formatDay, num, rupiah } from '../format.js';
 
 export default function ProductionPage() {
+  const toast = useToast();
   const [params, setParams] = useSearchParams();
+  const [confirmUse, setConfirmUse] = useState(false);
+  const [using, setUsing] = useState(false);
   const upcoming = useFetch(() => get('/api/schedules', { upcoming: 'true' }), []);
   const date = params.get('date') ?? '';
 
@@ -22,6 +25,22 @@ export default function ProductionPage() {
   const rec = useFetch(() => (date ? get('/api/production', { date }) : Promise.resolve(null)), [date]);
   const data = rec.data;
   const chips = (upcoming.data ?? []).slice(0, 8);
+
+  async function recordUsage() {
+    setUsing(true);
+    try {
+      const res = await post('/api/production/consume', { date });
+      toast.success(`Pemakaian ${res.recorded.length} bahan dicatat ke stok`);
+      setConfirmUse(false);
+      rec.reload();
+    } catch (err) {
+      setConfirmUse(false);
+      toast.error(err.message);
+      rec.reload();
+    } finally {
+      setUsing(false);
+    }
+  }
 
   return (
     <>
@@ -154,6 +173,9 @@ export default function ProductionPage() {
             </div>
           )}
 
+
+          {data.items.length > 0 && <NeedsSection needs={data.needs} onRecord={() => setConfirmUse(true)} />}
+
           {data.orders.length > 0 && (
             <section className="card">
               <h2 style={{ marginBottom: 10 }}>Pesanan pada tanggal ini</h2>
@@ -172,6 +194,115 @@ export default function ProductionPage() {
           )}
         </div>
       )}
+      {confirmUse && data?.needs && (
+        <ConfirmDialog
+          title="Catat pemakaian bahan ke stok?"
+          message={`Stok akan dikurangi: ${data.needs.ingredients
+            .filter((i) => i.remaining_need > 0)
+            .map((i) => `${i.name} ${num(i.remaining_need)} ${i.unit}`)
+            .join(', ')}. Hanya bagian yang belum tercatat yang dikurangi, jadi tombol ini aman ditekan lagi bila ada pesanan tambahan.`}
+          confirmLabel="Catat ke stok"
+          busy={using}
+          onConfirm={recordUsage}
+          onClose={() => setConfirmUse(false)}
+        />
+      )}
     </>
+  );
+}
+
+function NeedsSection({ needs, onRecord }) {
+  const short = needs.ingredients.filter((i) => i.shortage > 0);
+  return (
+    <section className="stack">
+      <div className="card">
+        <div className="card-head">
+          <div>
+            <h2>Kebutuhan bahan</h2>
+            <p className="muted small">Dari resep produk dikalikan jumlah pesanan aktif, dibandingkan dengan stok sekarang.</p>
+          </div>
+          <button type="button" className="btn btn-primary no-print" onClick={onRecord} disabled={!needs.has_pending_usage}>
+            <PackageCheck size={18} /> Catat pemakaian ke stok
+          </button>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+          <div>
+            <div className="muted small">Perkiraan biaya bahan</div>
+            <div className="hero-number num" style={{ fontSize: 34 }}>
+              {rupiah(needs.material_cost)}
+            </div>
+            <div className="small muted">Jumlah produk x biaya bahan per produk.</div>
+          </div>
+          <div>
+            <div className="muted small">Pemakaian di stok</div>
+            <div style={{ marginTop: 6 }}>
+              {needs.ingredients.length === 0 ? (
+                <span className="muted">Belum ada resep yang terhitung</span>
+              ) : needs.has_pending_usage ? (
+                <span className="badge prep plain">Belum dicatat ke stok</span>
+              ) : (
+                <span className="badge good">Sudah tercatat semua</span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {needs.incomplete_products.length > 0 && (
+        <Alert kind="warn">
+          <strong>Kebutuhan bahan belum lengkap:</strong>{' '}
+          {needs.incomplete_products.map((p) => `${p.product_name} (${COST_REASON_LABEL[p.reason].toLowerCase()})`).join(', ')}. Isi di halaman Produk agar kebutuhan bahan dan biaya akurat.
+        </Alert>
+      )}
+      {short.length > 0 && (
+        <Alert kind="error">
+          <strong>Stok kurang untuk produksi ini:</strong> {short.map((i) => `${i.name} (kurang ${num(i.shortage)} ${i.unit})`).join(', ')}. Belanja dulu dan catat sebagai bahan masuk.
+        </Alert>
+      )}
+
+      {needs.ingredients.length > 0 && (
+        <div className="table-wrap">
+          <table className="table rtable">
+            <thead>
+              <tr>
+                <th>Bahan</th>
+                <th className="right">Dibutuhkan</th>
+                <th className="right">Sudah dicatat</th>
+                <th className="right">Stok sekarang</th>
+                <th>Kondisi</th>
+              </tr>
+            </thead>
+            <tbody>
+              {needs.ingredients.map((i) => (
+                <tr key={i.ingredient_id} className={i.shortage > 0 ? 'need-short' : ''}>
+                  <td data-label="Bahan">
+                    <strong>{i.name}</strong>
+                  </td>
+                  <td data-label="Dibutuhkan" className="right num nowrap">
+                    <strong>{num(i.needed)}</strong> {i.unit}
+                  </td>
+                  <td data-label="Sudah dicatat" className="right num nowrap">
+                    {num(i.recorded)} {i.unit}
+                    {i.surplus_recorded > 0 && <div className="small muted">lebih {num(i.surplus_recorded)} dari kebutuhan</div>}
+                  </td>
+                  <td data-label="Stok sekarang" className="right num nowrap">
+                    {num(i.stock)} {i.unit}
+                  </td>
+                  <td data-label="Kondisi">
+                    {i.remaining_need === 0 ? (
+                      <span className="badge neutral plain">Tercatat</span>
+                    ) : i.shortage > 0 ? (
+                      <span className="badge low">Kurang {num(i.shortage)} {i.unit}</span>
+                    ) : (
+                      <span className="badge good">Cukup</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
