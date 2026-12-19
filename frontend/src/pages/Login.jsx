@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { LogIn } from 'lucide-react';
 import { useAuth } from '../auth.jsx';
 import { Alert, Field } from '../ui.jsx';
-import { ShowcaseScene } from '../doodles.jsx';
+import logo from '../assets/tewiwi-logo.png';
 
 export default function LoginPage() {
   const { login } = useAuth();
@@ -26,16 +26,8 @@ export default function LoginPage() {
 
   return (
     <div className="login">
-      <section className="login-art" aria-hidden="false">
-        <div>
-          <span className="brand-word" style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 44, lineHeight: 1 }}>
-            tewiwi
-          </span>
-          <span className="brand-pill" style={{ marginLeft: 12 }}>
-            bakehouse
-          </span>
-        </div>
-        <ShowcaseScene className="scene" />
+      <section className="login-art">
+        <img className="login-logo" src={logo} alt="Tewiwi Bakehouse" width="640" height="680" />
         <div>
           <h2>Pesanan, produksi, dan omzet dalam satu tempat.</h2>
           <p>Catat pesanan dari Tally atau WhatsApp, atur kapasitas tiap jadwal kirim, dan siapkan produksi H-2 tanpa menghitung manual.</p>

@@ -22,13 +22,13 @@ tewiwi-smart-order/
 - Harga bahan, catatan belanja, resep produk, dan biaya bahan (HPP) per produk. Semuanya menyambung ke laba di halaman Omzet dan Ringkasan (lihat bagian "Harga bahan, resep, dan laba").
 - Kebutuhan bahan per tanggal kirim dihitung dari resep dan pesanan, lengkap dengan tombol untuk mencatat pemakaian ke stok.
 - Karyawan dan penggajian (khusus akun owner, lihat bagian di bawah). Total gaji ikut mengurangi estimasi laba.
-- Chatbot "Tanya Data": tanya pesanan, omzet, produksi, stok, dan harga bahan dengan bahasa sehari-hari. Memakai Groq (gratis), hanya membaca data (lihat bagian "Chatbot Tanya Data").
+- Chatbot "Kak Wiwi": tombol bulat di pojok kanan bawah setiap halaman. Kak Wiwi adalah baker perempuan yang ceria, wajahnya memakai maskot Tewiwi. Ia membaca data toko (pesanan, omzet, produksi, stok, harga bahan) dan juga menjawab pertanyaan umum seputar baking. Memakai Groq (gratis), hanya membaca data (lihat bagian "Chatbot Kak Wiwi").
 - Login dengan JWT. Tidak ada data pribadi pelanggan di database (hanya label pemesan dan kanal).
 
 ## Belum ada (tahap berikutnya)
 
 - Model prediksi permintaan dan API inferensinya.
-- Ringkasan otomatis terjadwal dengan Generative AI. Chatbot Tanya Data sudah ada, tetapi hanya menjawab saat ditanya.
+- Ringkasan otomatis terjadwal dengan Generative AI. Chatbot Kak Wiwi sudah ada, tetapi hanya menjawab saat ditanya.
 - Perhitungan komisi otomatis. Aturannya belum dikonfirmasi Tim Asah, jadi komisi untuk sementara diisi manual pada kolom bonus atau komisi di slip gaji.
 
 ## Menjalankan secara lokal
@@ -114,9 +114,15 @@ Alur datanya satu arah supaya angkanya tidak berbeda antar halaman:
 
 **Sudah menjalankan versi sebelumnya?** Hentikan backend, ganti filenya, lalu jalankan `npm run migrate` di folder `backend` (aman diulang). Bila versi lama Anda menyimpan satu harga per bahan, harga itu dipindahkan ke riwayat sebagai catatan harga bertanggal hari migrasi (hanya yang belum ada di riwayat belanja), lalu kolom lamanya (`ingredients.unit_cost`) dihapus. Buat cadangan database dulu bila datanya penting. Bahan yang belum pernah punya harga tampil "belum berharga" sampai harganya diisi. Untuk data contoh yang baru, jalankan `npm run seed -- --reset`.
 
-## Chatbot Tanya Data (Groq)
+## Chatbot Kak Wiwi (Groq)
 
-Halaman **Tanya Data** (menu di samping) membiarkan pengguna bertanya dengan bahasa sehari-hari, misalnya "berapa omzet minggu ini?" atau "bahan apa yang hampir habis?".
+Di pojok kanan bawah setiap halaman ada tombol bulat bergambar maskot Tewiwi. Klik untuk membuka percakapan dengan **Kak Wiwi**, baker perempuan yang ceria. Di ponsel, panelnya terbuka layar penuh. Tekan Esc atau tombol silang untuk menutup.
+
+Kak Wiwi bisa dua hal:
+- **Data toko.** Contoh: "berapa omzet minggu ini?", "bahan apa yang hampir habis?", "besok kirim apa saja?". Jawabannya diambil dari data aplikasi, dan di bawah jawaban muncul tautan "Sumber data" ke halaman terkait.
+- **Pertanyaan umum.** Sapaan, tips baking, pengganti bahan, cara menyimpan roti, hitungan sederhana, pengetahuan umum, dan cara memakai aplikasi ini. Pertanyaan seperti ini dijawab langsung tanpa membaca data toko.
+
+Kepribadiannya diatur di `buildSystemPrompt` (`backend/src/lib/chatTools.js`): memanggil pengguna "Kak", menyebut diri "aku", sesekali memakai perumpamaan dapur, tidak memakai emoji dan simbol hias, dan jujur bahwa ia asisten AI bila ditanya sungguh-sungguh. Nama tampilannya adalah konstanta `ASSISTANT_NAME` di berkas yang sama. Angka toko selalu berasal dari hasil fungsi, bukan karangan model; bila datanya tidak ada, Kak Wiwi mengatakannya.
 
 **Cara kerjanya.** Browser mengirim pertanyaan ke backend (`POST /api/chat`). Backend meneruskannya ke model di Groq bersama daftar fungsi baca-saja. Bila model butuh data, ia meminta sebuah fungsi, backend menjalankannya ke database (memakai kode yang sama dengan halaman Omzet, Stok, Produksi, dan seterusnya, jadi angkanya sama), lalu hasilnya dikembalikan ke model untuk dirangkai menjadi jawaban. Satu pertanyaan memakai paling banyak 4 putaran. Model tidak pernah menulis SQL dan tidak punya akses langsung ke database.
 
@@ -126,7 +132,7 @@ Fungsi yang tersedia: ringkasan omzet dan laba, daftar pesanan, rekap produksi, 
 
 1. Buat kunci API di https://console.groq.com/keys (paket gratis, tanpa kartu kredit).
 2. Di `backend/.env` isi `LLM_API_KEY=...` (salin dari `.env.example` bila belum ada).
-3. Jalankan ulang backend. Halaman Tanya Data langsung aktif. Sebelum kunci diisi, halaman itu hanya menampilkan petunjuk pengaktifan.
+3. Jalankan ulang backend. Kak Wiwi langsung aktif. Sebelum kunci diisi, panel chat hanya menampilkan petunjuk pengaktifan (untuk akun admin: minta owner mengaktifkan).
 
 Kunci hanya dibaca backend. Jangan memasangnya di frontend (variabel berawalan `VITE_` ikut terkirim ke browser) dan jangan commit file `.env`. Bila kunci pernah bocor, hapus dan buat yang baru di console Groq.
 
@@ -135,7 +141,7 @@ Kunci hanya dibaca backend. Jangan memasangnya di frontend (variabel berawalan `
 | `LLM_API_KEY` | kosong | Kunci Groq. Kosong berarti fitur nonaktif. `GROQ_API_KEY` juga dikenali. |
 | `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Alamat API. Penyedia lain yang kompatibel OpenAI bisa dipakai dengan mengganti tiga variabel `LLM_*`. |
 | `LLM_MODEL` | `llama-3.3-70b-versatile` | Model. Alternatif: `openai/gpt-oss-120b`. Pilih yang mendukung tool use di daftar model Groq. |
-| `CHAT_PER_MINUTE` | 5 | Pertanyaan per pengguna per menit. |
+| `CHAT_PER_MINUTE` | 3 | Pertanyaan per pengguna per menit. |
 | `CHAT_PER_DAY` | 40 | Pertanyaan per hari untuk seluruh aplikasi. |
 | `CHAT_INCLUDE_PAYROLL` | `false` | Lihat bagian data yang dikirim. |
 | `LLM_TIMEOUT_MS`, `LLM_MAX_TOKENS` | 25000, 700 | Batas waktu tunggu dan panjang jawaban. |
@@ -172,10 +178,10 @@ Backend hanya membuat satu koneksi HTTPS keluar ke `api.groq.com`. Tidak perlu G
 
 ### Yang perlu diketahui
 
-- **Panggilan ke Groq asli belum diuji dari lingkungan pengembangan ini** karena tidak ada kunci. Alur tool calling diuji penuh terhadap server tiruan yang meniru format API OpenAI/Groq (25 tes di `backend/test/chat.test.js`) dan di browser. Uji pertama dengan kunci Anda: tanyakan "berapa omzet bulan ini?" lalu bandingkan angkanya dengan halaman Estimasi omzet; tanyakan juga "pesanan apa yang menunggu?" dan "bahan apa yang menipis?".
+- **Panggilan ke Groq asli belum diuji dari lingkungan pengembangan ini** karena tidak ada kunci. Alur tool calling diuji penuh terhadap server tiruan yang meniru format API OpenAI/Groq (29 tes di `backend/test/chat.test.js`) dan di browser. Uji pertama dengan kunci Anda: tanyakan "berapa omzet bulan ini?" lalu bandingkan angkanya dengan halaman Estimasi omzet; tanyakan juga "pesanan apa yang menunggu?", "bahan apa yang menipis?", dan satu pertanyaan umum seperti "pengganti butter untuk brownies apa?". Gaya bicara Kak Wiwi ditentukan model, jadi kalimatnya bisa sedikit berbeda dari contoh.
 - Model bahasa bisa salah merangkai kalimat atau salah menafsirkan pertanyaan. Angka berasal dari fungsi, tetapi tetap periksa angka penting di halaman terkait. Setiap jawaban menampilkan "Sumber data" berupa tautan ke halamannya.
 - Model kecil kadang salah menyusun pemanggilan fungsi. Backend mencoba ulang sekali, dan argumen yang kacau ditolak dengan pesan yang dibaca model untuk memperbaiki dirinya.
-- Percakapan hanya disimpan di tab browser (sessionStorage) dan hilang saat tab ditutup atau saat menekan "Hapus percakapan". Server tidak menyimpan riwayat percakapan.
+- Percakapan hanya disimpan di tab browser (sessionStorage) dan hilang saat tab ditutup atau saat menekan tombol hapus percakapan di panel. Server tidak menyimpan riwayat percakapan.
 - Menambah fungsi baru: tambahkan satu entri di `backend/src/lib/chatTools.js` (nama, deskripsi, skema argumen, dan fungsi `run` yang hanya membaca). Jaga hasilnya kecil dan jangan masukkan teks bebas atau data pribadi.
 
 ## Pengujian backend
@@ -186,7 +192,7 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/tewiwi_test npm te
 ```
 
 Nama database uji harus mengandung kata `test` karena pengujian mengosongkan skema `public`.
-Ada 72 tes (47 di `api.test.js` dan 25 di `chat.test.js`). Rincian 47 tes pertama: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
+Ada 76 tes (47 di `api.test.js` dan 29 di `chat.test.js`). Rincian 47 tes pertama: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
 ubah dan batalkan pesanan, rekap produksi dan H-2, ledger stok, omzet, dashboard, serta akses khusus owner,
 perhitungan slip gaji, penguncian setelah dibayar, dan ringkasan penggajian. Tujuh belas tes terakhir khusus keterkaitan:
 riwayat harga dari belanja dan catatan harian, biaya pesanan yang mengikuti harga pada tanggal kirim (termasuk harga yang naik di tengah periode),
@@ -194,7 +200,7 @@ resep ke biaya bahan, pesanan ke omzet dan laba, kebutuhan dan pencatatan pemaka
 gaji ke estimasi laba (termasuk pembagian per hari), angka yang sama di Omzet, Ringkasan, dan Penggajian, serta migrasi dari versi lama. Hasil hitungan
 di tes ditulis dari hitungan tangan, bukan dari kode yang diuji.
 
-Dua puluh lima tes di `chat.test.js` memakai PostgreSQL sungguhan dan server tiruan bergaya OpenAI: alur tool calling dan id pemanggilan, angka yang diterima model sama dengan API aplikasi (dengan hitungan tangan), catatan pesanan tidak dikirim, hak akses owner dan admin serta data gaji, fungsi karangan model ditolak, argumen kacau, batas laju (menit, hari, pengembalian jatah), galat 401, 404, 429, 503, timeout dan `tool_use_failed`, pembersihan jawaban, dan bahwa tidak ada data yang berubah.
+Dua puluh sembilan tes di `chat.test.js` memakai PostgreSQL sungguhan dan server tiruan bergaya OpenAI: alur tool calling dan id pemanggilan, angka yang diterima model sama dengan API aplikasi (dengan hitungan tangan), catatan pesanan tidak dikirim, hak akses owner dan admin serta data gaji, fungsi karangan model ditolak, argumen kacau, batas laju (menit, hari, pengembalian jatah), galat 401, 404, 429, 503, timeout dan `tool_use_failed`, pembersihan jawaban (termasuk emoji, tanda pisah, dan panah), persona Kak Wiwi di prompt, pertanyaan umum yang dijawab tanpa memanggil fungsi, pertanyaan campuran, dan bahwa tidak ada data yang berubah.
 
 ## Ringkasan API
 
@@ -225,8 +231,8 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 | POST | /production/consume | Catat pemakaian bahan satu tanggal kirim ke stok (hanya selisih yang belum tercatat) |
 | GET | /revenue?from&to | Estimasi omzet, biaya bahan, laba kotor, dan (owner saja) gaji serta estimasi laba per periode tanggal kirim (maksimal 36 bulan) |
 | GET | /dashboard | Ringkasan halaman utama |
-| POST | /chat | Tanya Data: kirim riwayat percakapan (maksimal 12 pesan), jawaban dirangkai model dari fungsi baca-saja |
-| GET | /chat/status | Chatbot aktif atau tidak, model, sisa jatah pertanyaan, dan fungsi yang tersedia untuk akun ini |
+| POST | /chat | Kak Wiwi: kirim riwayat percakapan (maksimal 12 pesan), jawaban dirangkai model dari fungsi baca-saja |
+| GET | /chat/status | Chatbot aktif atau tidak, nama asisten, model, sisa jatah pertanyaan, dan fungsi yang tersedia untuk akun ini |
 | GET, POST | /employees | Daftar dan tambah karyawan (owner saja, `?active=true`) |
 | PUT, DELETE | /employees/:id | Ubah dan hapus karyawan (hapus ditolak bila sudah punya slip) |
 | GET | /payroll?period=YYYY-MM | Slip, ringkasan, dan karyawan yang belum dibuatkan slip (owner saja) |
@@ -255,8 +261,15 @@ Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang ser
 12. Biaya lain (sewa, listrik, kemasan, ongkos kirim, komisi platform) belum dihitung dalam laba.
 13. Chatbot memakai layanan pihak ketiga (Groq), jadi pertanyaan dan hasil data yang dibutuhkan keluar dari server Tewiwi. Perlu persetujuan Tewiwi, terutama bila data gaji dan laba bersih ingin diaktifkan.
 
-## Tema
+## Tema, logo, dan maskot
 
-Palet diambil dari akun Instagram tewiwi.house: biru tinta, biru kobalt, biru pucat, krem, dan cokelat kerak roti.
-Font Fredoka untuk judul dan DM Sans untuk isi. Logo dan karakter asli Tewiwi tidak disalin. Ilustrasi di aplikasi
-dibuat sendiri. Ganti dengan aset resmi bila Tewiwi memberikannya.
+Warna aplikasi mengikuti logo resmi Tewiwi Bakehouse: biru tua `#0441a5` untuk garis tepi dan tombol utama, biru muda `#9cc9eb` untuk isian huruf, serta latar putih dan biru sangat pucat. Warna hangat (kuning roti dan cokelat) hanya dipakai sebagai penanda peringatan, misalnya kapasitas hampir penuh, banner persiapan H-2, dan stok menipis.
+Font Fredoka untuk judul dan DM Sans untuk isi. Semua warna ada sebagai variabel CSS di bagian atas `frontend/src/styles.css`, jadi mudah disesuaikan bila Tewiwi mengubah identitas visualnya.
+
+Logo dan maskot berasal dari berkas logo resmi yang diberikan Tewiwi. Berkas itu hanya dipotong, diperkecil, dan dikompres, tidak digambar ulang:
+- `frontend/src/assets/tewiwi-logo.png`: logo lengkap dengan maskot (halaman masuk).
+- `frontend/src/assets/tewiwi-wordmark.png`: tulisan "téwiwi bakehouse" saja (menu samping dan bilah atas di ponsel).
+- `frontend/src/assets/tewiwi-mascot.png`: wajah maskot (tombol chat, avatar Kak Wiwi, dan tampilan data kosong).
+- `frontend/public/favicon.png` dan `apple-touch-icon.png`: ikon tab dan layar utama.
+
+Aset ini milik Tewiwi, jadi pakai hanya untuk keperluan Tewiwi. Bila Tewiwi punya berkas vektor (SVG) atau PNG beresolusi lebih tinggi, ganti berkas di atas dengan nama yang sama.

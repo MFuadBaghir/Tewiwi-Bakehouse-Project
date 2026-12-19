@@ -88,6 +88,10 @@ export function plainText(text) {
     .replace(/[\u2018\u2019]/g, "'")
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/^#{1,6}\s+/gm, '')
+    // Emoji (dan penyambung/penanda variasinya) dibuang, karena aplikasi tidak memakai simbol semacam itu.
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
     .trim();
 }
 

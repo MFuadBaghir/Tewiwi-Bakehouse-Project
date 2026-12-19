@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 import { STATUS_LABEL } from './format.js';
-import { LoafDoodle } from './doodles.jsx';
+import mascot from './assets/tewiwi-mascot.png';
 
 /* ---------- Toast ---------- */
 const ToastContext = createContext(null);
@@ -172,7 +172,7 @@ export function Loading({ text = 'Memuat data...' }) {
 export function EmptyState({ title, text, action }) {
   return (
     <div className="empty">
-      <LoafDoodle />
+      <img className="empty-mascot" src={mascot} width="92" height="92" alt="" />
       <h3>{title}</h3>
       {text && <p>{text}</p>}
       {action}

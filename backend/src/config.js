@@ -22,7 +22,7 @@ export const config = {
     model: (process.env.LLM_MODEL ?? 'llama-3.3-70b-versatile').trim(),
     timeoutMs: Number(process.env.LLM_TIMEOUT_MS ?? 25000),
     maxOutputTokens: Number(process.env.LLM_MAX_TOKENS ?? 700),
-    perMinute: Number(process.env.CHAT_PER_MINUTE ?? 5),
+    perMinute: Number(process.env.CHAT_PER_MINUTE ?? 3),
     perDay: Number(process.env.CHAT_PER_DAY ?? 40),
     // Data gaji dan laba bersih tidak dikirim ke penyedia model kecuali owner mengaktifkannya sendiri.
     includePayroll: (process.env.CHAT_INCLUDE_PAYROLL ?? 'false').toLowerCase() === 'true',

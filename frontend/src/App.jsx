@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, HandCoins, LayoutDashboard, LogOut, Menu, MessageCircleQuestion, Package, Users } from 'lucide-react';
+import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, HandCoins, LayoutDashboard, LogOut, Menu, Package, Users } from 'lucide-react';
 import { useAuth } from './auth.jsx';
 import { EmptyState, Loading, PageHeader } from './ui.jsx';
 import LoginPage from './pages/Login.jsx';
@@ -13,7 +13,8 @@ import StockPage from './pages/Stock.jsx';
 import RevenuePage from './pages/Revenue.jsx';
 import EmployeesPage from './pages/Employees.jsx';
 import PayrollPage from './pages/Payroll.jsx';
-import ChatPage from './pages/Chat.jsx';
+import ChatWidget from './components/ChatWidget.jsx';
+import wordmark from './assets/tewiwi-wordmark.png';
 
 const NAV = [
   { to: '/', label: 'Ringkasan', icon: LayoutDashboard, end: true },
@@ -23,7 +24,6 @@ const NAV = [
   { to: '/produk', label: 'Produk', icon: Croissant },
   { to: '/stok', label: 'Stok bahan', icon: Package },
   { to: '/omzet', label: 'Estimasi omzet', icon: Banknote },
-  { to: '/tanya', label: 'Tanya Data', icon: MessageCircleQuestion },
   { to: '/karyawan', label: 'Karyawan', icon: Users, ownerOnly: true },
   { to: '/gaji', label: 'Penggajian', icon: HandCoins, ownerOnly: true },
 ];
@@ -31,8 +31,7 @@ const NAV = [
 function Brand({ sub = true }) {
   return (
     <NavLink to="/" className="brand" aria-label="Tewiwi Bakehouse, ke halaman ringkasan">
-      <span className="brand-word">tewiwi</span>
-      <span className="brand-pill">bakehouse</span>
+      <img className="brand-logo" src={wordmark} alt="Tewiwi Bakehouse" width="560" height="234" />
       {sub && <span className="brand-sub">Smart Order</span>}
     </NavLink>
   );
@@ -49,7 +48,7 @@ function Layout() {
     <div className="shell">
       <div className="topbar no-print">
         <NavLink to="/" className="brand" style={{ padding: 0 }} aria-label="Tewiwi Bakehouse">
-          <span className="brand-word">tewiwi</span>
+          <img className="brand-logo" src={wordmark} alt="Tewiwi Bakehouse" width="560" height="234" />
         </NavLink>
         <button type="button" className="icon-btn" onClick={() => setOpen((v) => !v)} aria-label="Buka menu" aria-expanded={open}>
           <Menu size={24} />
@@ -80,6 +79,7 @@ function Layout() {
       <main className="main">
         <Outlet />
       </main>
+      <ChatWidget />
     </div>
   );
 }
@@ -118,7 +118,6 @@ export default function App() {
         <Route path="produk" element={<ProductsPage />} />
         <Route path="stok" element={<StockPage />} />
         <Route path="omzet" element={<RevenuePage />} />
-        <Route path="tanya" element={<ChatPage />} />
         <Route path="karyawan" element={<OwnerOnly><EmployeesPage /></OwnerOnly>} />
         <Route path="gaji" element={<OwnerOnly><PayrollPage /></OwnerOnly>} />
       </Route>

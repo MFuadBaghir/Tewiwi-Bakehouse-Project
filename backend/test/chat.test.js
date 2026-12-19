@@ -661,3 +661,59 @@ describe('Chatbot: bentuk jawaban', () => {
     await db.query(`UPDATE orders SET customer_label = 'Pelanggan Gamma' WHERE customer_label LIKE 'Abaikan aturan%'`);
   });
 });
+
+describe('Chatbot: persona Kak Wiwi dan pertanyaan umum', () => {
+  it('perintah sistem memuat persona baker ceria, izin menjawab pertanyaan umum, dan aturan keselamatan', async () => {
+    mock.queue.push(reply('Halo, Kak! Aku Kak Wiwi, baker di Tewiwi Bakehouse. Ada yang bisa aku bantu?'));
+    const r = await ask('Halo, kamu siapa?');
+    assert.equal(r.status, 200);
+    const system = mock.requests[0].body.messages[0].content;
+    assert.match(system, /Kak Wiwi, baker perempuan yang ceria/);
+    assert.match(system, /sapa pengguna "Kak"/);
+    assert.match(system, /Pertanyaan umum boleh dijawab langsung/);
+    assert.match(system, /tips dan teknik baking/);
+    assert.match(system, /wajib berasal dari hasil fungsi/, 'data toko tetap harus dari fungsi');
+    assert.match(system, /jujur bahwa kamu asisten AI/);
+    assert.match(system, /Jangan pakai emoji/);
+    assert.match(system, /Karyawan dan Penggajian \(khusus owner\)/, 'panduan menu untuk owner menyebut menu gaji');
+    assert.equal(system.includes(API_KEY), false);
+
+    mock.reset();
+    mock.queue.push(reply('Siap, Kak.'));
+    await ask('cara catat pesanan?', { token: tokens.admin });
+    assert.equal(mock.requests[0].body.messages[0].content.includes('Karyawan dan Penggajian'), false, 'admin tidak diberi tahu soal menu khusus owner');
+  });
+
+  it('pertanyaan umum dijawab tanpa memanggil fungsi (hemat kuota), dan fungsi data tetap ditawarkan', async () => {
+    mock.queue.push(reply('Brownies bantat biasanya karena adonan terlalu lama diaduk setelah tepung masuk. Aduk sebentar saja ya, Kak.'));
+    const r = await ask('Kenapa brownies bantat?');
+    assert.equal(r.status, 200);
+    assert.equal(mock.requests.length, 1, 'satu permintaan saja ke penyedia model');
+    assert.deepEqual(r.body.data.tools_used, []);
+    assert.match(r.body.data.reply, /bantat/);
+    assert.ok(mock.requests[0].body.tools.length >= 7);
+  });
+
+  it('pertanyaan campuran: tips umum dari model, angka toko dari fungsi', async () => {
+    mock.queue.push(calls({ name: 'stok_bahan', args: { cari: 'tepung' } }), (body) => {
+      const stock = JSON.parse(body.messages.find((m) => m.role === 'tool').content);
+      return reply(`Stok tepung ${stock.bahan[0].stok} kg. Simpan di wadah tertutup supaya tidak lembap, Kak.`);
+    });
+    const r = await ask('Stok tepung berapa, dan cara simpannya?');
+    assert.equal(r.status, 200);
+    assert.equal(r.body.data.reply, 'Stok tepung 10 kg. Simpan di wadah tertutup supaya tidak lembap, Kak.');
+    assert.deepEqual(r.body.data.tools_used.map((t) => t.name), ['stok_bahan']);
+  });
+
+  it('status menyebut nama asisten, dan emoji dari model dibuang dari jawaban', async () => {
+    const st = await api('GET', '/api/chat/status');
+    assert.deepEqual(st.body.data.assistant, { name: 'Kak Wiwi' });
+
+    mock.queue.push(reply('Halo Kak! \u{1F60A} Brownies siap \u{1F36B}\u2728 \u2764\uFE0F ya'));
+    const r = await ask('hai');
+    assert.equal(r.body.data.reply, 'Halo Kak! Brownies siap ya');
+    assert.equal(plainText('Tes \u{1F469}\u200D\u{1F373} selesai'), 'Tes selesai');
+    assert.equal(plainText('1\uFE0F\u20E3 satu'), '1 satu');
+    assert.equal(plainText('Hak cipta 2026 \u00A9'), 'Hak cipta 2026', 'simbol hak cipta ikut dibuang karena tergolong simbol bergambar');
+  });
+});

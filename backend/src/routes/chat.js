@@ -4,7 +4,7 @@ import { ah, ApiError } from '../lib/errors.js';
 import { parse } from '../lib/validate.js';
 import { today } from '../lib/clock.js';
 import { LlmError, isConfigured, runToolConversation } from '../lib/llm.js';
-import { buildSystemPrompt, buildToolset } from '../lib/chatTools.js';
+import { ASSISTANT_NAME, buildSystemPrompt, buildToolset } from '../lib/chatTools.js';
 
 const MAX_MESSAGES = 12;
 const MAX_CONTENT = 2000;
@@ -86,7 +86,7 @@ function toApiError(err) {
 export default function chatRouter({ db, config }) {
   const r = Router();
   const llm = config.llm;
-  const limiter = createChatLimiter({ perMinute: llm?.perMinute ?? 5, perDay: llm?.perDay ?? 40 });
+  const limiter = createChatLimiter({ perMinute: llm?.perMinute ?? 3, perDay: llm?.perDay ?? 40 });
   const includePayroll = Boolean(llm?.includePayroll);
 
   r.get(
@@ -96,8 +96,9 @@ export default function chatRouter({ db, config }) {
       res.json({
         data: {
           enabled: isConfigured(llm),
+          assistant: { name: ASSISTANT_NAME },
           model: isConfigured(llm) ? llm.model : null,
-          limits: { per_minute: llm?.perMinute ?? 5, per_day: llm?.perDay ?? 40, ...limiter.usage() },
+          limits: { per_minute: llm?.perMinute ?? 3, per_day: llm?.perDay ?? 40, ...limiter.usage() },
           payroll_enabled: includePayroll && req.user?.role === 'owner',
           tools: toolset.names.map((n) => toolset.meta(n)),
         },
