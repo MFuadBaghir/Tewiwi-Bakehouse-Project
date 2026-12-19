@@ -443,3 +443,194 @@ describe('Ringkasan dashboard', () => {
     assert.ok(Array.isArray(r.body.data.low_stock));
   });
 });
+
+describe('Karyawan dan penggajian', () => {
+  let adminToken;
+  const asToken = async (tok, method, path, body) => {
+    const saved = token;
+    token = tok;
+    try {
+      return await api(method, path, body);
+    } finally {
+      token = saved;
+    }
+  };
+  const mkEmployee = async (body) => (await api('POST', '/api/employees', body)).body.data;
+  const entryOf = async (period, name) => (await api('GET', `/api/payroll?period=${period}`)).body.data.entries.find((e) => e.employee_name === name);
+  let rani;
+  let dimas;
+  let sinta;
+  let eko;
+
+  it('hanya owner yang boleh mengakses data karyawan dan gaji', async () => {
+    await db.query(`INSERT INTO users (username, name, role, password_hash) VALUES ('admin', 'Admin Uji', 'admin', $1)`, [await bcrypt.hash('rahasia-admin', 4)]);
+    const login = await api('POST', '/api/auth/login', { username: 'admin', password: 'rahasia-admin' }, { auth: false });
+    adminToken = login.body.token;
+    for (const [method, path, body] of [
+      ['GET', '/api/employees'],
+      ['POST', '/api/employees', { name: 'X', pay_type: 'bulanan', pay_rate: 1 }],
+      ['GET', '/api/payroll?period=2026-11'],
+      ['POST', '/api/payroll/generate', { period: '2026-11' }],
+      ['POST', '/api/payroll/pay-all', { period: '2026-11' }],
+    ]) {
+      const r = await asToken(adminToken, method, path, body);
+      assert.equal(r.status, 403, `${method} ${path}`);
+      assert.equal(r.body.error.code, 'FORBIDDEN');
+    }
+    assert.equal((await api('GET', '/api/employees', undefined, { auth: false })).status, 401);
+    assert.equal((await api('GET', '/api/employees')).status, 200);
+    // admin tetap bisa memakai fitur lain
+    assert.equal((await asToken(adminToken, 'GET', '/api/products')).status, 200);
+  });
+
+  it('mencatat karyawan dan menolak data tidak valid', async () => {
+    rani = await mkEmployee({ name: 'Rani', position: 'Baker', pay_type: 'bulanan', pay_rate: 3_000_000, joined_on: '2026-01-05' });
+    dimas = await mkEmployee({ name: 'Dimas', position: 'Packing', pay_type: 'harian', pay_rate: 100_000, joined_on: '2026-02-01' });
+    sinta = await mkEmployee({ name: 'Sinta', pay_type: 'bulanan', pay_rate: 2_000_000, joined_on: '2026-12-20' });
+    eko = await mkEmployee({ name: 'Eko', pay_type: 'harian', pay_rate: 90_000, joined_on: '2026-03-01', is_active: false });
+    assert.equal(rani.payroll_count, 0);
+    assert.equal(sinta.position, 'Staf');
+
+    const bad = (body) => api('POST', '/api/employees', { name: 'Uji', pay_type: 'bulanan', pay_rate: 1000, ...body });
+    assert.equal((await bad({ pay_rate: -1 })).status, 400);
+    assert.equal((await bad({ pay_rate: 1.5 })).status, 400);
+    assert.equal((await bad({ pay_type: 'mingguan' })).status, 400);
+    assert.equal((await bad({ name: '   ' })).status, 400);
+    assert.equal((await bad({ joined_on: '2026-05-10', ended_on: '2026-05-01' })).status, 400);
+    const dup = await bad({ name: 'rani' });
+    assert.equal(dup.status, 409);
+    assert.equal(dup.body.error.code, 'DUPLICATE');
+  });
+
+  it('membuat slip hanya untuk karyawan yang berhak dan tidak ganda', async () => {
+    const first = await api('POST', '/api/payroll/generate', { period: '2026-11' });
+    assert.equal(first.status, 201);
+    assert.equal(first.body.data.created, 2); // Rani dan Dimas. Sinta belum masuk, Eko nonaktif.
+    const again = await api('POST', '/api/payroll/generate', { period: '2026-11' });
+    assert.equal(again.status, 200);
+    assert.equal(again.body.data.created, 0);
+    assert.equal((await api('POST', '/api/payroll/generate', { period: '2027-01' })).status, 400);
+    assert.equal((await api('POST', '/api/payroll/generate', { period: 'november' })).status, 400);
+    const list = (await api('GET', '/api/payroll?period=2026-11')).body.data;
+    assert.deepEqual(list.entries.map((e) => e.employee_name), ['Dimas', 'Rani']);
+    assert.deepEqual(list.missing, []);
+  });
+
+  it('menghitung gaji bulanan dan harian dari komponennya', async () => {
+    const r = await entryOf('2026-11', 'Rani');
+    const d = await entryOf('2026-11', 'Dimas');
+    assert.equal(r.net_amount, 3_000_000);
+    assert.equal(d.net_amount, 0); // hari kerja belum diisi
+
+    const upR = await api('PUT', `/api/payroll/${r.id}`, { allowance: 200_000, bonus: 150_000, deduction: 100_000, note: 'Komisi bulan ini' });
+    assert.equal(upR.status, 200);
+    assert.equal(upR.body.data.net_amount, 3_250_000);
+    assert.equal(upR.body.data.note, 'Komisi bulan ini');
+    const upD = await api('PUT', `/api/payroll/${d.id}`, { days_worked: 20 });
+    assert.equal(upD.body.data.base_amount, 2_000_000);
+    assert.equal(upD.body.data.net_amount, 2_000_000);
+    // bagian yang tidak dikirim tidak berubah
+    const keep = await api('PUT', `/api/payroll/${r.id}`, { bonus: 0 });
+    assert.equal(keep.body.data.allowance, 200_000);
+    assert.equal(keep.body.data.note, 'Komisi bulan ini');
+    assert.equal(keep.body.data.net_amount, 3_100_000);
+
+    assert.equal((await api('PUT', `/api/payroll/${d.id}`, { days_worked: 31 })).status, 400); // November hanya 30 hari
+    assert.equal((await api('PUT', `/api/payroll/${d.id}`, { days_worked: -1 })).status, 400);
+    assert.equal((await api('PUT', `/api/payroll/${r.id}`, { deduction: 9_000_000 })).status, 400);
+    assert.equal((await entryOf('2026-11', 'Rani')).deduction, 100_000);
+  });
+
+  it('menyalin tarif ke slip sehingga perubahan tarif tidak mengubah slip lama', async () => {
+    const res = await api('PUT', `/api/employees/${rani.id}`, { pay_rate: 3_500_000, ended_on: null });
+    assert.equal(res.status, 200);
+    assert.equal(res.body.data.pay_rate, 3_500_000);
+    assert.equal(res.body.data.name, 'Rani'); // field lain tetap
+    assert.equal((await entryOf('2026-11', 'Rani')).pay_rate, 3_000_000);
+    assert.equal((await api('PUT', `/api/employees/${rani.id}`, { joined_on: '2026-12-31', ended_on: '2026-12-01' })).status, 400);
+    assert.equal((await api('PUT', '/api/employees/99999', { pay_rate: 1 })).status, 404);
+  });
+
+  it('alur pembayaran: tolak slip kosong, kunci setelah dibayar, buka kembali, bayar semua', async () => {
+    // slip Dimas kosong dulu pada periode baru
+    const gen = await api('POST', '/api/payroll/generate', { period: '2026-12' });
+    assert.equal(gen.body.data.created, 3); // Rani, Dimas, Sinta (masuk 20 Des tetap berhak slip Desember)
+    const decDimas = await entryOf('2026-12', 'Dimas');
+    const empty = await api('POST', `/api/payroll/${decDimas.id}/pay`, {});
+    assert.equal(empty.status, 409);
+    assert.equal(empty.body.error.code, 'PAYROLL_INCOMPLETE');
+    assert.equal((await entryOf('2026-12', 'Rani')).pay_rate, 3_500_000); // slip baru memakai tarif baru
+
+    const r = await entryOf('2026-11', 'Rani');
+    assert.equal((await api('POST', `/api/payroll/${r.id}/pay`, { paid_on: '2026-12-11' })).status, 400); // masa depan
+    const paid = await api('POST', `/api/payroll/${r.id}/pay`, {});
+    assert.equal(paid.status, 200);
+    assert.equal(paid.body.data.status, 'dibayar');
+    assert.equal(paid.body.data.paid_on, '2026-12-10');
+    assert.equal((await api('POST', `/api/payroll/${r.id}/pay`, {})).body.error.code, 'ALREADY_PAID');
+    const locked = await api('PUT', `/api/payroll/${r.id}`, { bonus: 1 });
+    assert.equal(locked.status, 409);
+    assert.equal(locked.body.error.code, 'PAYROLL_LOCKED');
+    assert.equal((await api('DELETE', `/api/payroll/${r.id}`)).status, 409);
+
+    const reopened = await api('POST', `/api/payroll/${r.id}/reopen`);
+    assert.equal(reopened.body.data.status, 'draft');
+    assert.equal(reopened.body.data.paid_on, null);
+    assert.equal((await api('POST', `/api/payroll/${r.id}/reopen`)).body.error.code, 'NOT_PAID');
+    assert.equal((await api('POST', '/api/payroll/99999/reopen')).status, 404);
+
+    const all = await api('POST', '/api/payroll/pay-all', { period: '2026-11', paid_on: '2026-12-05' });
+    assert.deepEqual(all.body.data, { period: '2026-11', paid: 2, skipped: 0 });
+    const skip = await api('POST', '/api/payroll/pay-all', { period: '2026-12' });
+    assert.equal(skip.body.data.paid, 2); // Rani dan Sinta. Dimas masih kosong.
+    assert.equal(skip.body.data.skipped, 1);
+  });
+
+  it('merangkum periode dan membandingkan dengan estimasi omzet', async () => {
+    const s = (await api('GET', '/api/payroll?period=2026-11')).body.data.summary;
+    assert.equal(s.count, 2);
+    assert.equal(s.paid_count, 2);
+    assert.equal(s.draft_count, 0);
+    assert.equal(s.total_net, 3_100_000 + 2_000_000);
+    assert.equal(s.paid_total, s.total_net);
+    assert.equal(s.unpaid_total, 0);
+    const ratioOf = (net, revenue) => (revenue > 0 ? Math.round((net / revenue) * 1000) / 10 : null);
+    const revenueNov = (await api('GET', '/api/revenue?from=2026-11-01&to=2026-11-30')).body.data.estimated_revenue;
+    assert.equal(s.estimated_revenue, revenueNov);
+    assert.equal(s.payroll_ratio, ratioOf(s.total_net, revenueNov));
+
+    const dec = (await api('GET', '/api/payroll?period=2026-12')).body.data.summary;
+    assert.equal(dec.draft_count, 1);
+    assert.equal(dec.unpaid_total, 0);
+    assert.equal(dec.total_net, 3_500_000 + 2_000_000);
+    // Buat satu pesanan terkonfirmasi pada Desember agar perbandingan dengan omzet berisi angka.
+    const product = await mkProduct('Roti uji gaji', 25_000);
+    const schedule = await mkSchedule('2026-12-29', 50);
+    const order = await mkOrder(schedule.id, [{ product_id: product.id, quantity: 4 }], { status: 'terkonfirmasi' });
+    assert.equal(order.status, 201);
+    const revenueDec = (await api('GET', '/api/revenue?from=2026-12-01&to=2026-12-31')).body.data.estimated_revenue;
+    assert.equal(revenueDec, 100_000);
+    const decWithRevenue = (await api('GET', '/api/payroll?period=2026-12')).body.data.summary;
+    assert.equal(decWithRevenue.estimated_revenue, 100_000);
+    assert.equal(decWithRevenue.payroll_ratio, ratioOf(dec.total_net, revenueDec));
+    assert.notEqual(decWithRevenue.payroll_ratio, null);
+  });
+
+  it('menghapus slip draft dan karyawan tanpa riwayat, menolak yang sudah punya riwayat', async () => {
+    const decDimas = await entryOf('2026-12', 'Dimas');
+    assert.equal((await api('DELETE', `/api/payroll/${decDimas.id}`)).status, 204);
+    assert.equal((await api('DELETE', `/api/payroll/${decDimas.id}`)).status, 404);
+    // Dimas muncul lagi sebagai "belum dibuatkan slip"
+    const missing = (await api('GET', '/api/payroll?period=2026-12')).body.data.missing;
+    assert.deepEqual(missing.map((m) => m.name), ['Dimas']);
+
+    const inUse = await api('DELETE', `/api/employees/${rani.id}`);
+    assert.equal(inUse.status, 409);
+    assert.equal(inUse.body.error.code, 'IN_USE');
+    assert.equal((await api('DELETE', `/api/employees/${eko.id}`)).status, 204);
+    assert.equal((await api('DELETE', `/api/employees/${eko.id}`)).status, 404);
+    const active = (await api('GET', '/api/employees?active=true')).body.data;
+    assert.deepEqual(active.map((e) => e.name), ['Dimas', 'Rani', 'Sinta']);
+    assert.equal(active.find((e) => e.name === 'Rani').payroll_count, 2);
+  });
+});

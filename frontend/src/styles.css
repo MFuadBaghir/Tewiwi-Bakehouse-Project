@@ -642,6 +642,19 @@ table.table {
   font-weight: 700;
   background: var(--mist);
 }
+.adjust {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+.table.compact th,
+.table.compact td {
+  padding: 11px 12px;
+}
 .row-actions {
   display: flex;
   gap: 8px;
@@ -1194,10 +1207,26 @@ table.table {
   }
   .rtable,
   .rtable tbody,
+  .rtable tfoot,
   .rtable tr,
   .rtable td {
     display: block;
     width: 100%;
+  }
+  .rtable td:empty {
+    display: none;
+  }
+  .rtable tfoot tr {
+    border-top: 2px solid var(--ink);
+    background: var(--mist);
+  }
+  .rtable tfoot td {
+    border-top: 0;
+    background: transparent;
+  }
+  .adjust {
+    white-space: normal;
+    align-items: flex-end;
   }
   .rtable tr {
     padding: 10px 14px;

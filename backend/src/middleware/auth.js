@@ -17,3 +17,13 @@ export function requireAuth(config) {
     }
   };
 }
+
+// Membatasi rute untuk peran tertentu (dipasang setelah requireAuth).
+export function requireRole(...roles) {
+  return (req, _res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return next(new ApiError(403, 'FORBIDDEN', 'Fitur ini hanya bisa diakses oleh akun owner'));
+    }
+    return next();
+  };
+}

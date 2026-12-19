@@ -8,6 +8,7 @@ import { createPool, makeDb } from './db.js';
 import { migrate } from './migrate.js';
 import { addDays, today } from './lib/clock.js';
 import { createOrder, changeStatus } from './lib/orders.js';
+import { generatePayroll } from './lib/payroll.js';
 
 const SOFT = 'Soft sourdough: tahan kurang dari 24 jam di suhu ruang dan 3 hari di kulkas (sesuai keterangan form pemesanan).';
 
@@ -82,7 +83,7 @@ export async function seed(db, { reset = false } = {}) {
   }
   if (reset) {
     await db.query(
-      'TRUNCATE stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
+      'TRUNCATE payroll_entries, employees, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
     );
   }
 
@@ -187,6 +188,22 @@ export async function seed(db, { reset = false } = {}) {
       [ingredientIds[name], type, qty, addDays(t, dayOffset), note, owner.id],
     );
   }
+
+  // Karyawan contoh (nama dan angka rekaan, bukan data Tewiwi). Slip bulan lalu sudah dibayar,
+  // slip bulan ini belum dibuat supaya tombol "Buat slip gaji" bisa dicoba.
+  const EMPLOYEES = [
+    ['Karyawan contoh 1', 'Baker', 'bulanan', 2_800_000],
+    ['Karyawan contoh 2', 'Packing dan pengiriman', 'harian', 90_000],
+    ['Karyawan contoh 3', 'Admin pesanan', 'bulanan', 2_200_000],
+  ];
+  for (const [name, position, payType, rate] of EMPLOYEES) {
+    await db.query('INSERT INTO employees (name, position, pay_type, pay_rate, joined_on) VALUES ($1, $2, $3, $4, $5)', [name, position, payType, rate, addDays(t, -200)]);
+  }
+  const lastMonthPeriod = addDays(`${t.slice(0, 7)}-01`, -1).slice(0, 7);
+  await generatePayroll(db, lastMonthPeriod);
+  await db.query(`UPDATE payroll_entries SET days_worked = 22 WHERE period = $1 AND pay_type = 'harian'`, [lastMonthPeriod]);
+  await db.query(`UPDATE payroll_entries SET bonus = 150000, note = 'Komisi contoh' WHERE period = $1 AND position = 'Baker'`, [lastMonthPeriod]);
+  await db.query(`UPDATE payroll_entries SET status = 'dibayar', paid_on = $2 WHERE period = $1`, [lastMonthPeriod, `${t.slice(0, 7)}-01`]);
 
   console.log(`Data contoh siap. Akun demo: owner dan admin, kata sandi "${config.seedPassword}".`);
   return true;

@@ -66,3 +66,18 @@ export const PREP_LABEL = {
   berjalan: 'Masa persiapan',
   lewat: 'Sudah lewat',
 };
+
+export const PAY_TYPE_LABEL = { bulanan: 'Bulanan', harian: 'Harian' };
+export const rateText = (payType, rate) => `${rupiah(rate)} ${payType === 'harian' ? 'per hari' : 'per bulan'}`;
+
+// Periode gaji berformat YYYY-MM.
+export const currentPeriodLocal = () => todayLocal().slice(0, 7);
+export const periodLabel = (period) =>
+  period ? new Intl.DateTimeFormat('id-ID', { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(new Date(`${period}-01T00:00:00Z`)) : '';
+export function recentPeriods(count = 12, from = currentPeriodLocal()) {
+  const [y, m] = from.split('-').map(Number);
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(Date.UTC(y, m - 1 - i, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+  });
+}

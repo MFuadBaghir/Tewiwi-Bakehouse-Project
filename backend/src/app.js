@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import { requireAuth } from './middleware/auth.js';
+import { requireAuth, requireRole } from './middleware/auth.js';
 import { notFound, errorHandler } from './middleware/error.js';
 import authRouter from './routes/auth.js';
 import productsRouter from './routes/products.js';
@@ -11,6 +11,8 @@ import productionRouter from './routes/production.js';
 import ingredientsRouter from './routes/ingredients.js';
 import revenueRouter from './routes/revenue.js';
 import dashboardRouter from './routes/dashboard.js';
+import employeesRouter from './routes/employees.js';
+import payrollRouter from './routes/payroll.js';
 
 export function createApp({ db, config }) {
   const app = express();
@@ -32,6 +34,10 @@ export function createApp({ db, config }) {
   app.use('/api/ingredients', auth, ingredientsRouter(ctx));
   app.use('/api/revenue', auth, revenueRouter(ctx));
   app.use('/api/dashboard', auth, dashboardRouter(ctx));
+  // Data gaji bersifat sensitif: hanya owner.
+  const ownerOnly = requireRole('owner');
+  app.use('/api/employees', auth, ownerOnly, employeesRouter(ctx));
+  app.use('/api/payroll', auth, ownerOnly, payrollRouter(ctx));
 
   app.use(notFound);
   app.use(errorHandler);

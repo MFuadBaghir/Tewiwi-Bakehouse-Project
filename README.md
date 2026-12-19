@@ -19,13 +19,14 @@ tewiwi-smart-order/
 - Alur status: menunggu, terkonfirmasi, diproduksi, dikirim, selesai, atau dibatalkan. Pesanan hanya bisa diubah saat menunggu atau terkonfirmasi.
 - Stok bahan berbasis catatan keluar masuk (ledger). Saldo selalu dihitung, bukan diketik. Stok tidak boleh minus.
 - Estimasi omzet berdasarkan tanggal kirim, hanya dari pesanan terkonfirmasi sampai selesai. Pesanan menunggu dan dibatalkan ditampilkan terpisah.
+- Karyawan dan penggajian (khusus akun owner, lihat bagian di bawah).
 - Login dengan JWT. Tidak ada data pribadi pelanggan di database (hanya label pemesan dan kanal).
 
 ## Belum ada (tahap berikutnya)
 
 - Model prediksi permintaan dan API inferensinya.
 - Ringkasan otomatis dengan Generative AI.
-- Dashboard komisi karyawan. Aturannya belum dikonfirmasi Tim Asah, jadi sengaja tidak dibuat.
+- Perhitungan komisi otomatis. Aturannya belum dikonfirmasi Tim Asah, jadi komisi untuk sementara diisi manual pada kolom bonus atau komisi di slip gaji.
 
 ## Menjalankan secara lokal
 
@@ -66,6 +67,23 @@ Buka http://localhost:5173. Saat pengembangan, permintaan `/api` diteruskan ke b
 `npm run build`; hasilnya ada di `frontend/dist` dan bisa dilayani oleh hosting statis apa pun.
 Pastikan `CORS_ORIGIN` di backend berisi alamat frontend tersebut.
 
+## Karyawan dan penggajian
+
+Menu **Karyawan** dan **Penggajian** hanya muncul untuk akun `owner`. Akun `admin` tidak melihat menunya dan API-nya
+menjawab 403, jadi data gaji tidak bocor walau alamatnya diketik langsung.
+
+- Karyawan punya jabatan, tanggal mulai bekerja, dan jenis gaji: **bulanan** (gaji tetap) atau **harian** (upah per hari dikali hari kerja).
+- Slip gaji dibuat per bulan dengan tombol "Buat slip gaji" untuk semua karyawan aktif yang sudah mulai bekerja pada bulan itu. Tombol ini aman ditekan berulang, slip tidak akan ganda.
+- Tiap slip memuat gaji pokok, tunjangan, bonus atau komisi, dan potongan. Total diterima dihitung dari komponen tersebut, tidak diketik.
+- Nama, jabatan, dan tarif disalin ke slip saat slip dibuat. Mengubah tarif karyawan tidak mengubah slip lama.
+- Slip yang sudah ditandai dibayar terkunci. Koreksi dilakukan dengan "Buka kembali". Slip bertotal Rp0 tidak bisa ditandai dibayar.
+- Ringkasan bulan: total, sudah dibayar, belum dibayar, dan perbandingan kasar terhadap estimasi omzet (bukan laba).
+- Aplikasi hanya mencatat pembayaran. Uangnya dibayarkan di luar aplikasi.
+- Sengaja tidak menyimpan nomor rekening, telepon, alamat, atau nomor identitas.
+
+**Sudah pernah menjalankan versi sebelumnya?** Jalankan `npm run migrate` lagi di folder `backend` untuk membuat tabel baru.
+Untuk mengisi karyawan contoh, jalankan `npm run seed -- --reset` (ini mengosongkan seluruh data contoh lalu mengisinya ulang).
+
 ### Pengujian backend
 
 ```bash
@@ -74,8 +92,9 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/tewiwi_test npm te
 ```
 
 Nama database uji harus mengandung kata `test` karena pengujian mengosongkan skema `public`.
-Ada 22 tes: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
-ubah dan batalkan pesanan, rekap produksi dan H-2, ledger stok, omzet, serta dashboard.
+Ada 30 tes: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
+ubah dan batalkan pesanan, rekap produksi dan H-2, ledger stok, omzet, dashboard, serta akses khusus owner,
+perhitungan slip gaji, penguncian setelah dibayar, dan ringkasan penggajian.
 
 ## Ringkasan API
 
@@ -100,9 +119,16 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 | GET, POST | /ingredients/:id/movements | Riwayat dan catat stok masuk, keluar, digunakan, terbuang |
 | GET | /revenue?from&to | Estimasi omzet per periode tanggal kirim |
 | GET | /dashboard | Ringkasan halaman utama |
+| GET, POST | /employees | Daftar dan tambah karyawan (owner saja, `?active=true`) |
+| PUT, DELETE | /employees/:id | Ubah dan hapus karyawan (hapus ditolak bila sudah punya slip) |
+| GET | /payroll?period=YYYY-MM | Slip, ringkasan, dan karyawan yang belum dibuatkan slip (owner saja) |
+| POST | /payroll/generate | Buat slip draft untuk semua karyawan yang berhak pada satu bulan |
+| PUT, DELETE | /payroll/:id | Ubah (hari kerja, tunjangan, bonus, potongan, catatan) dan hapus slip draft |
+| POST | /payroll/:id/pay, /payroll/pay-all, /payroll/:id/reopen | Tandai dibayar, bayar semua satu bulan, buka kembali |
 
 Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang sering muncul:
-`CAPACITY_EXCEEDED`, `INVALID_TRANSITION`, `ORDER_LOCKED`, `INSUFFICIENT_STOCK`, `VALIDATION_ERROR`.
+`CAPACITY_EXCEEDED`, `INVALID_TRANSITION`, `ORDER_LOCKED`, `INSUFFICIENT_STOCK`, `VALIDATION_ERROR`,
+`FORBIDDEN`, `PAYROLL_LOCKED`, `PAYROLL_INCOMPLETE`.
 
 ## Asumsi yang perlu dikonfirmasi ke Tewiwi
 
@@ -110,8 +136,10 @@ Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang ser
 2. Kapasitas dihitung per tanggal kirim, bukan per produk. Angka kapasitas contoh (30 sampai 40) hanya tebakan.
 3. Persiapan dimulai H-2 sebelum tanggal kirim.
 4. Estimasi omzet dihitung berdasarkan tanggal kirim dan bukan berarti uang sudah diterima atau laba.
-5. Peran `owner` dan `admin` saat ini punya hak yang sama.
+5. Peran `owner` dan `admin` punya hak yang sama, kecuali karyawan dan penggajian yang hanya untuk `owner`.
 6. Pesanan baru dari Tally dicatat manual. Integrasi otomatis belum dibuat.
+7. Gaji bulanan dibayar penuh tanpa hitungan prorata. Karyawan yang masuk di tengah bulan perlu disesuaikan lewat kolom potongan.
+8. Komisi karyawan diisi manual sampai aturannya jelas. Tunjangan dan potongan juga manual.
 
 ## Tema
 

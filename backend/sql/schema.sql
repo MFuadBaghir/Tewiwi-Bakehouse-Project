@@ -86,3 +86,46 @@ CREATE TABLE IF NOT EXISTS stock_movements (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS stock_movements_ingredient_idx ON stock_movements (ingredient_id, occurred_on DESC);
+
+-- Manajemen karyawan dan penggajian (hanya diakses akun owner).
+-- Sengaja tidak menyimpan data pribadi seperti nomor rekening, telepon, atau alamat.
+CREATE TABLE IF NOT EXISTS employees (
+  id         SERIAL PRIMARY KEY,
+  name       TEXT NOT NULL,
+  position   TEXT NOT NULL DEFAULT 'Staf',
+  -- bulanan: pay_rate adalah gaji per bulan. harian: pay_rate adalah upah per hari kerja.
+  pay_type   TEXT NOT NULL CHECK (pay_type IN ('bulanan', 'harian')),
+  pay_rate   INTEGER NOT NULL CHECK (pay_rate >= 0),
+  joined_on  DATE NOT NULL DEFAULT CURRENT_DATE,
+  ended_on   DATE,
+  note       TEXT,
+  is_active  BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (ended_on IS NULL OR ended_on >= joined_on)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS employees_name_uniq ON employees (lower(name));
+
+-- Satu baris slip gaji per karyawan per bulan. Nama, jabatan, dan tarif disalin saat slip dibuat,
+-- jadi mengubah data karyawan tidak mengubah slip lama. Total dihitung dari kolom-kolom ini, bukan disimpan.
+CREATE TABLE IF NOT EXISTS payroll_entries (
+  id            SERIAL PRIMARY KEY,
+  employee_id   INTEGER NOT NULL REFERENCES employees (id) ON DELETE RESTRICT,
+  period        TEXT NOT NULL CHECK (period ~ '^[0-9]{4}-(0[1-9]|1[0-2])$'),
+  employee_name TEXT NOT NULL,
+  position      TEXT NOT NULL,
+  pay_type      TEXT NOT NULL CHECK (pay_type IN ('bulanan', 'harian')),
+  pay_rate      INTEGER NOT NULL CHECK (pay_rate >= 0),
+  days_worked   INTEGER NOT NULL DEFAULT 0 CHECK (days_worked BETWEEN 0 AND 31),
+  allowance     INTEGER NOT NULL DEFAULT 0 CHECK (allowance >= 0),
+  bonus         INTEGER NOT NULL DEFAULT 0 CHECK (bonus >= 0),
+  deduction     INTEGER NOT NULL DEFAULT 0 CHECK (deduction >= 0),
+  note          TEXT,
+  status        TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'dibayar')),
+  paid_on       DATE,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (employee_id, period),
+  CHECK ((status = 'dibayar') = (paid_on IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS payroll_entries_period_idx ON payroll_entries (period);

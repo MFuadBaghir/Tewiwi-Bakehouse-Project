@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, LayoutDashboard, LogOut, Menu, Package } from 'lucide-react';
+import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, HandCoins, LayoutDashboard, LogOut, Menu, Package, Users } from 'lucide-react';
 import { useAuth } from './auth.jsx';
-import { Loading } from './ui.jsx';
+import { EmptyState, Loading, PageHeader } from './ui.jsx';
 import LoginPage from './pages/Login.jsx';
 import DashboardPage from './pages/Dashboard.jsx';
 import OrdersPage from './pages/Orders.jsx';
@@ -11,6 +11,8 @@ import ProductionPage from './pages/Production.jsx';
 import ProductsPage from './pages/Products.jsx';
 import StockPage from './pages/Stock.jsx';
 import RevenuePage from './pages/Revenue.jsx';
+import EmployeesPage from './pages/Employees.jsx';
+import PayrollPage from './pages/Payroll.jsx';
 
 const NAV = [
   { to: '/', label: 'Ringkasan', icon: LayoutDashboard, end: true },
@@ -20,6 +22,8 @@ const NAV = [
   { to: '/produk', label: 'Produk', icon: Croissant },
   { to: '/stok', label: 'Stok bahan', icon: Package },
   { to: '/omzet', label: 'Estimasi omzet', icon: Banknote },
+  { to: '/karyawan', label: 'Karyawan', icon: Users, ownerOnly: true },
+  { to: '/gaji', label: 'Penggajian', icon: HandCoins, ownerOnly: true },
 ];
 
 function Brand({ sub = true }) {
@@ -52,7 +56,7 @@ function Layout() {
       <aside className={`sidebar ${open ? 'open' : ''}`}>
         <Brand />
         <nav className="nav" aria-label="Menu utama">
-          {NAV.map(({ to, label, icon: Icon, end }) => (
+          {NAV.filter((n) => !n.ownerOnly || user?.role === 'owner').map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end}>
               <Icon size={20} />
               {label}
@@ -78,6 +82,20 @@ function Layout() {
   );
 }
 
+// Data gaji hanya untuk owner. Server juga menolak akun lain, ini hanya agar tampilannya jelas.
+function OwnerOnly({ children }) {
+  const { user } = useAuth();
+  if (user?.role === 'owner') return children;
+  return (
+    <>
+      <PageHeader title="Khusus owner" />
+      <div className="card">
+        <EmptyState title="Halaman ini hanya untuk akun owner" text="Data karyawan dan gaji bersifat sensitif. Masuk dengan akun owner untuk membukanya." />
+      </div>
+    </>
+  );
+}
+
 function RequireAuth() {
   const { user, checking } = useAuth();
   if (checking) return <Loading text="Memeriksa sesi..." />;
@@ -98,6 +116,8 @@ export default function App() {
         <Route path="produk" element={<ProductsPage />} />
         <Route path="stok" element={<StockPage />} />
         <Route path="omzet" element={<RevenuePage />} />
+        <Route path="karyawan" element={<OwnerOnly><EmployeesPage /></OwnerOnly>} />
+        <Route path="gaji" element={<OwnerOnly><PayrollPage /></OwnerOnly>} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
