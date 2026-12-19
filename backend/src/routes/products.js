@@ -76,15 +76,21 @@ async function fetchRecipe(db, id) {
   return { product, lines: rows };
 }
 
+// Daftar produk beserta biaya bahan dan margin (dipakai halaman Produk dan asisten Tanya Data).
+export async function listProducts(db, { active } = {}) {
+  const where = active === true ? 'WHERE p.is_active' : active === false ? 'WHERE NOT p.is_active' : '';
+  const { rows } = await db.query(`${SELECT} ${where} ORDER BY p.category, p.name`);
+  return rows.map(withCost);
+}
+
 export default function productsRouter({ db }) {
   const r = Router();
 
   r.get(
     '/',
     ah(async (req, res) => {
-      const where = req.query.active === 'true' ? 'WHERE p.is_active' : req.query.active === 'false' ? 'WHERE NOT p.is_active' : '';
-      const { rows } = await db.query(`${SELECT} ${where} ORDER BY p.category, p.name`);
-      res.json({ data: rows.map(withCost) });
+      const active = req.query.active === 'true' ? true : req.query.active === 'false' ? false : undefined;
+      res.json({ data: await listProducts(db, { active }) });
     }),
   );
 

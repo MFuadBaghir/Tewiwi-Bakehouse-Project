@@ -22,12 +22,13 @@ tewiwi-smart-order/
 - Harga bahan, catatan belanja, resep produk, dan biaya bahan (HPP) per produk. Semuanya menyambung ke laba di halaman Omzet dan Ringkasan (lihat bagian "Harga bahan, resep, dan laba").
 - Kebutuhan bahan per tanggal kirim dihitung dari resep dan pesanan, lengkap dengan tombol untuk mencatat pemakaian ke stok.
 - Karyawan dan penggajian (khusus akun owner, lihat bagian di bawah). Total gaji ikut mengurangi estimasi laba.
+- Chatbot "Tanya Data": tanya pesanan, omzet, produksi, stok, dan harga bahan dengan bahasa sehari-hari. Memakai Groq (gratis), hanya membaca data (lihat bagian "Chatbot Tanya Data").
 - Login dengan JWT. Tidak ada data pribadi pelanggan di database (hanya label pemesan dan kanal).
 
 ## Belum ada (tahap berikutnya)
 
 - Model prediksi permintaan dan API inferensinya.
-- Ringkasan otomatis dengan Generative AI.
+- Ringkasan otomatis terjadwal dengan Generative AI. Chatbot Tanya Data sudah ada, tetapi hanya menjawab saat ditanya.
 - Perhitungan komisi otomatis. Aturannya belum dikonfirmasi Tim Asah, jadi komisi untuk sementara diisi manual pada kolom bonus atau komisi di slip gaji.
 
 ## Menjalankan secara lokal
@@ -113,6 +114,70 @@ Alur datanya satu arah supaya angkanya tidak berbeda antar halaman:
 
 **Sudah menjalankan versi sebelumnya?** Hentikan backend, ganti filenya, lalu jalankan `npm run migrate` di folder `backend` (aman diulang). Bila versi lama Anda menyimpan satu harga per bahan, harga itu dipindahkan ke riwayat sebagai catatan harga bertanggal hari migrasi (hanya yang belum ada di riwayat belanja), lalu kolom lamanya (`ingredients.unit_cost`) dihapus. Buat cadangan database dulu bila datanya penting. Bahan yang belum pernah punya harga tampil "belum berharga" sampai harganya diisi. Untuk data contoh yang baru, jalankan `npm run seed -- --reset`.
 
+## Chatbot Tanya Data (Groq)
+
+Halaman **Tanya Data** (menu di samping) membiarkan pengguna bertanya dengan bahasa sehari-hari, misalnya "berapa omzet minggu ini?" atau "bahan apa yang hampir habis?".
+
+**Cara kerjanya.** Browser mengirim pertanyaan ke backend (`POST /api/chat`). Backend meneruskannya ke model di Groq bersama daftar fungsi baca-saja. Bila model butuh data, ia meminta sebuah fungsi, backend menjalankannya ke database (memakai kode yang sama dengan halaman Omzet, Stok, Produksi, dan seterusnya, jadi angkanya sama), lalu hasilnya dikembalikan ke model untuk dirangkai menjadi jawaban. Satu pertanyaan memakai paling banyak 4 putaran. Model tidak pernah menulis SQL dan tidak punya akses langsung ke database.
+
+Fungsi yang tersedia: ringkasan omzet dan laba, daftar pesanan, rekap produksi, jadwal kirim, stok bahan, riwayat harga bahan, serta produk dan margin. Semuanya hanya membaca. Chatbot tidak bisa membuat, mengubah, atau menghapus data, dan tes memastikan jumlah baris di tabel tidak berubah setelah semua fungsi dipanggil.
+
+### Mengaktifkan
+
+1. Buat kunci API di https://console.groq.com/keys (paket gratis, tanpa kartu kredit).
+2. Di `backend/.env` isi `LLM_API_KEY=...` (salin dari `.env.example` bila belum ada).
+3. Jalankan ulang backend. Halaman Tanya Data langsung aktif. Sebelum kunci diisi, halaman itu hanya menampilkan petunjuk pengaktifan.
+
+Kunci hanya dibaca backend. Jangan memasangnya di frontend (variabel berawalan `VITE_` ikut terkirim ke browser) dan jangan commit file `.env`. Bila kunci pernah bocor, hapus dan buat yang baru di console Groq.
+
+| Variabel | Bawaan | Fungsi |
+| --- | --- | --- |
+| `LLM_API_KEY` | kosong | Kunci Groq. Kosong berarti fitur nonaktif. `GROQ_API_KEY` juga dikenali. |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | Alamat API. Penyedia lain yang kompatibel OpenAI bisa dipakai dengan mengganti tiga variabel `LLM_*`. |
+| `LLM_MODEL` | `llama-3.3-70b-versatile` | Model. Alternatif: `openai/gpt-oss-120b`. Pilih yang mendukung tool use di daftar model Groq. |
+| `CHAT_PER_MINUTE` | 5 | Pertanyaan per pengguna per menit. |
+| `CHAT_PER_DAY` | 40 | Pertanyaan per hari untuk seluruh aplikasi. |
+| `CHAT_INCLUDE_PAYROLL` | `false` | Lihat bagian data yang dikirim. |
+| `LLM_TIMEOUT_MS`, `LLM_MAX_TOKENS` | 25000, 700 | Batas waktu tunggu dan panjang jawaban. |
+
+### Batas gratis Groq
+
+Batas paket gratis ditentukan Groq, berbeda per model dan akun, dan bisa berubah. Lihat angka akun Anda di console Groq (menu Limits). Halaman dokumentasi Groq tidak merinci paket gratis; angka yang tercantum di sana (misalnya 10 permintaan per menit, 100 per hari, dan 8.000 token per menit untuk model gpt-oss) adalah batas dasar dan model llama tidak tercantum. Karena satu pertanyaan bisa memakai 2 sampai 3 permintaan ke Groq, `CHAT_PER_MINUTE` dan `CHAT_PER_DAY` sengaja dibuat konservatif. Sesuaikan setelah melihat batas akun Anda. Hasil fungsi juga sengaja dipadatkan (daftar dibatasi, maksimal sekitar 4.500 karakter) agar hemat token. Bila batas Groq tercapai, pengguna melihat pesan "batas pemakaian gratis sedang tercapai" dan bisa mencoba lagi sebentar kemudian.
+
+Pembatas di aplikasi disimpan di memori proses. Bila server dimulai ulang hitungannya kembali nol, dan bila Anda menjalankan lebih dari satu proses, batasnya berlaku per proses. Batas Groq tetap menjadi batas akhir.
+
+### Data yang dikirim ke Groq
+
+Pertanyaan pengguna dan hasil fungsi yang dibutuhkan untuk menjawab dikirim ke Groq lewat internet. Yang **tidak** dikirim: catatan pesanan (teks bebas yang bisa berisi alamat atau nomor telepon), kontak dan alamat (aplikasi memang tidak menyimpannya), nama karyawan, dan rincian gaji. Data gaji dan laba bersih juga tidak dikirim secara bawaan, bahkan untuk owner. Owner bisa mengaktifkannya dengan `CHAT_INCLUDE_PAYROLL=true`; itu hanya menambah satu fungsi yang mengembalikan total gaji dan laba bersih (tanpa nama), dan hanya tersedia untuk akun owner. Akun admin tidak pernah mendapatkannya. Putuskan bersama Tewiwi apakah data keuangan boleh diproses layanan pihak ketiga sebelum mengaktifkannya.
+
+### Memasang di hosting murah
+
+Backend hanya membuat satu koneksi HTTPS keluar ke `api.groq.com`. Tidak perlu GPU atau RAM besar, jadi cocok untuk VPS atau hosting Node kecil (inilah alasan memilih Groq dibanding model lokal seperti Ollama).
+- Isi `LLM_API_KEY` lewat pengaturan variabel lingkungan di hosting, bukan dengan mengunggah `.env`.
+- Pastikan hosting mengizinkan koneksi keluar ke internet. Sebagian hosting gratis membatasi koneksi keluar ke daftar situs tertentu; bila begitu, pesan galat `CHAT_PROVIDER_UNREACHABLE` akan muncul.
+- Aplikasi lainnya tetap berjalan tanpa chatbot bila kunci tidak diisi.
+- Gunakan HTTPS, isi `JWT_SECRET` dengan string acak panjang, dan isi `CORS_ORIGIN` dengan alamat frontend.
+
+### Kode galat chatbot
+
+| Kode | Arti dan tindakan |
+| --- | --- |
+| `CHAT_NOT_CONFIGURED` (503) | `LLM_API_KEY` belum diisi. |
+| `CHAT_PROVIDER_AUTH` (502) | Groq menolak kunci. Periksa atau buat kunci baru. |
+| `CHAT_PROVIDER_REJECTED` (502) | Groq menolak permintaan, biasanya nama model salah. Pesannya memuat alasan dari Groq. Periksa `LLM_MODEL`. |
+| `CHAT_PROVIDER_BUSY` (429) | Batas gratis Groq tercapai. Tunggu sebentar. |
+| `CHAT_PROVIDER_UNREACHABLE` (502), `CHAT_TIMEOUT` (504) | Server tidak bisa menghubungi Groq atau Groq terlalu lama menjawab. |
+| `CHAT_PROVIDER_ERROR` (502) | Groq sedang bermasalah atau jawabannya tidak dikenali. Coba lagi. |
+| `CHAT_RATE_LIMITED`, `CHAT_DAILY_LIMIT` (429) | Batas pertanyaan di aplikasi (`CHAT_PER_MINUTE`, `CHAT_PER_DAY`). |
+
+### Yang perlu diketahui
+
+- **Panggilan ke Groq asli belum diuji dari lingkungan pengembangan ini** karena tidak ada kunci. Alur tool calling diuji penuh terhadap server tiruan yang meniru format API OpenAI/Groq (25 tes di `backend/test/chat.test.js`) dan di browser. Uji pertama dengan kunci Anda: tanyakan "berapa omzet bulan ini?" lalu bandingkan angkanya dengan halaman Estimasi omzet; tanyakan juga "pesanan apa yang menunggu?" dan "bahan apa yang menipis?".
+- Model bahasa bisa salah merangkai kalimat atau salah menafsirkan pertanyaan. Angka berasal dari fungsi, tetapi tetap periksa angka penting di halaman terkait. Setiap jawaban menampilkan "Sumber data" berupa tautan ke halamannya.
+- Model kecil kadang salah menyusun pemanggilan fungsi. Backend mencoba ulang sekali, dan argumen yang kacau ditolak dengan pesan yang dibaca model untuk memperbaiki dirinya.
+- Percakapan hanya disimpan di tab browser (sessionStorage) dan hilang saat tab ditutup atau saat menekan "Hapus percakapan". Server tidak menyimpan riwayat percakapan.
+- Menambah fungsi baru: tambahkan satu entri di `backend/src/lib/chatTools.js` (nama, deskripsi, skema argumen, dan fungsi `run` yang hanya membaca). Jaga hasilnya kecil dan jangan masukkan teks bebas atau data pribadi.
+
 ## Pengujian backend
 
 ```bash
@@ -121,13 +186,15 @@ TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/tewiwi_test npm te
 ```
 
 Nama database uji harus mengandung kata `test` karena pengujian mengosongkan skema `public`.
-Ada 47 tes: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
+Ada 72 tes (47 di `api.test.js` dan 25 di `chat.test.js`). Rincian 47 tes pertama: autentikasi, produk, perhitungan nilai pesanan, validasi, kapasitas dan alternatif jadwal,
 ubah dan batalkan pesanan, rekap produksi dan H-2, ledger stok, omzet, dashboard, serta akses khusus owner,
 perhitungan slip gaji, penguncian setelah dibayar, dan ringkasan penggajian. Tujuh belas tes terakhir khusus keterkaitan:
 riwayat harga dari belanja dan catatan harian, biaya pesanan yang mengikuti harga pada tanggal kirim (termasuk harga yang naik di tengah periode),
 resep ke biaya bahan, pesanan ke omzet dan laba, kebutuhan dan pencatatan pemakaian bahan,
 gaji ke estimasi laba (termasuk pembagian per hari), angka yang sama di Omzet, Ringkasan, dan Penggajian, serta migrasi dari versi lama. Hasil hitungan
 di tes ditulis dari hitungan tangan, bukan dari kode yang diuji.
+
+Dua puluh lima tes di `chat.test.js` memakai PostgreSQL sungguhan dan server tiruan bergaya OpenAI: alur tool calling dan id pemanggilan, angka yang diterima model sama dengan API aplikasi (dengan hitungan tangan), catatan pesanan tidak dikirim, hak akses owner dan admin serta data gaji, fungsi karangan model ditolak, argumen kacau, batas laju (menit, hari, pengembalian jatah), galat 401, 404, 429, 503, timeout dan `tool_use_failed`, pembersihan jawaban, dan bahwa tidak ada data yang berubah.
 
 ## Ringkasan API
 
@@ -158,6 +225,8 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 | POST | /production/consume | Catat pemakaian bahan satu tanggal kirim ke stok (hanya selisih yang belum tercatat) |
 | GET | /revenue?from&to | Estimasi omzet, biaya bahan, laba kotor, dan (owner saja) gaji serta estimasi laba per periode tanggal kirim (maksimal 36 bulan) |
 | GET | /dashboard | Ringkasan halaman utama |
+| POST | /chat | Tanya Data: kirim riwayat percakapan (maksimal 12 pesan), jawaban dirangkai model dari fungsi baca-saja |
+| GET | /chat/status | Chatbot aktif atau tidak, model, sisa jatah pertanyaan, dan fungsi yang tersedia untuk akun ini |
 | GET, POST | /employees | Daftar dan tambah karyawan (owner saja, `?active=true`) |
 | PUT, DELETE | /employees/:id | Ubah dan hapus karyawan (hapus ditolak bila sudah punya slip) |
 | GET | /payroll?period=YYYY-MM | Slip, ringkasan, dan karyawan yang belum dibuatkan slip (owner saja) |
@@ -168,7 +237,7 @@ Semua alamat di bawah `/api` memerlukan header `Authorization: Bearer <token>` k
 Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang sering muncul:
 `CAPACITY_EXCEEDED`, `INVALID_TRANSITION`, `ORDER_LOCKED`, `INSUFFICIENT_STOCK`, `VALIDATION_ERROR`,
 `FORBIDDEN`, `PAYROLL_LOCKED`, `PAYROLL_INCOMPLETE`, `UNIT_LOCKED`, `INGREDIENT_IN_USE`, `INGREDIENT_INACTIVE`,
-`NOT_A_PURCHASE`, `NOTHING_TO_RECORD`, `PRICE_NOT_FOUND`.
+`NOT_A_PURCHASE`, `NOTHING_TO_RECORD`, `PRICE_NOT_FOUND`, dan `CHAT_*` (lihat bagian chatbot).
 
 ## Asumsi yang perlu dikonfirmasi ke Tewiwi
 
@@ -184,6 +253,7 @@ Format kesalahan: `{ "error": { "code", "message", "details" } }`. Kode yang ser
 10. Harga bahan pada suatu tanggal = harga terakhir yang tercatat sampai tanggal itu (metode "harga beli terakhir"). Ini belum memakai rata-rata tertimbang atau FIFO per batch belanja, jadi stok sisa dari belanja lama tetap dihitung dengan harga belanja terbaru yang berlaku pada tanggal kirim. Bila Tewiwi butuh biaya per batch, itu pengembangan terpisah.
 11. Tanggal yang dipakai untuk biaya pesanan adalah tanggal kirim (sama dengan dasar omzet), bukan tanggal bahan dibeli atau dipakai.
 12. Biaya lain (sewa, listrik, kemasan, ongkos kirim, komisi platform) belum dihitung dalam laba.
+13. Chatbot memakai layanan pihak ketiga (Groq), jadi pertanyaan dan hasil data yang dibutuhkan keluar dari server Tewiwi. Perlu persetujuan Tewiwi, terutama bila data gaji dan laba bersih ingin diaktifkan.
 
 ## Tema
 

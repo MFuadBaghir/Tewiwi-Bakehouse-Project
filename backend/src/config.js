@@ -14,6 +14,19 @@ export const config = {
     .filter(Boolean),
   timezone: process.env.APP_TIMEZONE ?? 'Asia/Jakarta',
   seedPassword: process.env.SEED_PASSWORD ?? 'tewiwi-demo',
+  // Chatbot "Tanya Data". Penyedia bebas selama kompatibel dengan API OpenAI; bawaannya Groq (paket gratis).
+  // Kunci API hanya dibaca di backend dan tidak pernah dikirim ke frontend.
+  llm: {
+    apiKey: (process.env.LLM_API_KEY ?? process.env.GROQ_API_KEY ?? '').trim(),
+    baseUrl: (process.env.LLM_BASE_URL ?? 'https://api.groq.com/openai/v1').trim().replace(/\/+$/, ''),
+    model: (process.env.LLM_MODEL ?? 'llama-3.3-70b-versatile').trim(),
+    timeoutMs: Number(process.env.LLM_TIMEOUT_MS ?? 25000),
+    maxOutputTokens: Number(process.env.LLM_MAX_TOKENS ?? 700),
+    perMinute: Number(process.env.CHAT_PER_MINUTE ?? 5),
+    perDay: Number(process.env.CHAT_PER_DAY ?? 40),
+    // Data gaji dan laba bersih tidak dikirim ke penyedia model kecuali owner mengaktifkannya sendiri.
+    includePayroll: (process.env.CHAT_INCLUDE_PAYROLL ?? 'false').toLowerCase() === 'true',
+  },
 };
 
 if (nodeEnv === 'production' && config.jwtSecret === 'dev-only-secret-change-me') {

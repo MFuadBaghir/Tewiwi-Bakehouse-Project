@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, HandCoins, LayoutDashboard, LogOut, Menu, Package, Users } from 'lucide-react';
+import { Banknote, CalendarDays, ChefHat, ClipboardList, Croissant, HandCoins, LayoutDashboard, LogOut, Menu, MessageCircleQuestion, Package, Users } from 'lucide-react';
 import { useAuth } from './auth.jsx';
 import { EmptyState, Loading, PageHeader } from './ui.jsx';
 import LoginPage from './pages/Login.jsx';
@@ -13,6 +13,7 @@ import StockPage from './pages/Stock.jsx';
 import RevenuePage from './pages/Revenue.jsx';
 import EmployeesPage from './pages/Employees.jsx';
 import PayrollPage from './pages/Payroll.jsx';
+import ChatPage from './pages/Chat.jsx';
 
 const NAV = [
   { to: '/', label: 'Ringkasan', icon: LayoutDashboard, end: true },
@@ -22,6 +23,7 @@ const NAV = [
   { to: '/produk', label: 'Produk', icon: Croissant },
   { to: '/stok', label: 'Stok bahan', icon: Package },
   { to: '/omzet', label: 'Estimasi omzet', icon: Banknote },
+  { to: '/tanya', label: 'Tanya Data', icon: MessageCircleQuestion },
   { to: '/karyawan', label: 'Karyawan', icon: Users, ownerOnly: true },
   { to: '/gaji', label: 'Penggajian', icon: HandCoins, ownerOnly: true },
 ];
@@ -116,6 +118,7 @@ export default function App() {
         <Route path="produk" element={<ProductsPage />} />
         <Route path="stok" element={<StockPage />} />
         <Route path="omzet" element={<RevenuePage />} />
+        <Route path="tanya" element={<ChatPage />} />
         <Route path="karyawan" element={<OwnerOnly><EmployeesPage /></OwnerOnly>} />
         <Route path="gaji" element={<OwnerOnly><PayrollPage /></OwnerOnly>} />
       </Route>

@@ -59,7 +59,7 @@ const purchasePatchSchema = z.object({ total_cost: totalCost('Total harga belanj
 const purchasesQuery = z.object({ from: isoDate('Tanggal awal').optional(), to: isoDate('Tanggal akhir').optional() });
 
 // Urutan "terbaru" pada riwayat harga. Harus sama dengan urutan di fungsi SQL ingredient_price_on.
-const PRICE_ORDER = 'l.effective_on DESC, l.created_at DESC, l.source DESC, l.ref_id DESC';
+export const PRICE_ORDER = 'l.effective_on DESC, l.created_at DESC, l.source DESC, l.ref_id DESC';
 function latestPrice(column, offset = 0) {
   return `(SELECT l.${column} FROM ingredient_price_log l WHERE l.ingredient_id = i.id ORDER BY ${PRICE_ORDER} LIMIT 1 OFFSET ${offset})`;
 }

@@ -13,6 +13,7 @@ import revenueRouter from './routes/revenue.js';
 import dashboardRouter from './routes/dashboard.js';
 import employeesRouter from './routes/employees.js';
 import payrollRouter from './routes/payroll.js';
+import chatRouter from './routes/chat.js';
 
 export function createApp({ db, config }) {
   const app = express();
@@ -34,6 +35,7 @@ export function createApp({ db, config }) {
   app.use('/api/ingredients', auth, ingredientsRouter(ctx));
   app.use('/api/revenue', auth, revenueRouter(ctx));
   app.use('/api/dashboard', auth, dashboardRouter(ctx));
+  app.use('/api/chat', auth, chatRouter(ctx));
   // Data gaji bersifat sensitif: hanya owner.
   const ownerOnly = requireRole('owner');
   app.use('/api/employees', auth, ownerOnly, employeesRouter(ctx));
