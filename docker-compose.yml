@@ -1,0 +1,22 @@
+# Hanya untuk database PostgreSQL saat pengembangan lokal.
+# Jalankan: docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: tewiwi-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tewiwi
+    ports:
+      - '5432:5432'
+    volumes:
+      - tewiwi-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d tewiwi']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tewiwi-pgdata:
