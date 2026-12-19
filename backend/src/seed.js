@@ -26,7 +26,7 @@ export const PRODUCTS = [
   ['Paket Alit (Semua Varian)', 'Paket', 60000, null],
 ];
 
-// [nama, satuan, batas minimum, stok awal, harga per satuan (rupiah, angka contoh)]
+// [nama, satuan, batas minimum, stok awal, harga awal per satuan (rupiah, angka contoh, dicatat 14 hari lalu)]
 const INGREDIENTS = [
   ['Starter sourdough (ragi alami)', 'kg', 2, 5, 20000],
   ['Tepung roti (bread flour)', 'kg', 10, 40, 14000],
@@ -47,24 +47,28 @@ const INGREDIENTS = [
 ];
 
 // [nama bahan, jenis, jumlah, hari relatif terhadap hari ini, catatan, total belanja (hanya untuk "masuk")]
-// Total belanja dibuat sama dengan jumlah x harga bahan di atas supaya harga acuan konsisten dengan riwayat pembelian.
+// Harga tiap belanja menjadi titik harga bahan pada tanggalnya. Beberapa sengaja berbeda dari harga awal
+// (tepung, mentega, telur naik) supaya terlihat bahwa biaya pesanan mengikuti harga pada tanggal kirimnya.
 const MOVEMENTS = [
   ['Tepung roti (bread flour)', 'digunakan', 12, -6, 'Produksi untuk jadwal Selasa'],
-  ['Tepung roti (bread flour)', 'masuk', 25, -4, 'Belanja mingguan', 350000],
+  ['Tepung roti (bread flour)', 'masuk', 25, -4, 'Belanja mingguan', 375000],
   ['Tepung roti (bread flour)', 'digunakan', 9, -2, 'Produksi untuk jadwal Jumat'],
   ['Cream cheese', 'digunakan', 2.5, -3, null],
   ['Cream cheese', 'terbuang', 0.5, -1, 'Kemasan rusak'],
   ['Cream cheese', 'masuk', 3, -2, 'Belanja cream cheese', 360000],
   ['Walnut', 'digunakan', 2.5, -2, null],
   ['Mentega', 'digunakan', 5, -3, null],
-  ['Mentega', 'masuk', 5, -3, 'Belanja mentega', 550000],
+  ['Mentega', 'masuk', 5, -3, 'Belanja mentega', 575000],
   ['Telur', 'digunakan', 70, -3, null],
   ['Telur', 'terbuang', 4, -2, 'Pecah saat pengiriman bahan'],
-  ['Telur', 'masuk', 120, -1, 'Belanja telur', 264000],
+  ['Telur', 'masuk', 120, -1, 'Belanja telur', 276000],
   ['Selai blueberry', 'digunakan', 1.2, -3, null],
   ['Dark chocolate', 'masuk', 3, -5, 'Belanja bahan brownies', 360000],
   ['Susu cair', 'keluar', 2, -1, 'Dipinjam untuk keperluan lain'],
 ];
+
+// Catatan harga harian tanpa belanja (misalnya cek harga pasar): [nama bahan, hari relatif, harga per satuan, catatan]
+const MANUAL_PRICES = [['Gula pasir', -2, 17500, 'Harga pasar naik (cek warung langganan)']];
 
 // Resep contoh: jumlah bahan untuk SATU unit produk, dalam satuan bahan (kg, liter, atau butir).
 // Angka ini rekaan untuk demo, bukan resep Tewiwi. "Paket Alit" sengaja dikosongkan karena isi paketnya belum dipastikan,
@@ -105,7 +109,7 @@ export async function seed(db, { reset = false } = {}) {
   }
   if (reset) {
     await db.query(
-      'TRUNCATE payroll_entries, employees, product_ingredients, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
+      'TRUNCATE payroll_entries, employees, product_ingredients, ingredient_prices, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
     );
   }
 
@@ -195,8 +199,12 @@ export async function seed(db, { reset = false } = {}) {
   for (const [name, unit, minStock, initial, unitCost] of INGREDIENTS) {
     const {
       rows: [i],
-    } = await db.query('INSERT INTO ingredients (name, unit, min_stock, unit_cost) VALUES ($1, $2, $3, $4) RETURNING id', [name, unit, minStock, unitCost]);
+    } = await db.query('INSERT INTO ingredients (name, unit, min_stock) VALUES ($1, $2, $3) RETURNING id', [name, unit, minStock]);
     ingredientIds[name] = i.id;
+    await db.query(
+      `INSERT INTO ingredient_prices (ingredient_id, effective_on, unit_price, note, created_by) VALUES ($1, $2, $3, 'Harga awal (data contoh)', $4)`,
+      [i.id, addDays(t, -14), unitCost, owner.id],
+    );
     await db.query(
       `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by)
        VALUES ($1, 'awal', $2, $3, 'Stok awal (data contoh)', $4)`,
@@ -208,6 +216,12 @@ export async function seed(db, { reset = false } = {}) {
       `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by, total_cost)
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [ingredientIds[name], type, qty, addDays(t, dayOffset), note, owner.id, totalCost ?? null],
+    );
+  }
+  for (const [name, dayOffset, price, note] of MANUAL_PRICES) {
+    await db.query(
+      `INSERT INTO ingredient_prices (ingredient_id, effective_on, unit_price, note, created_by) VALUES ($1, $2, $3, $4, $5)`,
+      [ingredientIds[name], addDays(t, dayOffset), price, note, owner.id],
     );
   }
   for (const [product, lines] of Object.entries(RECIPES)) {

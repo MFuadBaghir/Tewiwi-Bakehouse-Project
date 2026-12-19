@@ -1396,3 +1396,46 @@ table.table {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ---------- Riwayat harga bahan ---------- */
+.price-button {
+  background: none;
+  border: 0;
+  padding: 4px 6px;
+  margin: -4px -6px;
+  border-radius: 10px;
+  text-align: right;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.price-button:hover {
+  background: var(--mist);
+}
+.small.block {
+  display: block;
+}
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.trend.up {
+  color: var(--danger);
+}
+.trend.down {
+  color: var(--ok);
+}
+.price-form {
+  background: var(--mist);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0 0;
+}
+.price-form h3 {
+  margin: 0;
+}

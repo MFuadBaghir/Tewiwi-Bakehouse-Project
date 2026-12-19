@@ -1,5 +1,7 @@
 // Perhitungan biaya bahan: menghubungkan resep, harga bahan, pesanan, stok, dan pembelian.
-// Semua angka HPP berasal dari view SQL "product_costs" supaya halaman mana pun menampilkan angka yang sama.
+// Harga bahan berubah per tanggal (belanja atau catatan harga harian). Semua angka HPP berasal dari fungsi SQL
+// "product_cost_on" (harga pada tanggal tertentu) dan view "product_costs" (harga terkini), supaya halaman mana pun
+// menampilkan angka yang sama.
 import { ApiError } from './errors.js';
 import { today } from './clock.js';
 
@@ -24,10 +26,17 @@ export const COST_REASON_LABEL = {
   bahan_tanpa_harga: 'Ada bahan yang belum punya harga',
 };
 
-// Harga per satuan dari total belanja, dibulatkan 2 angka seperti kolom ingredients.unit_cost.
+// Harga per satuan dari total belanja, dibulatkan 2 angka seperti kolom ingredient_prices.unit_price.
 export function assertUnitPrice(totalCost, quantity) {
   if (Math.round((totalCost / quantity) * 100) < 1) {
     throw new ApiError(400, 'VALIDATION_ERROR', 'Harga per satuan terlalu kecil (di bawah Rp0,01). Periksa total harga dan jumlahnya.');
+  }
+}
+
+// Harga tidak boleh bertanggal masa depan: harga terkini adalah catatan paling baru, jadi catatan masa depan akan salah dianggap berlaku sekarang.
+export function assertPriceDateNotFuture(dateIso, label = 'Tanggal harga') {
+  if (dateIso > today()) {
+    throw new ApiError(400, 'VALIDATION_ERROR', `${label} tidak boleh di masa depan. Catat harga pada hari belanja atau hari harga itu berlaku.`);
   }
 }
 
@@ -51,7 +60,7 @@ export async function costDataGaps(db) {
   } = await db.query(
     `SELECT
        (SELECT COUNT(*) FROM ingredients i
-         WHERE i.is_active AND i.unit_cost IS NULL
+         WHERE i.is_active AND ingredient_price_on(i.id, 'infinity'::date) IS NULL
            AND EXISTS (SELECT 1 FROM product_ingredients pi WHERE pi.ingredient_id = i.id))::int AS unpriced_ingredients,
        (SELECT COUNT(*) FROM products p JOIN product_costs pc ON pc.product_id = p.id
          WHERE p.is_active AND pc.recipe_count = 0)::int AS products_without_recipe`,
@@ -61,16 +70,22 @@ export async function costDataGaps(db) {
 
 // Kebutuhan bahan untuk satu jadwal kirim, dari pesanan yang tidak dibatalkan (sama dengan rekap produksi).
 // "recorded" adalah pemakaian yang sudah dicatat ke stok dari rekap jadwal ini, jadi pencatatan tidak pernah ganda.
+// Harga bahan dan biaya memakai harga yang berlaku pada tanggal kirim jadwal itu.
 export async function scheduleNeeds(db, scheduleId) {
+  const {
+    rows: [schedule],
+  } = await db.query('SELECT delivery_date FROM delivery_schedules WHERE id = $1', [scheduleId]);
+  const deliveryDate = schedule?.delivery_date;
   const { rows: needRows } = await db.query(
-    `SELECT i.id AS ingredient_id, i.name, i.unit, i.is_active, i.unit_cost, SUM(oi.quantity * pi.quantity) AS needed
+    `SELECT i.id AS ingredient_id, i.name, i.unit, i.is_active, ingredient_price_on(i.id, $2::date) AS unit_cost,
+            SUM(oi.quantity * pi.quantity) AS needed
      FROM orders o
      JOIN order_items oi ON oi.order_id = o.id
      JOIN product_ingredients pi ON pi.product_id = oi.product_id
      JOIN ingredients i ON i.id = pi.ingredient_id
      WHERE o.schedule_id = $1 AND o.status <> 'dibatalkan'
      GROUP BY i.id`,
-    [scheduleId],
+    [scheduleId, deliveryDate],
   );
   const { rows: usedRows } = await db.query(
     `SELECT ingredient_id, SUM(quantity) AS recorded FROM stock_movements
@@ -84,11 +99,11 @@ export async function scheduleNeeds(db, scheduleId) {
   const meta = new Map(needRows.map((r) => [r.ingredient_id, r]));
   if (ids.length > 0) {
     const { rows } = await db.query(
-      `SELECT i.id, i.name, i.unit, i.is_active, i.unit_cost,
+      `SELECT i.id, i.name, i.unit, i.is_active, ingredient_price_on(i.id, $2::date) AS unit_cost,
               COALESCE(SUM(CASE WHEN m.movement_type IN ('awal','masuk') THEN m.quantity ELSE -m.quantity END), 0) AS stock
        FROM ingredients i LEFT JOIN stock_movements m ON m.ingredient_id = i.id
        WHERE i.id = ANY($1::int[]) GROUP BY i.id`,
-      [ids],
+      [ids, deliveryDate],
     );
     for (const r of rows) {
       stock.set(r.id, r.stock);
@@ -127,11 +142,11 @@ export async function scheduleNeeds(db, scheduleId) {
             pc.recipe_count, pc.unpriced_count, pc.unit_cost
      FROM orders o
      JOIN order_items oi ON oi.order_id = o.id
-     JOIN product_costs pc ON pc.product_id = oi.product_id
+     CROSS JOIN LATERAL product_cost_on(oi.product_id, $2::date) pc
      WHERE o.schedule_id = $1 AND o.status <> 'dibatalkan'
      GROUP BY oi.product_id, oi.product_name, pc.recipe_count, pc.unpriced_count, pc.unit_cost
      ORDER BY oi.product_name`,
-    [scheduleId],
+    [scheduleId, deliveryDate],
   );
   const incomplete = productRows
     .map((p) => ({ product_id: p.product_id, product_name: p.product_name, quantity: p.quantity, reason: costReason(p) }))

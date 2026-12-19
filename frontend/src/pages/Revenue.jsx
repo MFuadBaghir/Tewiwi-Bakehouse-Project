@@ -100,7 +100,7 @@ export default function RevenuePage() {
                   <strong className="num">{rupiah(data.estimated_revenue)}</strong>
                 </div>
                 <div className="minus">
-                  <span>Biaya bahan (resep x harga bahan)</span>
+                  <span>Biaya bahan (resep x harga pada tanggal kirim)</span>
                   <span className="num">- {rupiah(data.material_cost)}</span>
                 </div>
                 <div className="total">

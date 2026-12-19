@@ -42,7 +42,7 @@ export default function ProductsPage() {
     <>
       <PageHeader
         title="Produk"
-        subtitle="Harga jual dipakai untuk pesanan baru; pesanan lama tetap memakai harga saat dicatat. Biaya bahan dihitung dari resep dan harga bahan terbaru."
+        subtitle="Harga jual dipakai untuk pesanan baru; pesanan lama tetap memakai harga saat dicatat. Biaya bahan di tabel memakai harga bahan terkini; laporan omzet memakai harga pada tanggal kirim pesanan."
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setForm({ product: null })}>
             <Plus size={18} /> Tambah produk
@@ -68,7 +68,7 @@ export default function ProductsPage() {
               <tr>
                 <th>Produk</th>
                 <th className="right">Harga jual</th>
-                <th className="right">Biaya bahan</th>
+                <th className="right" title="Dengan harga bahan terkini">Biaya bahan</th>
                 <th className="right">Margin</th>
                 <th>Status</th>
                 <th />
@@ -309,6 +309,7 @@ function RecipeForm({ product, onClose, onSaved }) {
               <Plus size={14} /> Tambah bahan
             </button>
           </div>
+          <p className="small muted">Dihitung dengan harga bahan terkini. Di halaman Omzet, biaya tiap pesanan memakai harga bahan pada tanggal kirimnya.</p>
           <div className="recipe-total">
             <div className="spread">
               <span>Biaya bahan per unit</span>

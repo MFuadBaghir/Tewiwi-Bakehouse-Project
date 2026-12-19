@@ -65,10 +65,12 @@ async function fetchProduct(db, id) {
 async function fetchRecipe(db, id) {
   const product = await fetchProduct(db, id);
   const { rows } = await db.query(
-    `SELECT pi.ingredient_id, i.name, i.unit, i.is_active, i.unit_cost, pi.quantity,
-            CASE WHEN i.unit_cost IS NULL THEN NULL ELSE ROUND(pi.quantity * i.unit_cost) END AS line_cost
-     FROM product_ingredients pi JOIN ingredients i ON i.id = pi.ingredient_id
-     WHERE pi.product_id = $1 ORDER BY i.name`,
+    `SELECT x.*, CASE WHEN x.unit_cost IS NULL THEN NULL ELSE ROUND(x.quantity * x.unit_cost) END AS line_cost
+     FROM (
+       SELECT pi.ingredient_id, i.name, i.unit, i.is_active, pi.quantity, ingredient_price_on(i.id, 'infinity'::date) AS unit_cost
+       FROM product_ingredients pi JOIN ingredients i ON i.id = pi.ingredient_id
+       WHERE pi.product_id = $1
+     ) x ORDER BY x.name`,
     [id],
   );
   return { product, lines: rows };

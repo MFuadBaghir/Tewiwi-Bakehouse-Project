@@ -15,53 +15,65 @@ export const REVENUE_DEFINITION =
   'Nilai pesanan = jumlah x harga satuan yang tersimpan pada pesanan. Angka ini bukan uang yang sudah diterima dan bukan laba.';
 
 export const PROFIT_DEFINITION =
-  'Biaya bahan = jumlah pesanan x biaya bahan per produk (resep x harga bahan terbaru). ' +
+  'Biaya bahan = jumlah pesanan x biaya bahan per produk. Biaya per produk dihitung dari resep dan harga bahan yang berlaku pada tanggal kirim ' +
+  '(harga belanja atau catatan harga terakhir sampai tanggal itu; bila belum ada, dipakai harga paling awal yang tercatat). ' +
   'Laba kotor = omzet dikurangi biaya bahan. ' +
   'Estimasi laba = laba kotor dikurangi gaji karyawan (total slip bulan yang tercakup, dibagi per hari bila rentang tidak sebulan penuh). ' +
   'Belum termasuk biaya lain seperti sewa, listrik, kemasan, dan ongkos kirim.';
 
+// Satu baris per item pesanan pada rentang tanggal kirim, lengkap dengan biaya bahan per unit pada tanggal kirimnya.
+// Semua ringkasan di bawah dihitung dari baris yang sama, jadi total per tanggal, per produk, dan per pesanan selalu sama.
+const BASE = `WITH base AS (
+  SELECT o.id AS order_id, o.code, o.customer_label, o.status, s.delivery_date,
+         oi.product_id, oi.product_name, oi.quantity, oi.unit_price,
+         pc.recipe_count, pc.unpriced_count, pc.unit_cost
+  FROM orders o
+  JOIN delivery_schedules s ON s.id = o.schedule_id
+  JOIN order_items oi ON oi.order_id = o.id
+  CROSS JOIN LATERAL product_cost_on(oi.product_id, s.delivery_date) pc
+  WHERE s.delivery_date BETWEEN $1 AND $2
+)`;
+
 // includePayroll hanya true untuk akun owner: data gaji tidak boleh bocor lewat ringkasan laba.
 export async function revenueSummary(db, from, to, { includePayroll = false } = {}) {
   const params = [from, to, REVENUE_STATUSES];
-  const base = `FROM orders o
-    JOIN delivery_schedules s ON s.id = o.schedule_id
-    JOIN order_items oi ON oi.order_id = o.id
-    JOIN product_costs pc ON pc.product_id = oi.product_id
-    WHERE s.delivery_date BETWEEN $1 AND $2`;
 
   const {
     rows: [totals],
   } = await db.query(
-    `SELECT COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = ANY($3::text[])), 0)::int AS estimated_revenue,
-            COALESCE(SUM(oi.quantity * pc.unit_cost) FILTER (WHERE o.status = ANY($3::text[])), 0)::float8 AS material_cost,
-            COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = ANY($3::text[]) AND (pc.recipe_count = 0 OR pc.unpriced_count > 0)), 0)::int AS uncosted_revenue,
-            COUNT(DISTINCT o.id) FILTER (WHERE o.status = ANY($3::text[]))::int AS order_count,
-            COUNT(DISTINCT o.id) FILTER (WHERE o.status = 'menunggu')::int AS pending_count,
-            COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = 'menunggu'), 0)::int AS pending_value,
-            COUNT(DISTINCT o.id) FILTER (WHERE o.status = 'dibatalkan')::int AS cancelled_count,
-            COALESCE(SUM(oi.unit_price * oi.quantity) FILTER (WHERE o.status = 'dibatalkan'), 0)::int AS cancelled_value
-     ${base}`,
+    `${BASE}
+     SELECT COALESCE(SUM(unit_price * quantity) FILTER (WHERE status = ANY($3::text[])), 0)::int AS estimated_revenue,
+            COALESCE(SUM(quantity * unit_cost) FILTER (WHERE status = ANY($3::text[])), 0)::float8 AS material_cost,
+            COALESCE(SUM(unit_price * quantity) FILTER (WHERE status = ANY($3::text[]) AND (recipe_count = 0 OR unpriced_count > 0)), 0)::int AS uncosted_revenue,
+            COUNT(DISTINCT order_id) FILTER (WHERE status = ANY($3::text[]))::int AS order_count,
+            COUNT(DISTINCT order_id) FILTER (WHERE status = 'menunggu')::int AS pending_count,
+            COALESCE(SUM(unit_price * quantity) FILTER (WHERE status = 'menunggu'), 0)::int AS pending_value,
+            COUNT(DISTINCT order_id) FILTER (WHERE status = 'dibatalkan')::int AS cancelled_count,
+            COALESCE(SUM(unit_price * quantity) FILTER (WHERE status = 'dibatalkan'), 0)::int AS cancelled_value
+     FROM base`,
     params,
   );
 
   const { rows: byDate } = await db.query(
-    `SELECT s.delivery_date AS date,
-            COUNT(DISTINCT o.id)::int AS orders,
-            SUM(oi.unit_price * oi.quantity)::int AS value,
-            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost
-     ${base} AND o.status = ANY($3::text[])
-     GROUP BY s.delivery_date ORDER BY s.delivery_date`,
+    `${BASE}
+     SELECT delivery_date AS date,
+            COUNT(DISTINCT order_id)::int AS orders,
+            SUM(unit_price * quantity)::int AS value,
+            SUM(quantity * unit_cost)::float8 AS material_cost
+     FROM base WHERE status = ANY($3::text[])
+     GROUP BY delivery_date ORDER BY delivery_date`,
     params,
   );
 
   const { rows: productRows } = await db.query(
-    `SELECT oi.product_id, oi.product_name, pc.recipe_count, pc.unpriced_count,
-            SUM(oi.quantity)::int AS quantity,
-            SUM(oi.unit_price * oi.quantity)::int AS value,
-            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost
-     ${base} AND o.status = ANY($3::text[])
-     GROUP BY oi.product_id, oi.product_name, pc.recipe_count, pc.unpriced_count
-     ORDER BY value DESC, oi.product_name`,
+    `${BASE}
+     SELECT product_id, product_name, recipe_count, unpriced_count,
+            SUM(quantity)::int AS quantity,
+            SUM(unit_price * quantity)::int AS value,
+            SUM(quantity * unit_cost)::float8 AS material_cost
+     FROM base WHERE status = ANY($3::text[])
+     GROUP BY product_id, product_name, recipe_count, unpriced_count
+     ORDER BY value DESC, product_name`,
     params,
   );
   const byProduct = productRows.map(({ recipe_count: rc, unpriced_count: uc, ...p }) => {
@@ -70,12 +82,13 @@ export async function revenueSummary(db, from, to, { includePayroll = false } = 
   });
 
   const { rows: orderRows } = await db.query(
-    `SELECT o.id, o.code, o.customer_label, o.status, s.delivery_date,
-            SUM(oi.unit_price * oi.quantity)::int AS total_amount,
-            SUM(oi.quantity * pc.unit_cost)::float8 AS material_cost,
-            BOOL_AND(pc.recipe_count > 0 AND pc.unpriced_count = 0) AS cost_complete
-     ${base} AND o.status = ANY($3::text[])
-     GROUP BY o.id, s.delivery_date ORDER BY s.delivery_date, o.id`,
+    `${BASE}
+     SELECT order_id AS id, code, customer_label, status, delivery_date,
+            SUM(unit_price * quantity)::int AS total_amount,
+            SUM(quantity * unit_cost)::float8 AS material_cost,
+            BOOL_AND(recipe_count > 0 AND unpriced_count = 0) AS cost_complete
+     FROM base WHERE status = ANY($3::text[])
+     GROUP BY order_id, code, customer_label, status, delivery_date ORDER BY delivery_date, order_id`,
     params,
   );
   const orders = orderRows.map((o) => ({ ...o, gross_profit: o.total_amount - o.material_cost }));

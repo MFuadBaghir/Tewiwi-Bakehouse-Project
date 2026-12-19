@@ -131,9 +131,6 @@ CREATE TABLE IF NOT EXISTS payroll_entries (
 CREATE INDEX IF NOT EXISTS payroll_entries_period_idx ON payroll_entries (period);
 
 -- Harga bahan, pembelian, dan resep produk (menghubungkan stok, pesanan, omzet, dan laba).
--- unit_cost: harga per satuan bahan (rupiah) yang dipakai untuk menghitung biaya bahan.
--- Diisi manual atau otomatis dari pembelian terbaru yang mencantumkan total harga.
-ALTER TABLE ingredients ADD COLUMN IF NOT EXISTS unit_cost NUMERIC(14, 2) CHECK (unit_cost IS NULL OR unit_cost >= 0);
 -- total_cost: total uang yang dibayar untuk satu pembelian (hanya untuk catatan "masuk").
 ALTER TABLE stock_movements ADD COLUMN IF NOT EXISTS total_cost INTEGER CHECK (total_cost IS NULL OR total_cost > 0);
 -- schedule_id: pemakaian bahan yang dicatat dari rekap produksi satu jadwal kirim (hanya untuk "digunakan").
@@ -154,16 +151,78 @@ CREATE TABLE IF NOT EXISTS product_ingredients (
 );
 CREATE INDEX IF NOT EXISTS product_ingredients_ingredient_idx ON product_ingredients (ingredient_id);
 
--- Biaya bahan (HPP bahan) per unit produk = jumlah dari (jumlah resep x harga bahan) tiap bahan, dibulatkan ke rupiah per baris,
--- sehingga baris-baris resep selalu menjumlah tepat ke angka HPP.
+-- ---------- Harga bahan per tanggal ----------
+-- Harga bahan berubah dari hari ke hari, jadi disimpan sebagai riwayat per tanggal, bukan satu angka.
+-- Sumber harga ada dua:
+--   1. Belanja (restock) yang mencantumkan total harga: harga per satuan = total harga / jumlah, pada tanggal belanja.
+--   2. Catatan harga manual (misalnya cek harga pasar hari ini), maksimal satu per bahan per tanggal.
+CREATE TABLE IF NOT EXISTS ingredient_prices (
+  id            SERIAL PRIMARY KEY,
+  ingredient_id INTEGER NOT NULL REFERENCES ingredients (id) ON DELETE CASCADE,
+  effective_on  DATE NOT NULL,
+  unit_price    NUMERIC(14, 2) NOT NULL CHECK (unit_price >= 0),
+  note          TEXT,
+  created_by    INTEGER REFERENCES users (id) ON DELETE SET NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (ingredient_id, effective_on)
+);
+
+-- Gabungan kedua sumber. Urutan "terbaru": tanggal, lalu waktu dicatat, lalu sumber, lalu ID.
+CREATE OR REPLACE VIEW ingredient_price_log AS
+SELECT m.ingredient_id, m.occurred_on AS effective_on, m.created_at, 'belanja'::text AS source, m.id AS ref_id,
+       ROUND(m.total_cost::numeric / m.quantity, 2) AS unit_price
+FROM stock_movements m
+WHERE m.movement_type = 'masuk' AND m.total_cost IS NOT NULL
+UNION ALL
+SELECT p.ingredient_id, p.effective_on, p.created_at, 'manual'::text, p.id, p.unit_price
+FROM ingredient_prices p;
+
+-- Harga per satuan bahan pada suatu tanggal = harga terakhir yang tercatat sampai tanggal itu.
+-- Bila belum ada harga sampai tanggal itu, dipakai harga paling awal yang tercatat (agar pesanan lama tidak kosong biayanya).
+-- Tanggal 'infinity' berarti harga terkini. NULL bila bahan belum pernah punya harga sama sekali.
+CREATE OR REPLACE FUNCTION ingredient_price_on(p_ingredient integer, p_date date)
+RETURNS numeric LANGUAGE sql STABLE AS $$
+  SELECT COALESCE(
+    (SELECT l.unit_price FROM ingredient_price_log l
+      WHERE l.ingredient_id = p_ingredient AND l.effective_on <= p_date
+      ORDER BY l.effective_on DESC, l.created_at DESC, l.source DESC, l.ref_id DESC LIMIT 1),
+    (SELECT l.unit_price FROM ingredient_price_log l
+      WHERE l.ingredient_id = p_ingredient
+      ORDER BY l.effective_on ASC, l.created_at ASC, l.source ASC, l.ref_id ASC LIMIT 1))
+$$;
+
+-- Biaya bahan (HPP bahan) per unit produk pada suatu tanggal = jumlah dari (jumlah resep x harga bahan pada tanggal itu),
+-- dibulatkan ke rupiah per baris resep, sehingga baris-baris resep selalu menjumlah tepat ke angka HPP.
 -- Satu-satunya sumber angka HPP, dipakai oleh daftar produk, omzet, rekap produksi, dan dasbor.
--- recipe_count = 0 berarti resep belum diisi; unpriced_count > 0 berarti ada bahan yang belum punya harga.
+-- recipe_count = 0 berarti resep belum diisi; unpriced_count > 0 berarti ada bahan yang belum pernah punya harga.
+CREATE OR REPLACE FUNCTION product_cost_on(p_product integer, p_date date)
+RETURNS TABLE (recipe_count integer, unpriced_count integer, unit_cost numeric) LANGUAGE sql STABLE AS $$
+  SELECT COUNT(*)::int,
+         (COUNT(*) FILTER (WHERE x.price IS NULL))::int,
+         COALESCE(SUM(ROUND(x.quantity * x.price)), 0)
+  FROM (SELECT pi.quantity, ingredient_price_on(pi.ingredient_id, p_date) AS price
+        FROM product_ingredients pi WHERE pi.product_id = p_product) x
+$$;
+
+-- Biaya bahan per produk dengan harga bahan terkini (untuk daftar produk dan editor resep).
 CREATE OR REPLACE VIEW product_costs AS
-SELECT p.id AS product_id,
-       COUNT(pi.ingredient_id)::int AS recipe_count,
-       COUNT(pi.ingredient_id) FILTER (WHERE i.unit_cost IS NULL)::int AS unpriced_count,
-       COALESCE(SUM(ROUND(pi.quantity * i.unit_cost)), 0) AS unit_cost
-FROM products p
-LEFT JOIN product_ingredients pi ON pi.product_id = p.id
-LEFT JOIN ingredients i ON i.id = pi.ingredient_id
-GROUP BY p.id;
+SELECT p.id AS product_id, c.recipe_count, c.unpriced_count, c.unit_cost
+FROM products p CROSS JOIN LATERAL product_cost_on(p.id, 'infinity'::date) c;
+
+-- Pindahan dari versi lama yang menyimpan satu harga per bahan (kolom ingredients.unit_cost):
+-- harga yang belum ada di riwayat dipindahkan sebagai catatan harga manual bertanggal hari ini, lalu kolom lama dihapus.
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+             WHERE table_schema = current_schema() AND table_name = 'ingredients' AND column_name = 'unit_cost') THEN
+    EXECUTE $q$
+      INSERT INTO ingredient_prices (ingredient_id, effective_on, unit_price, note)
+      SELECT i.id, CURRENT_DATE, i.unit_cost, 'Dipindahkan dari harga lama'
+      FROM ingredients i
+      WHERE i.unit_cost IS NOT NULL
+        AND ingredient_price_on(i.id, 'infinity'::date) IS DISTINCT FROM i.unit_cost
+      ON CONFLICT (ingredient_id, effective_on) DO NOTHING
+    $q$;
+    EXECUTE 'ALTER TABLE ingredients DROP COLUMN unit_cost';
+  END IF;
+END $$;

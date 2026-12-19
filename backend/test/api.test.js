@@ -709,7 +709,7 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
     assert.equal(await stockOf(tepung.id), 12, 'penolakan tidak mengubah stok');
   });
 
-  it('pembelian bertanggal lama tidak menimpa harga terbaru, dan koreksi harga mengikuti pembelian terbaru', async () => {
+  it('belanja bertanggal lama masuk ke riwayat tanpa menimpa harga terkini, dan koreksi mengikuti catatan belanja', async () => {
     const gula = await mkIng({ name: 'Gula K', unit: 'kg' });
     const path = `/api/ingredients/${gula.id}/movements`;
     await buy(gula.id, { quantity: 10, total_cost: 100_000, occurred_on: '2026-12-01' });
@@ -717,8 +717,20 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
     assert.equal(b.body.data.unit_cost, 12_000);
     const old = await buy(gula.id, { quantity: 10, total_cost: 90_000, occurred_on: '2026-11-20' });
     assert.equal(old.body.data.unit_cost, 12_000, 'struk lama tidak menimpa harga terkini');
-    const noUpdate = await buy(gula.id, { quantity: 10, total_cost: 200_000, occurred_on: '2026-11-25', update_price: false });
-    assert.equal(noUpdate.body.data.unit_cost, 12_000);
+    assert.equal(old.body.data.price_as_of, '2026-12-05');
+    assert.equal(old.body.data.prev_unit_cost, 10_000);
+    assert.equal(old.body.data.price_change_pct, 20);
+
+    // Riwayat harga: terbaru dulu, dengan perubahan dibanding catatan sebelumnya.
+    const prices = (await api('GET', `/api/ingredients/${gula.id}/prices`)).body.data;
+    assert.deepEqual(prices.map((x) => [x.effective_on, x.unit_price, x.source, x.is_current, x.change_pct]), [
+      ['2026-12-05', 12_000, 'belanja', true, 20],
+      ['2026-12-01', 10_000, 'belanja', false, 11.1],
+      ['2026-11-20', 9_000, 'belanja', false, null],
+    ]);
+    assert.equal(prices[0].quantity, 10);
+    assert.equal(prices[0].total_cost, 120_000);
+    assert.equal(prices.some((x) => x.deletable), false, 'harga dari belanja dikoreksi lewat catatan belanja');
 
     const history = (await api('GET', path)).body.data;
     const at = (d) => history.find((m) => m.occurred_on === d);
@@ -728,15 +740,71 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
     const fixed = await api('PATCH', `${path}/${at('2026-12-05').id}`, { total_cost: 130_000 });
     assert.equal(fixed.status, 200);
     assert.equal(fixed.body.data.unit_cost, 13_000);
-    assert.equal(fixed.body.data.stock, 40, 'koreksi harga tidak mengubah jumlah stok');
+    assert.equal(fixed.body.data.stock, 30, 'koreksi harga tidak mengubah jumlah stok');
     const cleared = await api('PATCH', `${path}/${at('2026-12-05').id}`, { total_cost: null });
-    assert.equal(cleared.body.data.unit_cost, 10_000, 'kembali ke pembelian berharga terbaru yang tersisa (1 Des)');
+    assert.equal(cleared.body.data.unit_cost, 10_000, 'titik harga 5 Des hilang, harga terkini kembali ke belanja 1 Des');
 
     await api('POST', path, { movement_type: 'keluar', quantity: 1 });
     const keluar = (await api('GET', path)).body.data.find((m) => m.movement_type === 'keluar');
     assert.equal((await api('PATCH', `${path}/${keluar.id}`, { total_cost: 1000 })).body.error.code, 'NOT_A_PURCHASE');
     assert.equal((await api('PATCH', `${path}/999999`, { total_cost: 1000 })).status, 404);
     assert.equal((await api('PATCH', `${path}/${at('2026-12-01').id}`, { total_cost: 0 })).status, 400);
+  });
+
+  it('catatan harga harian: satu per tanggal, yang dicatat terakhir berlaku, belanja ikut jadi titik harga, tanggal masa depan ditolak', async () => {
+    const cabai = await mkIng({ name: 'Cabai K', unit: 'kg' });
+    const prices = `/api/ingredients/${cabai.id}/prices`;
+    const first = await api('POST', prices, { unit_price: 30_000, effective_on: '2026-12-08', note: 'Harga pasar pagi' });
+    assert.equal(first.status, 201);
+    assert.equal(first.body.data.unit_cost, 30_000);
+    assert.equal(first.body.data.price_source, 'manual');
+    assert.equal(first.body.data.price_as_of, '2026-12-08');
+
+    const second = await api('POST', prices, { unit_price: 32_000 }); // hari ini, 2026-12-10
+    assert.equal(second.body.data.unit_cost, 32_000);
+    assert.equal(second.body.data.prev_unit_cost, 30_000);
+    assert.equal(second.body.data.price_change_pct, 6.7);
+
+    // Mencatat ulang pada tanggal yang sama mengganti catatan, bukan menambah.
+    assert.equal((await api('POST', prices, { unit_price: 31_000 })).body.data.unit_cost, 31_000);
+    let list = (await api('GET', prices)).body.data;
+    assert.equal(list.length, 2);
+    assert.deepEqual(list.map((x) => [x.effective_on, x.unit_price, x.deletable]), [['2026-12-10', 31_000, true], ['2026-12-08', 30_000, true]]);
+    assert.equal(list[1].note, 'Harga pasar pagi');
+
+    // Belanja berharga pada tanggal yang sama yang dicatat belakangan menjadi harga yang berlaku.
+    const bought = await buy(cabai.id, { quantity: 10, total_cost: 340_000 });
+    assert.equal(bought.body.data.unit_cost, 34_000);
+    assert.equal(bought.body.data.price_source, 'belanja');
+    list = (await api('GET', prices)).body.data;
+    assert.deepEqual(list.map((x) => [x.source, x.unit_price, x.is_current]), [['belanja', 34_000, true], ['manual', 31_000, false], ['manual', 30_000, false]]);
+
+    // Menghapus catatan manual tidak menghapus harga dari belanja; harga belanja tidak bisa dihapus lewat sini.
+    const manualToday = list.find((x) => x.source === 'manual' && x.effective_on === '2026-12-10');
+    assert.equal((await api('DELETE', `${prices}/${manualToday.ref_id}`)).body.data.unit_cost, 34_000);
+    assert.equal((await api('DELETE', `${prices}/${manualToday.ref_id}`)).status, 404);
+    assert.equal((await api('DELETE', `${prices}/${list.find((x) => x.source === 'belanja').ref_id}`)).status, 404);
+    assert.equal((await api('GET', prices)).body.data.length, 2);
+
+    // Validasi.
+    assert.equal((await api('POST', prices, { unit_price: 1000, effective_on: '2026-12-11' })).status, 400, 'tanggal masa depan');
+    assert.equal((await buy(cabai.id, { quantity: 1, total_cost: 30_000, occurred_on: '2026-12-11' })).status, 400, 'belanja berharga bertanggal masa depan');
+    assert.equal((await buy(cabai.id, { quantity: 1, occurred_on: '2026-12-11' })).status, 201, 'belanja tanpa harga boleh');
+    assert.equal((await api('POST', prices, { unit_price: -1 })).status, 400);
+    assert.equal((await api('POST', prices, { unit_price: 1.234 })).status, 400);
+    assert.equal((await api('POST', prices, { unit_price: 'mahal' })).status, 400);
+    assert.equal((await api('POST', prices, {})).status, 400);
+    assert.equal((await api('POST', prices, { unit_price: 1000, effective_on: '2026-02-30' })).status, 400);
+    assert.equal((await api('POST', '/api/ingredients/999999/prices', { unit_price: 1000 })).status, 404);
+    assert.equal((await api('GET', '/api/ingredients/999999/prices')).status, 404);
+
+    // Bahan yang hanya punya catatan harga: satuan terkunci, dan menghapus bahan ikut menghapus catatannya.
+    const only = await mkIng({ name: 'Bahan K Harga Saja', unit: 'pak', unit_cost: 5_000 });
+    assert.equal(only.price_source, 'manual');
+    assert.equal((await api('PUT', `/api/ingredients/${only.id}`, { unit: 'kg' })).body.error.code, 'UNIT_LOCKED');
+    assert.equal((await api('DELETE', `/api/ingredients/${only.id}`)).status, 204);
+    const { rows } = await db.query('SELECT COUNT(*)::int AS n FROM ingredient_prices WHERE ingredient_id = $1', [only.id]);
+    assert.equal(rows[0].n, 0);
   });
 
   it('biaya bahan dan margin produk dihitung dari resep x harga bahan', async () => {
@@ -828,7 +896,7 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
 
     // Melengkapi resep dan harga membuat semuanya lengkap.
     assert.equal((await setRecipe(k2.id, [{ ingredient_id: tepung.id, quantity: 0.3 }])).status, 200);
-    assert.equal((await api('PUT', `/api/ingredients/${vanili.id}`, { unit_cost: 200_000 })).body.data.unit_cost, 200_000);
+    assert.equal((await api('POST', `/api/ingredients/${vanili.id}/prices`, { unit_price: 200_000 })).body.data.unit_cost, 200_000);
     const full = await revenue('2028-02-01', '2028-02-29');
     // K1 10.300 x 3 + K2 4.200 x 2 + K3 (1.400 + 2.000) x 1
     assert.equal(full.material_cost, 30_900 + 8_400 + 3_400);
@@ -840,7 +908,8 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
   });
 
   it('mengubah harga bahan langsung mengubah biaya di produk, omzet, dan rekap produksi, tanpa mengubah harga jual pesanan lama', async () => {
-    assert.equal((await api('PUT', `/api/ingredients/${tepung.id}`, { unit_cost: 15_000 })).body.data.unit_cost, 15_000);
+    // Catatan harga hari ini (sama tanggal dengan belanja 14.000, dicatat belakangan) menjadi harga yang berlaku.
+    assert.equal((await api('POST', `/api/ingredients/${tepung.id}/prices`, { unit_price: 15_000 })).body.data.unit_cost, 15_000);
     assert.equal((await productRow(k1.id)).material_cost, 10_500);
     assert.equal((await productRow(k2.id)).material_cost, 4_500);
     assert.equal((await productRow(k3.id)).material_cost, 3_500);
@@ -1073,5 +1142,98 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
     assert.equal(gaps.products_without_recipe, products.filter((p) => p.is_active && p.recipe_count === 0).length);
     assert.equal(gaps.unpriced_ingredients, ingredients.filter((i) => i.is_active && i.unit_cost == null && i.recipe_count > 0).length);
     assert.ok(gaps.products_without_recipe >= 1);
+  });
+
+  it('biaya pesanan mengikuti harga bahan pada tanggal kirim, bukan harga terbaru', async () => {
+    const cokelat = await mkIng({ name: 'Cokelat T', unit: 'kg' });
+    const roti = await mkProduct('Roti T', 50_000);
+    assert.equal((await setRecipe(roti.id, [{ ingredient_id: cokelat.id, quantity: 0.1 }])).status, 200);
+    const confirmed = { status: 'terkonfirmasi' };
+    // Pesanan dibuat dulu selagi jam uji masih 2026-12-10, lalu jam dimajukan agar catatan harga boleh bertanggal Mei 2028.
+    for (const [date, qty] of [['2028-04-05', 2], ['2028-05-02', 4], ['2028-05-16', 4], ['2028-05-30', 4]]) {
+      const sch = await mkSchedule(date, 100);
+      assert.equal((await mkOrder(sch.id, [{ product_id: roti.id, quantity: qty }], confirmed)).status, 201);
+    }
+    const prices = `/api/ingredients/${cokelat.id}/prices`;
+    const dates = (rev) => rev.by_date.map((d) => [d.date, d.material_cost]);
+
+    setToday('2028-06-30');
+    try {
+      assert.equal((await api('POST', prices, { unit_price: 100_000, effective_on: '2028-04-20' })).status, 201);
+      assert.equal((await buy(cokelat.id, { quantity: 4, total_cost: 440_000, occurred_on: '2028-05-10' })).status, 201);
+      assert.equal((await api('POST', prices, { unit_price: 120_000, effective_on: '2028-05-25' })).status, 201);
+
+      // Resep 0,1 kg per roti. Harga yang berlaku: 5 Apr (belum ada, dipakai harga paling awal) 100.000, 2 Mei 100.000, 16 Mei 110.000, 30 Mei 120.000.
+      let rev = await revenue('2028-04-01', '2028-06-30');
+      assert.deepEqual(dates(rev), [['2028-04-05', 20_000], ['2028-05-02', 40_000], ['2028-05-16', 44_000], ['2028-05-30', 48_000]]);
+      assert.equal(rev.estimated_revenue, 14 * 50_000);
+      assert.equal(rev.material_cost, 152_000);
+      assert.equal(rev.gross_profit, 700_000 - 152_000);
+      assert.equal(rev.cost_coverage.complete, true);
+      assert.equal(sum(rev.orders, 'material_cost'), rev.material_cost);
+      assert.equal(sum(rev.by_product, 'material_cost'), rev.material_cost);
+      assert.equal(sum(rev.by_date, 'material_cost'), rev.material_cost);
+
+      // Rentang yang hanya memuat dua tanggal pertama tidak terpengaruh harga yang naik sesudahnya.
+      const early = await revenue('2028-05-01', '2028-05-15');
+      assert.equal(early.material_cost, 40_000);
+      assert.equal(early.estimated_revenue, 200_000);
+
+      // Harga terkini ada di bahan dan daftar produk, tetapi tidak dipakai untuk pesanan yang tanggalnya lebih awal.
+      const current = await ingredient(cokelat.id);
+      assert.deepEqual([current.unit_cost, current.prev_unit_cost, current.price_change_pct, current.price_as_of, current.price_source], [120_000, 110_000, 9.1, '2028-05-25', 'manual']);
+      assert.equal((await productRow(roti.id)).material_cost, 12_000);
+      assert.equal((await productRow(roti.id)).margin, 38_000);
+
+      // Rekap produksi satu tanggal memakai harga pada tanggal kirim jadwal itu.
+      const dayB = await recap('2028-05-16');
+      assert.equal(dayB.needs.material_cost, 44_000);
+      assert.equal(need(dayB, cokelat.id).unit_cost, 110_000);
+      assert.equal((await recap('2028-05-02')).needs.material_cost, 40_000);
+      assert.equal((await recap('2028-04-05')).needs.material_cost, 20_000);
+
+      // Belanja susulan bertanggal 1 Mei (90.000 per kg) hanya mengubah pesanan sesudah tanggal itu dan sebelum belanja berikutnya.
+      assert.equal((await buy(cokelat.id, { quantity: 2, total_cost: 180_000, occurred_on: '2028-05-01' })).status, 201);
+      rev = await revenue('2028-04-01', '2028-06-30');
+      assert.deepEqual(dates(rev), [['2028-04-05', 20_000], ['2028-05-02', 36_000], ['2028-05-16', 44_000], ['2028-05-30', 48_000]]);
+      assert.equal((await ingredient(cokelat.id)).unit_cost, 120_000, 'belanja susulan tidak mengubah harga terkini');
+
+      // Menghapus catatan 20 April: pesanan 5 April kini memakai harga paling awal yang tersisa (90.000).
+      const entry = (await api('GET', prices)).body.data.find((x) => x.effective_on === '2028-04-20');
+      assert.equal((await api('DELETE', `${prices}/${entry.ref_id}`)).status, 200);
+      rev = await revenue('2028-04-01', '2028-06-30');
+      assert.deepEqual(dates(rev), [['2028-04-05', 18_000], ['2028-05-02', 36_000], ['2028-05-16', 44_000], ['2028-05-30', 48_000]]);
+      assert.equal(rev.material_cost, 146_000);
+      assert.equal(sum(rev.orders, 'material_cost'), rev.material_cost);
+    } finally {
+      setToday('2026-12-10');
+    }
+  });
+
+  it('migrasi dari versi lama memindahkan harga tunggal ke riwayat dan menghapus kolom lama, aman diulang', async () => {
+    const lama1 = await mkIng({ name: 'Lama 1', unit: 'kg' });
+    const lama2 = await mkIng({ name: 'Lama 2', unit: 'kg' });
+    const lama3 = await mkIng({ name: 'Lama 3', unit: 'kg' });
+    await buy(lama2.id, { quantity: 10, total_cost: 200_000, occurred_on: '2026-01-05' });
+    await buy(lama3.id, { quantity: 10, total_cost: 200_000, occurred_on: '2026-01-05' });
+    // Meniru basis data versi lama: satu kolom harga per bahan.
+    await db.query('ALTER TABLE ingredients ADD COLUMN unit_cost NUMERIC(14, 2)');
+    await db.query('UPDATE ingredients SET unit_cost = 5000 WHERE id = $1', [lama1.id]); // belum punya riwayat
+    await db.query('UPDATE ingredients SET unit_cost = 20000 WHERE id = $1', [lama2.id]); // sama dengan harga belanja
+    await db.query('UPDATE ingredients SET unit_cost = 25000 WHERE id = $1', [lama3.id]); // beda dari harga belanja (diubah manual)
+
+    await migrate(db);
+    await migrate(db);
+    const { rows } = await db.query(`SELECT 1 FROM information_schema.columns WHERE table_name = 'ingredients' AND column_name = 'unit_cost'`);
+    assert.equal(rows.length, 0, 'kolom lama dihapus');
+
+    const l1 = await ingredient(lama1.id);
+    assert.deepEqual([l1.unit_cost, l1.price_source], [5_000, 'manual']);
+    assert.equal((await api('GET', `/api/ingredients/${lama1.id}/prices`)).body.data[0].note, 'Dipindahkan dari harga lama');
+    const l2 = (await api('GET', `/api/ingredients/${lama2.id}/prices`)).body.data;
+    assert.deepEqual(l2.map((x) => [x.source, x.unit_price]), [['belanja', 20_000]], 'harga yang sudah ada di riwayat tidak digandakan');
+    const l3 = (await api('GET', `/api/ingredients/${lama3.id}/prices`)).body.data;
+    assert.deepEqual(l3.map((x) => [x.source, x.unit_price]), [['manual', 25_000], ['belanja', 20_000]]);
+    assert.equal((await ingredient(lama3.id)).unit_cost, 25_000);
   });
 });

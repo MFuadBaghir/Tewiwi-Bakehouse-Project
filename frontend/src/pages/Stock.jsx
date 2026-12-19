@@ -1,11 +1,22 @@
 import { useState } from 'react';
-import { History, Pencil, Plus, PencilLine, Receipt } from 'lucide-react';
-import { get, patch, post, put } from '../api.js';
+import { History, Pencil, Plus, PencilLine, Receipt, TrendingDown, TrendingUp, Trash2 } from 'lucide-react';
+import { del, get, patch, post, put } from '../api.js';
 import { useFetch } from '../hooks.js';
 import { Alert, Drawer, EmptyState, ErrorBox, Field, Loading, Modal, PageHeader, useToast } from '../ui.jsx';
-import { MOVEMENT_LABEL, formatDate, formatDay, num, periodLabel, rupiah, unitPrice } from '../format.js';
+import { MOVEMENT_LABEL, formatDate, formatDay, num, pct, periodLabel, rupiah, unitPrice } from '../format.js';
 
 const todayIso = () => new Date().toLocaleDateString('en-CA');
+
+// Perubahan harga terkini dibanding catatan harga sebelumnya. Harga bahan naik = kabar buruk untuk laba, jadi diberi warna peringatan.
+function PriceTrend({ change }) {
+  if (change == null || change === 0) return null;
+  const up = change > 0;
+  return (
+    <span className={`trend ${up ? 'up' : 'down'}`}>
+      {up ? <TrendingUp size={13} /> : <TrendingDown size={13} />} {up ? 'naik' : 'turun'} {pct(Math.abs(change))}
+    </span>
+  );
+}
 
 function usageLine(i) {
   const parts = [];
@@ -22,6 +33,7 @@ export default function StockPage() {
   const [showInactive, setShowInactive] = useState(false);
   const [movement, setMovement] = useState(null);
   const [history, setHistory] = useState(null);
+  const [priceOf, setPriceOf] = useState(null);
   const [form, setForm] = useState(null);
   const [showPurchases, setShowPurchases] = useState(false);
 
@@ -42,7 +54,7 @@ export default function StockPage() {
     <>
       <PageHeader
         title="Stok bahan"
-        subtitle="Stok dihitung dari catatan keluar masuk bahan, bukan diketik langsung. Harga bahan dipakai untuk menghitung biaya produk dan laba."
+        subtitle="Stok dihitung dari catatan keluar masuk bahan, bukan diketik langsung. Harga bahan dicatat per tanggal (tiap belanja atau cek harga harian) dan dipakai untuk menghitung biaya produk dan laba."
         actions={
           <button type="button" className="btn btn-primary" onClick={() => setForm({ ingredient: null })}>
             <Plus size={18} /> Tambah bahan
@@ -131,14 +143,16 @@ export default function StockPage() {
                   </td>
                   <td data-label="Harga per satuan" className="right num nowrap">
                     {i.unit_cost == null ? (
-                      <button type="button" className="badge low" style={{ border: 0, cursor: 'pointer' }} onClick={() => setForm({ ingredient: i })}>
+                      <button type="button" className="badge low" style={{ border: 0, cursor: 'pointer' }} onClick={() => setPriceOf(i)}>
                         Belum ada harga
                       </button>
                     ) : (
-                      <div>
+                      <button type="button" className="price-button" onClick={() => setPriceOf(i)} aria-label={`Riwayat harga ${i.name}`} title="Lihat riwayat harga dan catat harga baru">
                         <strong>{unitPrice(i.unit_cost)}</strong>
-                        <div className="small muted">per {i.unit}</div>
-                      </div>
+                        <span className="small muted"> per {i.unit}</span>
+                        <span className="small muted block">sejak {formatDate(i.price_as_of)}</span>
+                        <PriceTrend change={i.price_change_pct} />
+                      </button>
                     )}
                   </td>
                   <td data-label="Nilai stok" className="right num nowrap">
@@ -176,6 +190,7 @@ export default function StockPage() {
         />
       )}
       {history && <HistoryDrawer ingredient={history} onChanged={refresh} onClose={() => setHistory(null)} />}
+      {priceOf && <PriceDrawer ingredient={priceOf} onChanged={refresh} onClose={() => setPriceOf(null)} />}
       {showPurchases && p && <PurchasesDrawer data={p} onClose={() => setShowPurchases(false)} />}
       {form && (
         <IngredientForm
@@ -198,7 +213,6 @@ function MovementForm({ ingredient, onClose, onSaved }) {
   const [date, setDate] = useState(todayIso());
   const [note, setNote] = useState('');
   const [total, setTotal] = useState('');
-  const [updatePrice, setUpdatePrice] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -214,7 +228,6 @@ function MovementForm({ ingredient, onClose, onSaved }) {
     if (type === 'masuk' && total !== '') {
       if (!Number.isInteger(t) || t <= 0) return setError({ message: 'Total harga belanja harus bilangan bulat rupiah lebih dari 0' });
       body.total_cost = t;
-      body.update_price = updatePrice;
     }
     setSaving(true);
     try {
@@ -244,7 +257,7 @@ function MovementForm({ ingredient, onClose, onSaved }) {
       <form id="movement-form" className="stack" onSubmit={submit} noValidate>
         <p className="muted">
           Stok sekarang: <strong className="num">{num(ingredient.stock)} {ingredient.unit}</strong>
-          {ingredient.unit_cost != null && <>, harga acuan <strong className="num">{unitPrice(ingredient.unit_cost)}</strong> per {ingredient.unit}</>}
+          {ingredient.unit_cost != null && <>, harga terakhir <strong className="num">{unitPrice(ingredient.unit_cost)}</strong> per {ingredient.unit}</>}
         </p>
         {error && <Alert kind="error">{error.message}</Alert>}
         <div className="form-grid">
@@ -260,7 +273,7 @@ function MovementForm({ ingredient, onClose, onSaved }) {
             <input className="input num" type="number" min="0" step="any" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
           </Field>
           <Field label="Tanggal">
-            <input className="input" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            <input className="input" type="date" value={date} max={type === 'masuk' && total !== '' ? todayIso() : undefined} onChange={(e) => setDate(e.target.value)} />
           </Field>
           <Field label="Catatan (opsional)">
             <input className="input" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
@@ -270,16 +283,10 @@ function MovementForm({ ingredient, onClose, onSaved }) {
               <Field
                 label="Total harga belanja (Rp)"
                 className="span-2"
-                hint={perUnit != null ? `Harga per ${ingredient.unit}: ${unitPrice(Math.round(perUnit * 100) / 100)}` : 'Total uang yang dibayar untuk jumlah di atas. Isi agar belanja tercatat di laba dan harga bahan ikut diperbarui.'}
+                hint={perUnit != null ? `Harga per ${ingredient.unit}: ${unitPrice(Math.round(perUnit * 100) / 100)}` : 'Total uang yang dibayar untuk jumlah di atas. Isi agar belanja ini tercatat sebagai harga bahan pada tanggal belanja dan masuk ke daftar belanja.'}
               >
                 <input className="input num" type="number" min="0" step="500" inputMode="numeric" value={total} onChange={(e) => setTotal(e.target.value)} />
               </Field>
-              {total !== '' && (
-                <label className="check span-2">
-                  <input type="checkbox" checked={updatePrice} onChange={(e) => setUpdatePrice(e.target.checked)} />
-                  Perbarui harga bahan dengan harga belanja ini
-                </label>
-              )}
             </>
           )}
         </div>
@@ -397,7 +404,7 @@ function PriceEditForm({ ingredient, movement, onClose, onSaved }) {
         <Field label="Total harga belanja (Rp)" hint={perUnit != null ? `Harga per ${ingredient.unit}: ${unitPrice(Math.round(perUnit * 100) / 100)}. Kosongkan untuk menghapus harga.` : 'Kosongkan untuk menghapus harga.'}>
           <input className="input num" type="number" min="0" step="500" inputMode="numeric" value={total} onChange={(e) => setTotal(e.target.value)} />
         </Field>
-        <Alert kind="info">Bila ini pembelian berharga yang paling baru, harga acuan bahan ikut menyesuaikan.</Alert>
+        <Alert kind="info">Harga ini adalah harga bahan pada tanggal belanja. Biaya pesanan yang dikirim sejak tanggal itu (sampai harga berikutnya) ikut menyesuaikan.</Alert>
       </form>
     </Modal>
   );
@@ -438,7 +445,7 @@ function IngredientForm({ ingredient, onClose, onSaved }) {
   const [unit, setUnit] = useState(ingredient?.unit ?? 'kg');
   const [min, setMin] = useState(ingredient?.min_stock ?? 0);
   const [initial, setInitial] = useState(0);
-  const [cost, setCost] = useState(ingredient?.unit_cost ?? '');
+  const [cost, setCost] = useState('');
   const [note, setNote] = useState(ingredient?.note ?? '');
   const [active, setActive] = useState(ingredient?.is_active ?? true);
   const [error, setError] = useState(null);
@@ -450,11 +457,11 @@ function IngredientForm({ ingredient, onClose, onSaved }) {
     if (!name.trim()) return setError({ message: 'Nama bahan wajib diisi' });
     if (!unit.trim()) return setError({ message: 'Satuan wajib diisi' });
     if (Number(min) < 0 || Number(initial) < 0) return setError({ message: 'Angka tidak boleh negatif' });
-    if (cost !== '' && !(Number(cost) >= 0)) return setError({ message: 'Harga per satuan tidak boleh negatif' });
+    if (!isEdit && cost !== '' && !(Number(cost) >= 0)) return setError({ message: 'Harga per satuan tidak boleh negatif' });
     const unitCost = cost === '' ? null : Number(cost);
     setSaving(true);
     try {
-      if (isEdit) await put(`/api/ingredients/${ingredient.id}`, { name: name.trim(), unit: unit.trim(), min_stock: Number(min), unit_cost: unitCost, note: note.trim() || null, is_active: active });
+      if (isEdit) await put(`/api/ingredients/${ingredient.id}`, { name: name.trim(), unit: unit.trim(), min_stock: Number(min), note: note.trim() || null, is_active: active });
       else await post('/api/ingredients', { name: name.trim(), unit: unit.trim(), min_stock: Number(min), initial_stock: Number(initial), unit_cost: unitCost, note: note.trim() || null });
       onSaved();
     } catch (err) {
@@ -481,9 +488,6 @@ function IngredientForm({ ingredient, onClose, onSaved }) {
     >
       <form id="ingredient-form" className="stack" onSubmit={submit} noValidate>
         {error && <Alert kind="error">{error.message}</Alert>}
-        {isEdit && ingredient.unit_cost != null && cost !== '' && Number(cost) !== ingredient.unit_cost && (
-          <Alert kind="info">Harga baru langsung mengubah biaya bahan semua produk yang memakai bahan ini, termasuk di halaman Omzet.</Alert>
-        )}
         <div className="form-grid">
           <Field label="Nama bahan" className="span-2">
             <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} />
@@ -496,9 +500,11 @@ function IngredientForm({ ingredient, onClose, onSaved }) {
               ))}
             </datalist>
           </Field>
-          <Field label={`Harga per ${unit || 'satuan'} (Rp)`} hint="Boleh dikosongkan dulu. Terisi otomatis saat mencatat belanja dengan total harga.">
-            <input className="input num" type="number" min="0" step="any" inputMode="decimal" value={cost} onChange={(e) => setCost(e.target.value)} />
-          </Field>
+          {!isEdit && (
+            <Field label={`Harga awal per ${unit || 'satuan'} (Rp)`} hint="Boleh dikosongkan. Harga berikutnya dicatat lewat belanja atau tombol harga di daftar bahan.">
+              <input className="input num" type="number" min="0" step="any" inputMode="decimal" value={cost} onChange={(e) => setCost(e.target.value)} />
+            </Field>
+          )}
           <Field label="Batas minimum" hint="Stok pada atau di bawah angka ini ditandai hampir habis.">
             <input className="input num" type="number" min="0" step="any" value={min} onChange={(e) => setMin(e.target.value)} />
           </Field>
@@ -521,5 +527,109 @@ function IngredientForm({ ingredient, onClose, onSaved }) {
         </div>
       </form>
     </Modal>
+  );
+}
+
+// Riwayat harga satu bahan (belanja dan catatan harga) beserta form untuk mencatat harga pada suatu tanggal.
+function PriceDrawer({ ingredient, onChanged, onClose }) {
+  const toast = useToast();
+  const { data, error, loading, reload } = useFetch(() => get(`/api/ingredients/${ingredient.id}/prices`), [ingredient.id]);
+  const [price, setPrice] = useState('');
+  const [date, setDate] = useState(todayIso());
+  const [note, setNote] = useState('');
+  const [formError, setFormError] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [busyId, setBusyId] = useState(null);
+
+  async function submit(e) {
+    e.preventDefault();
+    setFormError(null);
+    const v = Number(price);
+    if (price === '' || !(v >= 0)) return setFormError({ message: 'Harga per satuan wajib diisi dan tidak boleh negatif' });
+    if (Math.abs(v * 100 - Math.round(v * 100)) > 1e-6) return setFormError({ message: 'Harga maksimal 2 angka di belakang koma' });
+    setSaving(true);
+    try {
+      await post(`/api/ingredients/${ingredient.id}/prices`, { unit_price: v, effective_on: date, note: note.trim() || null });
+      toast.success(`Harga ${ingredient.name} dicatat`);
+      setPrice('');
+      setNote('');
+      reload();
+      onChanged();
+    } catch (err) {
+      setFormError(err);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function remove(entry) {
+    setBusyId(entry.ref_id);
+    try {
+      await del(`/api/ingredients/${ingredient.id}/prices/${entry.ref_id}`);
+      toast.success('Catatan harga dihapus');
+      reload();
+      onChanged();
+    } catch (err) {
+      setFormError(err);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <Drawer title={`Riwayat harga ${ingredient.name}`} onClose={onClose}>
+      <Alert kind="info">
+        Biaya pesanan memakai harga yang berlaku pada <strong>tanggal kirim</strong> pesanan: harga terakhir yang tercatat sampai tanggal itu. Jadi harga yang naik hari ini tidak mengubah laba pesanan minggu lalu.
+      </Alert>
+      <form className="stack price-form" onSubmit={submit} noValidate>
+        <h3>Catat harga baru</h3>
+        {formError && <Alert kind="error">{formError.message}</Alert>}
+        <div className="form-grid">
+          <Field label={`Harga per ${ingredient.unit} (Rp)`}>
+            <input className="input num" type="number" min="0" step="any" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} />
+          </Field>
+          <Field label="Berlaku sejak">
+            <input className="input" type="date" value={date} max={todayIso()} onChange={(e) => setDate(e.target.value)} />
+          </Field>
+          <Field label="Catatan (opsional)" className="span-2" hint="Misalnya: harga pasar pagi ini. Mencatat lagi pada tanggal yang sama mengganti catatan sebelumnya.">
+            <input className="input" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
+          </Field>
+        </div>
+        <div>
+          <button type="submit" className="btn btn-primary" disabled={saving}>
+            {saving ? 'Menyimpan...' : 'Simpan harga'}
+          </button>
+        </div>
+        <p className="small muted">Belanja yang diisi total harganya otomatis ikut menjadi catatan harga di bawah ini, tidak perlu dicatat dua kali.</p>
+      </form>
+
+      <h3 style={{ marginTop: 20 }}>Riwayat</h3>
+      <ErrorBox error={error} />
+      {loading && !data ? (
+        <Loading />
+      ) : (data ?? []).length === 0 ? (
+        <p className="muted">Belum ada harga tercatat.</p>
+      ) : (
+        <ul className="lines">
+          {data.map((e) => (
+            <li key={`${e.source}-${e.ref_id}`}>
+              <span>
+                <strong className="num">{unitPrice(e.unit_price)}</strong> <span className="small muted">per {ingredient.unit}</span>{' '}
+                {e.is_current && <span className="badge good plain">Berlaku sekarang</span>} <PriceTrend change={e.change_pct} />
+                <div className="small muted">
+                  {formatDate(e.effective_on)}, {e.source === 'belanja' ? `belanja ${num(e.quantity)} ${ingredient.unit}, total ${rupiah(e.total_cost)}` : 'catatan harga'}
+                  {e.note ? `. ${e.note}` : ''}
+                </div>
+              </span>
+              {e.deletable && (
+                <button type="button" className="icon-btn" onClick={() => remove(e)} disabled={busyId === e.ref_id} aria-label={`Hapus catatan harga ${formatDate(e.effective_on)}`} title="Hapus catatan ini">
+                  <Trash2 size={16} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Drawer>
   );
 }

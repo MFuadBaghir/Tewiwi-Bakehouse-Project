@@ -231,7 +231,7 @@ function NeedsSection({ needs, onRecord }) {
             <div className="hero-number num" style={{ fontSize: 34 }}>
               {rupiah(needs.material_cost)}
             </div>
-            <div className="small muted">Jumlah produk x biaya bahan per produk.</div>
+            <div className="small muted">Jumlah produk x biaya bahan per produk, dengan harga bahan pada tanggal kirim.</div>
           </div>
           <div>
             <div className="muted small">Pemakaian di stok</div>

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { ah, ApiError, mapDbError } from '../lib/errors.js';
 import { parse, parseId, text, optionalText, posNumber, nonNegNumber, isoDate, MOVEMENT_TYPES } from '../lib/validate.js';
 import { monthRange, today } from '../lib/clock.js';
-import { MAX_PURCHASE_TOTAL, MAX_UNIT_COST, assertUnitPrice, purchaseSummary } from '../lib/costs.js';
+import { MAX_PURCHASE_TOTAL, MAX_UNIT_COST, assertPriceDateNotFuture, assertUnitPrice, purchaseSummary, r1 } from '../lib/costs.js';
 
 // Harga per satuan: maksimal 2 angka di belakang koma (kolom NUMERIC(14,2)).
 const unitCost = (name) =>
@@ -32,8 +32,6 @@ const updateSchema = z.object({
   name: text('Nama bahan', { max: 120 }).optional(),
   unit: text('Satuan', { max: 20 }).optional(),
   min_stock: nonNegNumber('Batas stok minimum').optional(),
-  // null menghapus harga; angka mengganti harga acuan.
-  unit_cost: unitCost('Harga per satuan').nullable().optional(),
   note: optionalText('Catatan', { max: 300 }).optional(),
   is_active: z.boolean({ invalid_type_error: 'Status aktif tidak valid' }).optional(),
 });
@@ -45,22 +43,36 @@ const movementSchema = z
     note: optionalText('Catatan', { max: 300 }).optional(),
     // Total uang yang dibayar untuk pembelian ini (hanya untuk bahan masuk).
     total_cost: totalCost('Total harga belanja').nullish(),
-    // Bila true, harga per satuan bahan ikut diperbarui dari pembelian ini.
-    update_price: z.boolean({ invalid_type_error: 'Pengaturan harga tidak valid' }).default(true),
   })
   .superRefine((v, ctx) => {
     if (v.total_cost != null && v.movement_type !== 'masuk') {
       ctx.addIssue({ code: 'custom', path: ['total_cost'], message: 'Harga belanja hanya bisa dicatat untuk bahan masuk' });
     }
   });
+// Catatan harga manual (misalnya harga pasar hari ini). Satu bahan hanya punya satu catatan manual per tanggal.
+const priceSchema = z.object({
+  unit_price: unitCost('Harga per satuan'),
+  effective_on: isoDate('Tanggal harga').optional(),
+  note: optionalText('Catatan', { max: 300 }).optional(),
+});
 const purchasePatchSchema = z.object({ total_cost: totalCost('Total harga belanja').nullable() });
 const purchasesQuery = z.object({ from: isoDate('Tanggal awal').optional(), to: isoDate('Tanggal akhir').optional() });
+
+// Urutan "terbaru" pada riwayat harga. Harus sama dengan urutan di fungsi SQL ingredient_price_on.
+const PRICE_ORDER = 'l.effective_on DESC, l.created_at DESC, l.source DESC, l.ref_id DESC';
+function latestPrice(column, offset = 0) {
+  return `(SELECT l.${column} FROM ingredient_price_log l WHERE l.ingredient_id = i.id ORDER BY ${PRICE_ORDER} LIMIT 1 OFFSET ${offset})`;
+}
 
 // awal dan masuk menambah stok; keluar, digunakan, dan terbuang mengurangi stok.
 const STOCK_EXPR = `COALESCE(SUM(CASE WHEN m.movement_type IN ('awal','masuk') THEN m.quantity ELSE -m.quantity END), 0)`;
 
 const INGREDIENT_SELECT = `
-  SELECT i.id, i.name, i.unit, i.min_stock, i.unit_cost, i.note, i.is_active,
+  SELECT i.id, i.name, i.unit, i.min_stock, i.note, i.is_active,
+         ingredient_price_on(i.id, 'infinity'::date)::float8 AS unit_cost,
+         ${latestPrice('effective_on')} AS price_as_of,
+         ${latestPrice('source')} AS price_source,
+         ${latestPrice('unit_price', 1)}::float8 AS prev_unit_cost,
          ${STOCK_EXPR}::float8 AS stock,
          COALESCE(SUM(m.quantity) FILTER (WHERE m.movement_type = 'masuk'), 0)::float8 AS total_masuk,
          COALESCE(SUM(m.quantity) FILTER (WHERE m.movement_type = 'keluar'), 0)::float8 AS total_keluar,
@@ -76,6 +88,8 @@ const withDerived = (row) => ({
   ...row,
   is_low: row.min_stock > 0 && row.stock <= row.min_stock,
   stock_value: row.unit_cost == null ? null : Math.round(row.stock * row.unit_cost),
+  // Perubahan harga terkini dibanding catatan harga sebelumnya (persen), null bila belum ada pembanding.
+  price_change_pct: row.unit_cost != null && row.prev_unit_cost > 0 ? r1(((row.unit_cost - row.prev_unit_cost) / row.prev_unit_cost) * 100) : null,
 });
 
 export async function fetchIngredient(db, id) {
@@ -87,20 +101,6 @@ export async function fetchIngredient(db, id) {
 export async function listIngredients(db) {
   const { rows } = await db.query(`${INGREDIENT_SELECT} GROUP BY i.id ORDER BY i.is_active DESC, i.name`);
   return rows.map(withDerived);
-}
-
-// Pembelian terbaru yang mencantumkan harga menentukan harga per satuan bahan.
-const LATEST_PRICED_PURCHASE = `
-  SELECT id FROM stock_movements
-  WHERE ingredient_id = $1 AND movement_type = 'masuk' AND total_cost IS NOT NULL
-  ORDER BY occurred_on DESC, id DESC LIMIT 1`;
-
-async function syncPriceFromMovement(c, ingredientId, movementId) {
-  await c.query(
-    `UPDATE ingredients i SET unit_cost = ROUND(m.total_cost::numeric / m.quantity, 2)
-     FROM stock_movements m WHERE m.id = $2 AND i.id = m.ingredient_id AND i.id = $1`,
-    [ingredientId, movementId],
-  );
 }
 
 export default function ingredientsRouter({ db }) {
@@ -143,13 +143,14 @@ export default function ingredientsRouter({ db }) {
         id = await db.tx(async (c) => {
           const {
             rows: [row],
-          } = await c.query('INSERT INTO ingredients (name, unit, min_stock, unit_cost, note) VALUES ($1, $2, $3, $4, $5) RETURNING id', [
-            p.name,
-            p.unit,
-            p.min_stock,
-            p.unit_cost ?? null,
-            p.note ?? null,
-          ]);
+          } = await c.query('INSERT INTO ingredients (name, unit, min_stock, note) VALUES ($1, $2, $3, $4) RETURNING id', [p.name, p.unit, p.min_stock, p.note ?? null]);
+          // Harga awal (opsional) dicatat sebagai catatan harga hari ini; harga berikutnya lewat belanja atau "Catat harga".
+          if (p.unit_cost != null) {
+            await c.query(
+              `INSERT INTO ingredient_prices (ingredient_id, effective_on, unit_price, note, created_by) VALUES ($1, $2, $3, 'Harga awal', $4)`,
+              [row.id, today(), p.unit_cost, req.user?.id ?? null],
+            );
+          }
           if (p.initial_stock > 0) {
             await c.query(
               `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by)
@@ -184,7 +185,7 @@ export default function ingredientsRouter({ db }) {
             } = await c.query(
               `SELECT (SELECT COUNT(*) FROM stock_movements WHERE ingredient_id = $1)::int AS movements,
                       (SELECT COUNT(*) FROM product_ingredients WHERE ingredient_id = $1)::int AS recipes,
-                      (SELECT unit_cost IS NOT NULL FROM ingredients WHERE id = $1) AS priced`,
+                      EXISTS (SELECT 1 FROM ingredient_price_log WHERE ingredient_id = $1) AS priced`,
               [id],
             );
             if (used.movements > 0 || used.recipes > 0 || used.priced) {
@@ -201,10 +202,9 @@ export default function ingredientsRouter({ db }) {
                unit = COALESCE($3, unit),
                min_stock = COALESCE($4, min_stock),
                note = CASE WHEN $5::boolean THEN $6 ELSE note END,
-               is_active = COALESCE($7, is_active),
-               unit_cost = CASE WHEN $8::boolean THEN $9::numeric ELSE unit_cost END
+               is_active = COALESCE($7, is_active)
              WHERE id = $1`,
-            [id, p.name ?? null, p.unit ?? null, p.min_stock ?? null, 'note' in p, p.note ?? null, p.is_active ?? null, 'unit_cost' in p, p.unit_cost ?? null],
+            [id, p.name ?? null, p.unit ?? null, p.min_stock ?? null, 'note' in p, p.note ?? null, p.is_active ?? null],
           );
         });
       } catch (err) {
@@ -268,7 +268,10 @@ export default function ingredientsRouter({ db }) {
     ah(async (req, res) => {
       const id = parseId(req.params.id);
       const p = parse(movementSchema, req.body);
-      if (p.total_cost != null) assertUnitPrice(p.total_cost, p.quantity);
+      if (p.total_cost != null) {
+        assertUnitPrice(p.total_cost, p.quantity);
+        assertPriceDateNotFuture(p.occurred_on ?? today(), 'Tanggal belanja');
+      }
       await db.tx(async (c) => {
         const {
           rows: [ingredient],
@@ -287,21 +290,12 @@ export default function ingredientsRouter({ db }) {
             );
           }
         }
-        const occurredOn = p.occurred_on ?? today();
-        const {
-          rows: [movement],
-        } = await c.query(
+        // Belanja yang mencantumkan total harga otomatis menjadi titik harga bahan pada tanggal belanja (lihat view ingredient_price_log).
+        await c.query(
           `INSERT INTO stock_movements (ingredient_id, movement_type, quantity, occurred_on, note, created_by, total_cost)
-           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
-          [id, p.movement_type, p.quantity, occurredOn, p.note ?? null, req.user?.id ?? null, p.total_cost ?? null],
+           VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+          [id, p.movement_type, p.quantity, p.occurred_on ?? today(), p.note ?? null, req.user?.id ?? null, p.total_cost ?? null],
         );
-        // Harga acuan hanya berubah bila ini pembelian bertanggal terbaru, supaya struk lama yang baru diinput tidak menimpa harga terkini.
-        if (p.total_cost != null && p.update_price) {
-          const {
-            rows: [latest],
-          } = await c.query(LATEST_PRICED_PURCHASE, [id]);
-          if (latest?.id === movement.id) await syncPriceFromMovement(c, id, movement.id);
-        }
       });
       res.status(201).json({ data: await fetchIngredient(db, id) });
     }),
@@ -321,21 +315,83 @@ export default function ingredientsRouter({ db }) {
         if (!ingredient) throw new ApiError(404, 'INGREDIENT_NOT_FOUND', 'Bahan tidak ditemukan');
         const {
           rows: [m],
-        } = await c.query('SELECT id, movement_type, quantity::float8 AS quantity FROM stock_movements WHERE id = $1 AND ingredient_id = $2 FOR UPDATE', [movementId, id]);
+        } = await c.query('SELECT id, movement_type, occurred_on, quantity::float8 AS quantity FROM stock_movements WHERE id = $1 AND ingredient_id = $2 FOR UPDATE', [movementId, id]);
         if (!m) throw new ApiError(404, 'MOVEMENT_NOT_FOUND', 'Catatan stok tidak ditemukan');
         if (m.movement_type !== 'masuk') throw new ApiError(409, 'NOT_A_PURCHASE', 'Harga hanya bisa diubah pada catatan bahan masuk');
-        if (p.total_cost != null) assertUnitPrice(p.total_cost, m.quantity);
-
-        const {
-          rows: [before],
-        } = await c.query(LATEST_PRICED_PURCHASE, [id]);
+        if (p.total_cost != null) {
+          assertUnitPrice(p.total_cost, m.quantity);
+          assertPriceDateNotFuture(m.occurred_on, 'Tanggal belanja');
+        }
+        // Riwayat harga dan biaya bahan mengikuti koreksi ini, karena dihitung langsung dari catatan belanja.
         await c.query('UPDATE stock_movements SET total_cost = $2 WHERE id = $1', [movementId, p.total_cost]);
-        const {
-          rows: [after],
-        } = await c.query(LATEST_PRICED_PURCHASE, [id]);
-        // Harga acuan mengikuti pembelian berharga yang paling baru, baik sebelum maupun sesudah koreksi.
-        if (after && (before?.id === movementId || after.id === movementId)) await syncPriceFromMovement(c, id, after.id);
       });
+      res.json({ data: await fetchIngredient(db, id) });
+    }),
+  );
+
+  // Riwayat harga satu bahan: belanja yang mencantumkan harga dan catatan harga manual, terbaru dulu.
+  r.get(
+    '/:id/prices',
+    ah(async (req, res) => {
+      const id = parseId(req.params.id);
+      await fetchIngredient(db, id);
+      const { rows } = await db.query(
+        `SELECT l.source, l.ref_id, l.effective_on, l.unit_price::float8 AS unit_price,
+                m.quantity::float8 AS quantity, m.total_cost, COALESCE(m.note, p.note) AS note
+         FROM ingredient_price_log l
+         LEFT JOIN stock_movements m ON l.source = 'belanja' AND m.id = l.ref_id
+         LEFT JOIN ingredient_prices p ON l.source = 'manual' AND p.id = l.ref_id
+         WHERE l.ingredient_id = $1
+         ORDER BY ${PRICE_ORDER} LIMIT 200`,
+        [id],
+      );
+      const data = rows.map((row, i) => {
+        const older = rows[i + 1];
+        return {
+          ...row,
+          is_current: i === 0,
+          deletable: row.source === 'manual',
+          change_pct: older && older.unit_price > 0 ? r1(((row.unit_price - older.unit_price) / older.unit_price) * 100) : null,
+        };
+      });
+      res.json({ data });
+    }),
+  );
+
+  // Mencatat harga bahan pada suatu tanggal tanpa belanja (misalnya cek harga pasar pagi ini).
+  // Mencatat ulang pada tanggal yang sama mengganti catatan sebelumnya.
+  r.post(
+    '/:id/prices',
+    ah(async (req, res) => {
+      const id = parseId(req.params.id);
+      const p = parse(priceSchema, req.body);
+      const date = p.effective_on ?? today();
+      assertPriceDateNotFuture(date);
+      await db.tx(async (c) => {
+        const {
+          rows: [ingredient],
+        } = await c.query('SELECT id FROM ingredients WHERE id = $1 FOR UPDATE', [id]);
+        if (!ingredient) throw new ApiError(404, 'INGREDIENT_NOT_FOUND', 'Bahan tidak ditemukan');
+        await c.query(
+          `INSERT INTO ingredient_prices (ingredient_id, effective_on, unit_price, note, created_by)
+           VALUES ($1, $2, $3, $4, $5)
+           ON CONFLICT (ingredient_id, effective_on)
+           DO UPDATE SET unit_price = EXCLUDED.unit_price, note = EXCLUDED.note, created_by = EXCLUDED.created_by, created_at = now()`,
+          [id, date, p.unit_price, p.note ?? null, req.user?.id ?? null],
+        );
+      });
+      res.status(201).json({ data: await fetchIngredient(db, id) });
+    }),
+  );
+
+  // Hanya catatan manual yang bisa dihapus. Harga dari belanja dikoreksi lewat catatan belanjanya.
+  r.delete(
+    '/:id/prices/:priceId',
+    ah(async (req, res) => {
+      const id = parseId(req.params.id);
+      const priceId = parseId(req.params.priceId, 'ID harga');
+      const { rowCount } = await db.query('DELETE FROM ingredient_prices WHERE id = $1 AND ingredient_id = $2', [priceId, id]);
+      if (rowCount === 0) throw new ApiError(404, 'PRICE_NOT_FOUND', 'Catatan harga tidak ditemukan. Harga dari belanja diubah lewat riwayat stok.');
       res.json({ data: await fetchIngredient(db, id) });
     }),
   );
