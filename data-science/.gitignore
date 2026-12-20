@@ -1,0 +1,28 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python cache & build
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Jupyter Notebook checkpoints & file uji coba
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+Untitled*.ipynb
+new.ipynb
+
+# Environment variables & kredensial
+.env
+.env.*
+!.env.example
+
+# Editor & Sistem Operasi (Windows / macOS)
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

@@ -1,0 +1,17 @@
+product_id,product_name,category,unit,unit_price,is_best_seller,lead_time_days,capacity_weight,is_active
+PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,pcs,18000,False,2,1.0,True
+PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,pcs,62000,True,2,1.0,True
+PRD-003,Blueberry Cheese Crumble,Soft Sourdough,pcs,23000,True,2,1.0,True
+PRD-004,Korean Garlic Creamcheese,Soft Sourdough,pcs,20000,False,2,1.0,True
+PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,pcs,23000,True,2,1.0,True
+PRD-006,Dusty Choco Hazelnut,Soft Sourdough,pcs,23000,False,2,1.0,True
+PRD-007,Choco Classic (Meses),Soft Sourdough,pcs,23000,False,2,1.0,True
+PRD-008,Black Matcha,Soft Sourdough,pcs,25000,False,2,1.0,True
+PRD-009,  Abon Sosis  ,Soft Sourdough,pcs,25000,False,2,1.0,True
+PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,loaf,25000,False,2,1.0,True
+PRD-011,Country Bread,Artisan Sourdough,loaf,38000,False,2,1.0,True
+PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,loaf,55000,False,2,1.0,True
+PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,box,60000,True,2,1.0,True
+PRD-014,Paket Salt Bread (3 pcs),Salt Bread,pack,36000,False,2,1.0,True
+PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,pcs,32000,False,2,1.0,True
+PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,pack,30000,False,2,1.0,True

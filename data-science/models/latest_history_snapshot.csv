@@ -1,0 +1,1153 @@
+schedule_id,delivery_date,schedule_index,product_id,product_name,category,unit_price,is_best_seller,is_friday,target_qty
+SCH-001,2026-04-03,1,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-002,2026-04-07,2,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-003,2026-04-10,3,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,1
+SCH-004,2026-04-14,4,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,0
+SCH-005,2026-04-17,5,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-006,2026-04-21,6,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-007,2026-04-24,7,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,1
+SCH-008,2026-04-28,8,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-009,2026-05-01,9,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-010,2026-05-05,10,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-011,2026-05-08,11,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-012,2026-05-12,12,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-013,2026-05-15,13,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-014,2026-05-19,14,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-015,2026-05-22,15,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-016,2026-05-26,16,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-017,2026-05-29,17,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-018,2026-06-02,18,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-019,2026-06-05,19,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-020,2026-06-09,20,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,0
+SCH-021,2026-06-12,21,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-022,2026-06-16,22,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-023,2026-06-19,23,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-024,2026-06-23,24,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-025,2026-06-26,25,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-026,2026-06-30,26,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-027,2026-07-03,27,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-028,2026-07-07,28,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-029,2026-07-10,29,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-030,2026-07-14,30,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-031,2026-07-17,31,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,1
+SCH-032,2026-07-21,32,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-033,2026-07-24,33,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,1
+SCH-034,2026-07-28,34,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-035,2026-07-31,35,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-036,2026-08-04,36,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-037,2026-08-07,37,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-038,2026-08-11,38,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,3
+SCH-039,2026-08-14,39,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-040,2026-08-18,40,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,1
+SCH-041,2026-08-21,41,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-042,2026-08-25,42,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-043,2026-08-28,43,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-044,2026-09-01,44,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-045,2026-09-04,45,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,4
+SCH-046,2026-09-08,46,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-047,2026-09-11,47,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-048,2026-09-15,48,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,3
+SCH-049,2026-09-18,49,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,1
+SCH-050,2026-09-22,50,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-051,2026-09-25,51,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-052,2026-09-29,52,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-053,2026-10-02,53,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-054,2026-10-06,54,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-055,2026-10-09,55,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-056,2026-10-13,56,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-057,2026-10-16,57,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,4
+SCH-058,2026-10-20,58,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-059,2026-10-23,59,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-060,2026-10-27,60,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-061,2026-10-30,61,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-062,2026-11-03,62,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,3
+SCH-063,2026-11-06,63,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-064,2026-11-10,64,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,3
+SCH-065,2026-11-13,65,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-066,2026-11-17,66,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-067,2026-11-20,67,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,2
+SCH-068,2026-11-24,68,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-069,2026-11-27,69,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,4
+SCH-070,2026-12-01,70,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-071,2026-12-04,71,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,1,3
+SCH-072,2026-12-08,72,PRD-001,Espresso Fudgy Brownies S (10x5),Brownies,18000,0,0,2
+SCH-001,2026-04-03,1,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-002,2026-04-07,2,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-003,2026-04-10,3,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-004,2026-04-14,4,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,2
+SCH-005,2026-04-17,5,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-006,2026-04-21,6,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-007,2026-04-24,7,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-008,2026-04-28,8,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-009,2026-05-01,9,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-010,2026-05-05,10,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-011,2026-05-08,11,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-012,2026-05-12,12,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-013,2026-05-15,13,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-014,2026-05-19,14,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-015,2026-05-22,15,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-016,2026-05-26,16,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-017,2026-05-29,17,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-018,2026-06-02,18,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-019,2026-06-05,19,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,7
+SCH-020,2026-06-09,20,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-021,2026-06-12,21,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-022,2026-06-16,22,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-023,2026-06-19,23,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-024,2026-06-23,24,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-025,2026-06-26,25,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-026,2026-06-30,26,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-027,2026-07-03,27,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-028,2026-07-07,28,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-029,2026-07-10,29,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-030,2026-07-14,30,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-031,2026-07-17,31,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-032,2026-07-21,32,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-033,2026-07-24,33,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-034,2026-07-28,34,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-035,2026-07-31,35,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,8
+SCH-036,2026-08-04,36,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-037,2026-08-07,37,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-038,2026-08-11,38,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-039,2026-08-14,39,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-040,2026-08-18,40,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-041,2026-08-21,41,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-042,2026-08-25,42,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-043,2026-08-28,43,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-044,2026-09-01,44,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-045,2026-09-04,45,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,7
+SCH-046,2026-09-08,46,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-047,2026-09-11,47,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-048,2026-09-15,48,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-049,2026-09-18,49,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,7
+SCH-050,2026-09-22,50,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,3
+SCH-051,2026-09-25,51,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-052,2026-09-29,52,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-053,2026-10-02,53,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-054,2026-10-06,54,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-055,2026-10-09,55,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-056,2026-10-13,56,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-057,2026-10-16,57,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,7
+SCH-058,2026-10-20,58,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-059,2026-10-23,59,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,4
+SCH-060,2026-10-27,60,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-061,2026-10-30,61,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-062,2026-11-03,62,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-063,2026-11-06,63,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,5
+SCH-064,2026-11-10,64,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-065,2026-11-13,65,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-066,2026-11-17,66,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-067,2026-11-20,67,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-068,2026-11-24,68,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-069,2026-11-27,69,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,7
+SCH-070,2026-12-01,70,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,5
+SCH-071,2026-12-04,71,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,1,6
+SCH-072,2026-12-08,72,PRD-002,Espresso Fudgy Brownies L (10x20),Brownies,62000,1,0,4
+SCH-001,2026-04-03,1,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-002,2026-04-07,2,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-003,2026-04-10,3,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-004,2026-04-14,4,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-005,2026-04-17,5,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-006,2026-04-21,6,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-007,2026-04-24,7,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-008,2026-04-28,8,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-009,2026-05-01,9,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-010,2026-05-05,10,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-011,2026-05-08,11,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-012,2026-05-12,12,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-013,2026-05-15,13,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-014,2026-05-19,14,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,3
+SCH-015,2026-05-22,15,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-016,2026-05-26,16,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-017,2026-05-29,17,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-018,2026-06-02,18,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-019,2026-06-05,19,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-020,2026-06-09,20,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-021,2026-06-12,21,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-022,2026-06-16,22,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-023,2026-06-19,23,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-024,2026-06-23,24,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-025,2026-06-26,25,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,8
+SCH-026,2026-06-30,26,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-027,2026-07-03,27,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-028,2026-07-07,28,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-029,2026-07-10,29,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,4
+SCH-030,2026-07-14,30,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-031,2026-07-17,31,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-032,2026-07-21,32,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,2
+SCH-033,2026-07-24,33,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-034,2026-07-28,34,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,6
+SCH-035,2026-07-31,35,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-036,2026-08-04,36,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,6
+SCH-037,2026-08-07,37,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-038,2026-08-11,38,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-039,2026-08-14,39,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-040,2026-08-18,40,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,3
+SCH-041,2026-08-21,41,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-042,2026-08-25,42,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-043,2026-08-28,43,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-044,2026-09-01,44,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-045,2026-09-04,45,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-046,2026-09-08,46,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-047,2026-09-11,47,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,5
+SCH-048,2026-09-15,48,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,3
+SCH-049,2026-09-18,49,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-050,2026-09-22,50,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-051,2026-09-25,51,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-052,2026-09-29,52,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-053,2026-10-02,53,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,8
+SCH-054,2026-10-06,54,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-055,2026-10-09,55,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-056,2026-10-13,56,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-057,2026-10-16,57,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-058,2026-10-20,58,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,3
+SCH-059,2026-10-23,59,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-060,2026-10-27,60,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-061,2026-10-30,61,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-062,2026-11-03,62,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,6
+SCH-063,2026-11-06,63,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,7
+SCH-064,2026-11-10,64,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-065,2026-11-13,65,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-066,2026-11-17,66,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,4
+SCH-067,2026-11-20,67,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-068,2026-11-24,68,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-069,2026-11-27,69,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,6
+SCH-070,2026-12-01,70,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-071,2026-12-04,71,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,1,8
+SCH-072,2026-12-08,72,PRD-003,Blueberry Cheese Crumble,Soft Sourdough,23000,1,0,5
+SCH-001,2026-04-03,1,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-002,2026-04-07,2,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-003,2026-04-10,3,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-004,2026-04-14,4,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-005,2026-04-17,5,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,1
+SCH-006,2026-04-21,6,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-007,2026-04-24,7,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-008,2026-04-28,8,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-009,2026-05-01,9,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-010,2026-05-05,10,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-011,2026-05-08,11,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-012,2026-05-12,12,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-013,2026-05-15,13,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-014,2026-05-19,14,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-015,2026-05-22,15,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-016,2026-05-26,16,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-017,2026-05-29,17,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-018,2026-06-02,18,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-019,2026-06-05,19,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-020,2026-06-09,20,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-021,2026-06-12,21,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-022,2026-06-16,22,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-023,2026-06-19,23,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-024,2026-06-23,24,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-025,2026-06-26,25,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-026,2026-06-30,26,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-027,2026-07-03,27,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-028,2026-07-07,28,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-029,2026-07-10,29,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-030,2026-07-14,30,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-031,2026-07-17,31,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-032,2026-07-21,32,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-033,2026-07-24,33,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-034,2026-07-28,34,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-035,2026-07-31,35,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-036,2026-08-04,36,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-037,2026-08-07,37,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-038,2026-08-11,38,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-039,2026-08-14,39,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-040,2026-08-18,40,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-041,2026-08-21,41,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-042,2026-08-25,42,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-043,2026-08-28,43,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-044,2026-09-01,44,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-045,2026-09-04,45,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-046,2026-09-08,46,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-047,2026-09-11,47,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-048,2026-09-15,48,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-049,2026-09-18,49,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-050,2026-09-22,50,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-051,2026-09-25,51,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-052,2026-09-29,52,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-053,2026-10-02,53,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-054,2026-10-06,54,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-055,2026-10-09,55,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-056,2026-10-13,56,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-057,2026-10-16,57,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-058,2026-10-20,58,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-059,2026-10-23,59,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-060,2026-10-27,60,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-061,2026-10-30,61,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-062,2026-11-03,62,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-063,2026-11-06,63,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-064,2026-11-10,64,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-065,2026-11-13,65,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-066,2026-11-17,66,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-067,2026-11-20,67,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,2
+SCH-068,2026-11-24,68,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,1
+SCH-069,2026-11-27,69,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,4
+SCH-070,2026-12-01,70,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,3
+SCH-071,2026-12-04,71,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,1,3
+SCH-072,2026-12-08,72,PRD-004,Korean Garlic Creamcheese,Soft Sourdough,20000,0,0,2
+SCH-001,2026-04-03,1,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-002,2026-04-07,2,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-003,2026-04-10,3,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-004,2026-04-14,4,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-005,2026-04-17,5,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-006,2026-04-21,6,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-007,2026-04-24,7,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-008,2026-04-28,8,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,5
+SCH-009,2026-05-01,9,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-010,2026-05-05,10,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-011,2026-05-08,11,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-012,2026-05-12,12,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-013,2026-05-15,13,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-014,2026-05-19,14,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-015,2026-05-22,15,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-016,2026-05-26,16,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,5
+SCH-017,2026-05-29,17,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-018,2026-06-02,18,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-019,2026-06-05,19,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,7
+SCH-020,2026-06-09,20,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-021,2026-06-12,21,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-022,2026-06-16,22,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,5
+SCH-023,2026-06-19,23,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-024,2026-06-23,24,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,2
+SCH-025,2026-06-26,25,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-026,2026-06-30,26,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-027,2026-07-03,27,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-028,2026-07-07,28,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-029,2026-07-10,29,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-030,2026-07-14,30,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-031,2026-07-17,31,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-032,2026-07-21,32,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-033,2026-07-24,33,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-034,2026-07-28,34,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-035,2026-07-31,35,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-036,2026-08-04,36,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-037,2026-08-07,37,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-038,2026-08-11,38,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-039,2026-08-14,39,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-040,2026-08-18,40,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-041,2026-08-21,41,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-042,2026-08-25,42,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-043,2026-08-28,43,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,7
+SCH-044,2026-09-01,44,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-045,2026-09-04,45,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-046,2026-09-08,46,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-047,2026-09-11,47,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-048,2026-09-15,48,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-049,2026-09-18,49,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,7
+SCH-050,2026-09-22,50,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-051,2026-09-25,51,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-052,2026-09-29,52,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-053,2026-10-02,53,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-054,2026-10-06,54,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-055,2026-10-09,55,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-056,2026-10-13,56,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-057,2026-10-16,57,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,4
+SCH-058,2026-10-20,58,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-059,2026-10-23,59,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-060,2026-10-27,60,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,5
+SCH-061,2026-10-30,61,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-062,2026-11-03,62,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,5
+SCH-063,2026-11-06,63,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-064,2026-11-10,64,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-065,2026-11-13,65,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,5
+SCH-066,2026-11-17,66,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,3
+SCH-067,2026-11-20,67,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,6
+SCH-068,2026-11-24,68,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,2
+SCH-069,2026-11-27,69,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,7
+SCH-070,2026-12-01,70,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-071,2026-12-04,71,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,1,7
+SCH-072,2026-12-08,72,PRD-005,Cranberry Walnut Creamcheese,Soft Sourdough,23000,1,0,4
+SCH-001,2026-04-03,1,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-002,2026-04-07,2,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-003,2026-04-10,3,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-004,2026-04-14,4,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-005,2026-04-17,5,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-006,2026-04-21,6,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-007,2026-04-24,7,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-008,2026-04-28,8,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-009,2026-05-01,9,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-010,2026-05-05,10,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-011,2026-05-08,11,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-012,2026-05-12,12,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-013,2026-05-15,13,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-014,2026-05-19,14,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-015,2026-05-22,15,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-016,2026-05-26,16,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-017,2026-05-29,17,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-018,2026-06-02,18,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-019,2026-06-05,19,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-020,2026-06-09,20,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-021,2026-06-12,21,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,1
+SCH-022,2026-06-16,22,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-023,2026-06-19,23,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-024,2026-06-23,24,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-025,2026-06-26,25,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-026,2026-06-30,26,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-027,2026-07-03,27,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-028,2026-07-07,28,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-029,2026-07-10,29,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-030,2026-07-14,30,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-031,2026-07-17,31,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-032,2026-07-21,32,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-033,2026-07-24,33,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-034,2026-07-28,34,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-035,2026-07-31,35,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-036,2026-08-04,36,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-037,2026-08-07,37,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-038,2026-08-11,38,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-039,2026-08-14,39,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-040,2026-08-18,40,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-041,2026-08-21,41,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-042,2026-08-25,42,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-043,2026-08-28,43,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-044,2026-09-01,44,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-045,2026-09-04,45,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-046,2026-09-08,46,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-047,2026-09-11,47,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-048,2026-09-15,48,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-049,2026-09-18,49,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-050,2026-09-22,50,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-051,2026-09-25,51,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-052,2026-09-29,52,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-053,2026-10-02,53,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-054,2026-10-06,54,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-055,2026-10-09,55,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,2
+SCH-056,2026-10-13,56,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-057,2026-10-16,57,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-058,2026-10-20,58,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-059,2026-10-23,59,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-060,2026-10-27,60,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-061,2026-10-30,61,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-062,2026-11-03,62,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-063,2026-11-06,63,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-064,2026-11-10,64,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,2
+SCH-065,2026-11-13,65,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-066,2026-11-17,66,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,1
+SCH-067,2026-11-20,67,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,3
+SCH-068,2026-11-24,68,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-069,2026-11-27,69,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-070,2026-12-01,70,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,3
+SCH-071,2026-12-04,71,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,1,4
+SCH-072,2026-12-08,72,PRD-006,Dusty Choco Hazelnut,Soft Sourdough,23000,0,0,4
+SCH-001,2026-04-03,1,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-002,2026-04-07,2,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-003,2026-04-10,3,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-004,2026-04-14,4,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-005,2026-04-17,5,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-006,2026-04-21,6,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-007,2026-04-24,7,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-008,2026-04-28,8,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-009,2026-05-01,9,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-010,2026-05-05,10,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-011,2026-05-08,11,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-012,2026-05-12,12,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-013,2026-05-15,13,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,4
+SCH-014,2026-05-19,14,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-015,2026-05-22,15,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-016,2026-05-26,16,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-017,2026-05-29,17,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-018,2026-06-02,18,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-019,2026-06-05,19,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-020,2026-06-09,20,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-021,2026-06-12,21,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-022,2026-06-16,22,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-023,2026-06-19,23,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-024,2026-06-23,24,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-025,2026-06-26,25,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-026,2026-06-30,26,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-027,2026-07-03,27,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-028,2026-07-07,28,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-029,2026-07-10,29,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-030,2026-07-14,30,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-031,2026-07-17,31,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-032,2026-07-21,32,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-033,2026-07-24,33,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-034,2026-07-28,34,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-035,2026-07-31,35,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-036,2026-08-04,36,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-037,2026-08-07,37,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-038,2026-08-11,38,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-039,2026-08-14,39,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-040,2026-08-18,40,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-041,2026-08-21,41,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-042,2026-08-25,42,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-043,2026-08-28,43,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-044,2026-09-01,44,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-045,2026-09-04,45,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-046,2026-09-08,46,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-047,2026-09-11,47,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-048,2026-09-15,48,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-049,2026-09-18,49,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-050,2026-09-22,50,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-051,2026-09-25,51,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-052,2026-09-29,52,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,3
+SCH-053,2026-10-02,53,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-054,2026-10-06,54,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-055,2026-10-09,55,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-056,2026-10-13,56,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,1
+SCH-057,2026-10-16,57,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,1
+SCH-058,2026-10-20,58,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-059,2026-10-23,59,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-060,2026-10-27,60,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-061,2026-10-30,61,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-062,2026-11-03,62,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-063,2026-11-06,63,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-064,2026-11-10,64,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-065,2026-11-13,65,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-066,2026-11-17,66,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-067,2026-11-20,67,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-068,2026-11-24,68,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-069,2026-11-27,69,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,3
+SCH-070,2026-12-01,70,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-071,2026-12-04,71,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,1,2
+SCH-072,2026-12-08,72,PRD-007,Choco Classic (Meses),Soft Sourdough,23000,0,0,2
+SCH-001,2026-04-03,1,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-002,2026-04-07,2,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-003,2026-04-10,3,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-004,2026-04-14,4,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-005,2026-04-17,5,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-006,2026-04-21,6,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,0
+SCH-007,2026-04-24,7,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-008,2026-04-28,8,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,3
+SCH-009,2026-05-01,9,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-010,2026-05-05,10,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-011,2026-05-08,11,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-012,2026-05-12,12,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-013,2026-05-15,13,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-014,2026-05-19,14,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-015,2026-05-22,15,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-016,2026-05-26,16,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-017,2026-05-29,17,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-018,2026-06-02,18,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-019,2026-06-05,19,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-020,2026-06-09,20,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-021,2026-06-12,21,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-022,2026-06-16,22,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,0
+SCH-023,2026-06-19,23,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-024,2026-06-23,24,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-025,2026-06-26,25,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-026,2026-06-30,26,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-027,2026-07-03,27,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-028,2026-07-07,28,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-029,2026-07-10,29,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-030,2026-07-14,30,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-031,2026-07-17,31,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-032,2026-07-21,32,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-033,2026-07-24,33,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-034,2026-07-28,34,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-035,2026-07-31,35,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-036,2026-08-04,36,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,3
+SCH-037,2026-08-07,37,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-038,2026-08-11,38,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,3
+SCH-039,2026-08-14,39,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-040,2026-08-18,40,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-041,2026-08-21,41,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-042,2026-08-25,42,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-043,2026-08-28,43,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-044,2026-09-01,44,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-045,2026-09-04,45,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-046,2026-09-08,46,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-047,2026-09-11,47,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-048,2026-09-15,48,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-049,2026-09-18,49,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-050,2026-09-22,50,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-051,2026-09-25,51,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-052,2026-09-29,52,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-053,2026-10-02,53,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-054,2026-10-06,54,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-055,2026-10-09,55,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,1
+SCH-056,2026-10-13,56,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-057,2026-10-16,57,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-058,2026-10-20,58,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-059,2026-10-23,59,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-060,2026-10-27,60,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-061,2026-10-30,61,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-062,2026-11-03,62,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-063,2026-11-06,63,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-064,2026-11-10,64,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,1
+SCH-065,2026-11-13,65,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-066,2026-11-17,66,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-067,2026-11-20,67,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-068,2026-11-24,68,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-069,2026-11-27,69,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,3
+SCH-070,2026-12-01,70,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-071,2026-12-04,71,PRD-008,Black Matcha,Soft Sourdough,25000,0,1,2
+SCH-072,2026-12-08,72,PRD-008,Black Matcha,Soft Sourdough,25000,0,0,2
+SCH-001,2026-04-03,1,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-002,2026-04-07,2,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-003,2026-04-10,3,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-004,2026-04-14,4,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-005,2026-04-17,5,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-006,2026-04-21,6,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-007,2026-04-24,7,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-008,2026-04-28,8,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-009,2026-05-01,9,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-010,2026-05-05,10,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-011,2026-05-08,11,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-012,2026-05-12,12,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-013,2026-05-15,13,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-014,2026-05-19,14,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-015,2026-05-22,15,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,1
+SCH-016,2026-05-26,16,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-017,2026-05-29,17,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-018,2026-06-02,18,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-019,2026-06-05,19,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-020,2026-06-09,20,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-021,2026-06-12,21,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-022,2026-06-16,22,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-023,2026-06-19,23,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-024,2026-06-23,24,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-025,2026-06-26,25,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-026,2026-06-30,26,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-027,2026-07-03,27,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-028,2026-07-07,28,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-029,2026-07-10,29,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-030,2026-07-14,30,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-031,2026-07-17,31,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-032,2026-07-21,32,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-033,2026-07-24,33,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-034,2026-07-28,34,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-035,2026-07-31,35,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-036,2026-08-04,36,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-037,2026-08-07,37,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-038,2026-08-11,38,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-039,2026-08-14,39,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,4
+SCH-040,2026-08-18,40,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-041,2026-08-21,41,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-042,2026-08-25,42,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-043,2026-08-28,43,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-044,2026-09-01,44,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-045,2026-09-04,45,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-046,2026-09-08,46,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-047,2026-09-11,47,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-048,2026-09-15,48,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,1
+SCH-049,2026-09-18,49,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,4
+SCH-050,2026-09-22,50,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-051,2026-09-25,51,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-052,2026-09-29,52,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-053,2026-10-02,53,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-054,2026-10-06,54,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-055,2026-10-09,55,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-056,2026-10-13,56,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-057,2026-10-16,57,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-058,2026-10-20,58,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-059,2026-10-23,59,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-060,2026-10-27,60,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-061,2026-10-30,61,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,4
+SCH-062,2026-11-03,62,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-063,2026-11-06,63,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-064,2026-11-10,64,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,3
+SCH-065,2026-11-13,65,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-066,2026-11-17,66,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-067,2026-11-20,67,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,2
+SCH-068,2026-11-24,68,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-069,2026-11-27,69,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,4
+SCH-070,2026-12-01,70,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-071,2026-12-04,71,PRD-009,Sosis Abon,Soft Sourdough,25000,0,1,3
+SCH-072,2026-12-08,72,PRD-009,Sosis Abon,Soft Sourdough,25000,0,0,2
+SCH-001,2026-04-03,1,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-002,2026-04-07,2,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-003,2026-04-10,3,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-004,2026-04-14,4,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-005,2026-04-17,5,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-006,2026-04-21,6,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-007,2026-04-24,7,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-008,2026-04-28,8,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-009,2026-05-01,9,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-010,2026-05-05,10,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-011,2026-05-08,11,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-012,2026-05-12,12,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-013,2026-05-15,13,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-014,2026-05-19,14,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,0
+SCH-015,2026-05-22,15,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-016,2026-05-26,16,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-017,2026-05-29,17,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-018,2026-06-02,18,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-019,2026-06-05,19,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-020,2026-06-09,20,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-021,2026-06-12,21,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-022,2026-06-16,22,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,0
+SCH-023,2026-06-19,23,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-024,2026-06-23,24,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-025,2026-06-26,25,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-026,2026-06-30,26,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-027,2026-07-03,27,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-028,2026-07-07,28,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-029,2026-07-10,29,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-030,2026-07-14,30,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-031,2026-07-17,31,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-032,2026-07-21,32,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-033,2026-07-24,33,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-034,2026-07-28,34,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,3
+SCH-035,2026-07-31,35,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-036,2026-08-04,36,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-037,2026-08-07,37,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-038,2026-08-11,38,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,3
+SCH-039,2026-08-14,39,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-040,2026-08-18,40,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,3
+SCH-041,2026-08-21,41,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-042,2026-08-25,42,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-043,2026-08-28,43,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-044,2026-09-01,44,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-045,2026-09-04,45,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-046,2026-09-08,46,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-047,2026-09-11,47,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-048,2026-09-15,48,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-049,2026-09-18,49,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-050,2026-09-22,50,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-051,2026-09-25,51,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-052,2026-09-29,52,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-053,2026-10-02,53,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,4
+SCH-054,2026-10-06,54,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-055,2026-10-09,55,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-056,2026-10-13,56,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,0
+SCH-057,2026-10-16,57,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,1
+SCH-058,2026-10-20,58,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-059,2026-10-23,59,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-060,2026-10-27,60,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-061,2026-10-30,61,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-062,2026-11-03,62,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-063,2026-11-06,63,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,2
+SCH-064,2026-11-10,64,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,1
+SCH-065,2026-11-13,65,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-066,2026-11-17,66,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-067,2026-11-20,67,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,3
+SCH-068,2026-11-24,68,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,3
+SCH-069,2026-11-27,69,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,4
+SCH-070,2026-12-01,70,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-071,2026-12-04,71,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,1,4
+SCH-072,2026-12-08,72,PRD-010,Shokupan Loaf (Roti Tawar Susu),Loaf,25000,0,0,2
+SCH-001,2026-04-03,1,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-002,2026-04-07,2,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-003,2026-04-10,3,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-004,2026-04-14,4,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,1
+SCH-005,2026-04-17,5,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-006,2026-04-21,6,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-007,2026-04-24,7,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-008,2026-04-28,8,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-009,2026-05-01,9,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-010,2026-05-05,10,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-011,2026-05-08,11,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-012,2026-05-12,12,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-013,2026-05-15,13,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-014,2026-05-19,14,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-015,2026-05-22,15,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-016,2026-05-26,16,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-017,2026-05-29,17,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-018,2026-06-02,18,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-019,2026-06-05,19,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-020,2026-06-09,20,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-021,2026-06-12,21,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-022,2026-06-16,22,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,1
+SCH-023,2026-06-19,23,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-024,2026-06-23,24,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-025,2026-06-26,25,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-026,2026-06-30,26,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-027,2026-07-03,27,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-028,2026-07-07,28,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-029,2026-07-10,29,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-030,2026-07-14,30,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,1
+SCH-031,2026-07-17,31,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-032,2026-07-21,32,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-033,2026-07-24,33,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-034,2026-07-28,34,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-035,2026-07-31,35,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-036,2026-08-04,36,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-037,2026-08-07,37,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-038,2026-08-11,38,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-039,2026-08-14,39,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-040,2026-08-18,40,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-041,2026-08-21,41,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-042,2026-08-25,42,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-043,2026-08-28,43,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-044,2026-09-01,44,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-045,2026-09-04,45,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-046,2026-09-08,46,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-047,2026-09-11,47,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-048,2026-09-15,48,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-049,2026-09-18,49,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-050,2026-09-22,50,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-051,2026-09-25,51,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-052,2026-09-29,52,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-053,2026-10-02,53,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-054,2026-10-06,54,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-055,2026-10-09,55,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,2
+SCH-056,2026-10-13,56,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-057,2026-10-16,57,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-058,2026-10-20,58,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-059,2026-10-23,59,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-060,2026-10-27,60,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-061,2026-10-30,61,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-062,2026-11-03,62,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-063,2026-11-06,63,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,4
+SCH-064,2026-11-10,64,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-065,2026-11-13,65,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-066,2026-11-17,66,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-067,2026-11-20,67,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-068,2026-11-24,68,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-069,2026-11-27,69,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-070,2026-12-01,70,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,2
+SCH-071,2026-12-04,71,PRD-011,Country Bread,Artisan Sourdough,38000,0,1,3
+SCH-072,2026-12-08,72,PRD-011,Country Bread,Artisan Sourdough,38000,0,0,3
+SCH-001,2026-04-03,1,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-002,2026-04-07,2,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-003,2026-04-10,3,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-004,2026-04-14,4,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-005,2026-04-17,5,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-006,2026-04-21,6,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-007,2026-04-24,7,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-008,2026-04-28,8,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-009,2026-05-01,9,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-010,2026-05-05,10,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-011,2026-05-08,11,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-012,2026-05-12,12,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-013,2026-05-15,13,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-014,2026-05-19,14,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-015,2026-05-22,15,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-016,2026-05-26,16,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-017,2026-05-29,17,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-018,2026-06-02,18,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-019,2026-06-05,19,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,4
+SCH-020,2026-06-09,20,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-021,2026-06-12,21,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-022,2026-06-16,22,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,0
+SCH-023,2026-06-19,23,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-024,2026-06-23,24,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-025,2026-06-26,25,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-026,2026-06-30,26,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-027,2026-07-03,27,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-028,2026-07-07,28,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-029,2026-07-10,29,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-030,2026-07-14,30,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-031,2026-07-17,31,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-032,2026-07-21,32,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-033,2026-07-24,33,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-034,2026-07-28,34,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-035,2026-07-31,35,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-036,2026-08-04,36,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-037,2026-08-07,37,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-038,2026-08-11,38,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,0
+SCH-039,2026-08-14,39,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,1
+SCH-040,2026-08-18,40,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,0
+SCH-041,2026-08-21,41,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-042,2026-08-25,42,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-043,2026-08-28,43,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-044,2026-09-01,44,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-045,2026-09-04,45,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-046,2026-09-08,46,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-047,2026-09-11,47,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-048,2026-09-15,48,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-049,2026-09-18,49,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-050,2026-09-22,50,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-051,2026-09-25,51,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-052,2026-09-29,52,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-053,2026-10-02,53,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-054,2026-10-06,54,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-055,2026-10-09,55,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-056,2026-10-13,56,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-057,2026-10-16,57,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-058,2026-10-20,58,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-059,2026-10-23,59,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-060,2026-10-27,60,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-061,2026-10-30,61,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-062,2026-11-03,62,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,3
+SCH-063,2026-11-06,63,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-064,2026-11-10,64,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,1
+SCH-065,2026-11-13,65,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-066,2026-11-17,66,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-067,2026-11-20,67,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,2
+SCH-068,2026-11-24,68,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-069,2026-11-27,69,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-070,2026-12-01,70,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,2
+SCH-071,2026-12-04,71,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,1,3
+SCH-072,2026-12-08,72,PRD-012,Country Bread Blueberry Cheese,Artisan Sourdough,55000,0,0,3
+SCH-001,2026-04-03,1,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-002,2026-04-07,2,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-003,2026-04-10,3,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-004,2026-04-14,4,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-005,2026-04-17,5,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,3
+SCH-006,2026-04-21,6,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-007,2026-04-24,7,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-008,2026-04-28,8,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-009,2026-05-01,9,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-010,2026-05-05,10,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-011,2026-05-08,11,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,3
+SCH-012,2026-05-12,12,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-013,2026-05-15,13,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-014,2026-05-19,14,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-015,2026-05-22,15,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-016,2026-05-26,16,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-017,2026-05-29,17,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-018,2026-06-02,18,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-019,2026-06-05,19,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,7
+SCH-020,2026-06-09,20,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-021,2026-06-12,21,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-022,2026-06-16,22,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-023,2026-06-19,23,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-024,2026-06-23,24,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,2
+SCH-025,2026-06-26,25,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-026,2026-06-30,26,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-027,2026-07-03,27,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-028,2026-07-07,28,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-029,2026-07-10,29,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-030,2026-07-14,30,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-031,2026-07-17,31,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-032,2026-07-21,32,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-033,2026-07-24,33,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,3
+SCH-034,2026-07-28,34,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,6
+SCH-035,2026-07-31,35,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-036,2026-08-04,36,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-037,2026-08-07,37,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-038,2026-08-11,38,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-039,2026-08-14,39,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-040,2026-08-18,40,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-041,2026-08-21,41,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-042,2026-08-25,42,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-043,2026-08-28,43,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-044,2026-09-01,44,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-045,2026-09-04,45,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-046,2026-09-08,46,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-047,2026-09-11,47,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-048,2026-09-15,48,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-049,2026-09-18,49,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-050,2026-09-22,50,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-051,2026-09-25,51,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-052,2026-09-29,52,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-053,2026-10-02,53,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-054,2026-10-06,54,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-055,2026-10-09,55,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-056,2026-10-13,56,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,1
+SCH-057,2026-10-16,57,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-058,2026-10-20,58,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-059,2026-10-23,59,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-060,2026-10-27,60,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,6
+SCH-061,2026-10-30,61,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-062,2026-11-03,62,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-063,2026-11-06,63,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-064,2026-11-10,64,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,4
+SCH-065,2026-11-13,65,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,4
+SCH-066,2026-11-17,66,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-067,2026-11-20,67,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-068,2026-11-24,68,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-069,2026-11-27,69,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,5
+SCH-070,2026-12-01,70,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,5
+SCH-071,2026-12-04,71,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,1,6
+SCH-072,2026-12-08,72,PRD-013,Paket Alit (11 Roti Kecil + 1 Brownies),Paket,60000,1,0,3
+SCH-001,2026-04-03,1,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-002,2026-04-07,2,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-003,2026-04-10,3,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-004,2026-04-14,4,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-005,2026-04-17,5,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-006,2026-04-21,6,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-007,2026-04-24,7,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-008,2026-04-28,8,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-009,2026-05-01,9,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-010,2026-05-05,10,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-011,2026-05-08,11,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,1
+SCH-012,2026-05-12,12,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-013,2026-05-15,13,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,1
+SCH-014,2026-05-19,14,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-015,2026-05-22,15,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-016,2026-05-26,16,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-017,2026-05-29,17,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-018,2026-06-02,18,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-019,2026-06-05,19,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-020,2026-06-09,20,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-021,2026-06-12,21,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-022,2026-06-16,22,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-023,2026-06-19,23,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-024,2026-06-23,24,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-025,2026-06-26,25,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-026,2026-06-30,26,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-027,2026-07-03,27,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-028,2026-07-07,28,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-029,2026-07-10,29,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-030,2026-07-14,30,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-031,2026-07-17,31,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-032,2026-07-21,32,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-033,2026-07-24,33,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,4
+SCH-034,2026-07-28,34,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-035,2026-07-31,35,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-036,2026-08-04,36,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-037,2026-08-07,37,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,1
+SCH-038,2026-08-11,38,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-039,2026-08-14,39,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,4
+SCH-040,2026-08-18,40,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-041,2026-08-21,41,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-042,2026-08-25,42,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-043,2026-08-28,43,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,4
+SCH-044,2026-09-01,44,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-045,2026-09-04,45,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,5
+SCH-046,2026-09-08,46,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-047,2026-09-11,47,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-048,2026-09-15,48,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-049,2026-09-18,49,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-050,2026-09-22,50,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-051,2026-09-25,51,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-052,2026-09-29,52,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,4
+SCH-053,2026-10-02,53,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,4
+SCH-054,2026-10-06,54,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,1
+SCH-055,2026-10-09,55,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-056,2026-10-13,56,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-057,2026-10-16,57,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-058,2026-10-20,58,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-059,2026-10-23,59,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-060,2026-10-27,60,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-061,2026-10-30,61,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-062,2026-11-03,62,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-063,2026-11-06,63,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,3
+SCH-064,2026-11-10,64,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-065,2026-11-13,65,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-066,2026-11-17,66,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-067,2026-11-20,67,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-068,2026-11-24,68,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-069,2026-11-27,69,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,2
+SCH-070,2026-12-01,70,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,3
+SCH-071,2026-12-04,71,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,1,4
+SCH-072,2026-12-08,72,PRD-014,Paket Salt Bread (3 pcs),Salt Bread,36000,0,0,2
+SCH-001,2026-04-03,1,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-002,2026-04-07,2,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-003,2026-04-10,3,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-004,2026-04-14,4,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-005,2026-04-17,5,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,0
+SCH-006,2026-04-21,6,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,0
+SCH-007,2026-04-24,7,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-008,2026-04-28,8,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,3
+SCH-009,2026-05-01,9,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-010,2026-05-05,10,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,3
+SCH-011,2026-05-08,11,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-012,2026-05-12,12,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-013,2026-05-15,13,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,1
+SCH-014,2026-05-19,14,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-015,2026-05-22,15,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,1
+SCH-016,2026-05-26,16,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-017,2026-05-29,17,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-018,2026-06-02,18,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,3
+SCH-019,2026-06-05,19,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-020,2026-06-09,20,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-021,2026-06-12,21,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-022,2026-06-16,22,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-023,2026-06-19,23,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,1
+SCH-024,2026-06-23,24,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-025,2026-06-26,25,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-026,2026-06-30,26,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-027,2026-07-03,27,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-028,2026-07-07,28,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-029,2026-07-10,29,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-030,2026-07-14,30,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-031,2026-07-17,31,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-032,2026-07-21,32,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-033,2026-07-24,33,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-034,2026-07-28,34,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-035,2026-07-31,35,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-036,2026-08-04,36,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-037,2026-08-07,37,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,1
+SCH-038,2026-08-11,38,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-039,2026-08-14,39,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-040,2026-08-18,40,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,0
+SCH-041,2026-08-21,41,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,1
+SCH-042,2026-08-25,42,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,3
+SCH-043,2026-08-28,43,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-044,2026-09-01,44,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-045,2026-09-04,45,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-046,2026-09-08,46,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-047,2026-09-11,47,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-048,2026-09-15,48,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-049,2026-09-18,49,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-050,2026-09-22,50,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-051,2026-09-25,51,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-052,2026-09-29,52,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-053,2026-10-02,53,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-054,2026-10-06,54,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-055,2026-10-09,55,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-056,2026-10-13,56,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-057,2026-10-16,57,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-058,2026-10-20,58,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,0
+SCH-059,2026-10-23,59,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-060,2026-10-27,60,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-061,2026-10-30,61,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-062,2026-11-03,62,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,3
+SCH-063,2026-11-06,63,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-064,2026-11-10,64,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-065,2026-11-13,65,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-066,2026-11-17,66,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,1
+SCH-067,2026-11-20,67,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-068,2026-11-24,68,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-069,2026-11-27,69,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,2
+SCH-070,2026-12-01,70,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-071,2026-12-04,71,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,1,3
+SCH-072,2026-12-08,72,PRD-015,Japanesse Hotdog Salt Bread,Salt Bread,32000,0,0,2
+SCH-001,2026-04-03,1,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-002,2026-04-07,2,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-003,2026-04-10,3,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-004,2026-04-14,4,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-005,2026-04-17,5,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-006,2026-04-21,6,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-007,2026-04-24,7,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-008,2026-04-28,8,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,3
+SCH-009,2026-05-01,9,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-010,2026-05-05,10,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-011,2026-05-08,11,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-012,2026-05-12,12,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-013,2026-05-15,13,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-014,2026-05-19,14,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,0
+SCH-015,2026-05-22,15,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-016,2026-05-26,16,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-017,2026-05-29,17,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-018,2026-06-02,18,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-019,2026-06-05,19,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-020,2026-06-09,20,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-021,2026-06-12,21,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-022,2026-06-16,22,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,4
+SCH-023,2026-06-19,23,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-024,2026-06-23,24,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-025,2026-06-26,25,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-026,2026-06-30,26,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-027,2026-07-03,27,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-028,2026-07-07,28,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,0
+SCH-029,2026-07-10,29,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-030,2026-07-14,30,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-031,2026-07-17,31,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-032,2026-07-21,32,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-033,2026-07-24,33,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-034,2026-07-28,34,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-035,2026-07-31,35,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-036,2026-08-04,36,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-037,2026-08-07,37,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-038,2026-08-11,38,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-039,2026-08-14,39,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-040,2026-08-18,40,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,0
+SCH-041,2026-08-21,41,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-042,2026-08-25,42,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-043,2026-08-28,43,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-044,2026-09-01,44,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-045,2026-09-04,45,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-046,2026-09-08,46,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-047,2026-09-11,47,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-048,2026-09-15,48,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-049,2026-09-18,49,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-050,2026-09-22,50,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-051,2026-09-25,51,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-052,2026-09-29,52,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-053,2026-10-02,53,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-054,2026-10-06,54,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-055,2026-10-09,55,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-056,2026-10-13,56,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-057,2026-10-16,57,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-058,2026-10-20,58,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-059,2026-10-23,59,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-060,2026-10-27,60,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-061,2026-10-30,61,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-062,2026-11-03,62,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,3
+SCH-063,2026-11-06,63,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-064,2026-11-10,64,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-065,2026-11-13,65,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,2
+SCH-066,2026-11-17,66,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-067,2026-11-20,67,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-068,2026-11-24,68,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,1
+SCH-069,2026-11-27,69,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,1
+SCH-070,2026-12-01,70,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2
+SCH-071,2026-12-04,71,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,1,3
+SCH-072,2026-12-08,72,PRD-016,Sea Salt Thin Cookies (4 pcs),Cookies,30000,0,0,2

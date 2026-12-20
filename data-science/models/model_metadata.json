@@ -1,0 +1,91 @@
+{
+  "model_version": "demand_model_v1",
+  "selected_model": "Ridge Regression (Tuned)",
+  "best_params": {
+    "alpha": 5.0
+  },
+  "train_period": "2026-04-10 s.d. 2026-10-20",
+  "test_period": "2026-10-23 s.d. 2026-12-08",
+  "n_train_rows": 896,
+  "n_test_rows": 224,
+  "features_categorical": [
+    "product_id",
+    "category"
+  ],
+  "features_numerical": [
+    "is_best_seller",
+    "is_friday",
+    "month",
+    "is_payday_week",
+    "max_capacity_pcs",
+    "schedule_index",
+    "lag_1_qty",
+    "lag_2_qty",
+    "lag_4_qty",
+    "rolling_mean_4",
+    "rolling_std_4",
+    "same_day_lag_mean_2"
+  ],
+  "baseline_comparison": {
+    "baseline_name": "rolling_mean_4",
+    "baseline_mae": 0.7355,
+    "model_mae": 0.5219,
+    "mae_improvement_pct": 29.04,
+    "model_rmse": 0.6613,
+    "model_r2": 0.7804,
+    "schedule_level_baseline_mae": 7.52,
+    "schedule_level_model_mae": 1.98
+  },
+  "evaluation_table": [
+    {
+      "Model": "Ridge Regression (Tanpa Lag/Tren)",
+      "Set Fitur": "Fitur Dasar Kalender",
+      "MAE (unit)": 0.5217,
+      "RMSE (unit)": 0.6643,
+      "R2": 0.7784
+    },
+    {
+      "Model": "Ridge Regression",
+      "Set Fitur": "Fitur Lengkap (FE)",
+      "MAE (unit)": 0.5219,
+      "RMSE (unit)": 0.6613,
+      "R2": 0.7804
+    },
+    {
+      "Model": "Ridge Regression (Tuned)",
+      "Set Fitur": "Fitur Lengkap + Tuning",
+      "MAE (unit)": 0.5219,
+      "RMSE (unit)": 0.6613,
+      "R2": 0.7804
+    },
+    {
+      "Model": "Gradient Boosting (Tuned)",
+      "Set Fitur": "Fitur Lengkap + Tuning",
+      "MAE (unit)": 0.5323,
+      "RMSE (unit)": 0.6767,
+      "R2": 0.77
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Set Fitur": "Fitur Lengkap (FE)",
+      "MAE (unit)": 0.5475,
+      "RMSE (unit)": 0.6837,
+      "R2": 0.7652
+    },
+    {
+      "Model": "Random Forest",
+      "Set Fitur": "Fitur Lengkap (FE)",
+      "MAE (unit)": 0.5723,
+      "RMSE (unit)": 0.7288,
+      "R2": 0.7332
+    },
+    {
+      "Model": "Baseline (Rolling Mean 4)",
+      "Set Fitur": "Historical Average",
+      "MAE (unit)": 0.7355,
+      "RMSE (unit)": 0.916,
+      "R2": 0.5786
+    }
+  ],
+  "disclaimer": "Prediksi dihasilkan oleh model berbasis data sintetis (seed=2026) dan berlabel perkiraan model, bukan pesanan masuk aktual."
+}

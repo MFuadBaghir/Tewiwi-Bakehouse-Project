@@ -1,0 +1,1318 @@
+movement_id,ingredient_id,movement_date,schedule_id,movement_type,quantity,stock_after,notes
+MOV-00001,ING-001,2026-04-01,SCH-001,used,3998,21002,Produksi batch kirim 2026-04-03
+MOV-00002,ING-002,2026-04-01,SCH-001,used,1143,8857,Produksi batch kirim 2026-04-03
+MOV-00003,ING-003,2026-04-01,SCH-001,used,846,3154,Produksi batch kirim 2026-04-03
+MOV-00004,ING-004,2026-04-01,SCH-001,used,1143,10857,Produksi batch kirim 2026-04-03
+MOV-00005,ING-005,2026-04-01,SCH-001,used,207,2793,Produksi batch kirim 2026-04-03
+MOV-00006,ING-006,2026-04-01,SCH-001,used,1189,6811,Produksi batch kirim 2026-04-03
+MOV-00007,ING-006,2026-04-03,SCH-001,waste,186,6625,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00008,ING-007,2026-04-01,SCH-001,used,937,6063,Produksi batch kirim 2026-04-03
+MOV-00009,ING-007,2026-04-03,SCH-001,out,75,5988,Pemakaian sampel konten / uji resep internal
+MOV-00010,ING-008,2026-04-01,SCH-001,used,531,4469,Produksi batch kirim 2026-04-03
+MOV-00011,ING-008,2026-04-03,SCH-001,waste,37,4432,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00012,ING-009,2026-04-01,SCH-001,used,884,7116,Produksi batch kirim 2026-04-03
+MOV-00013,ING-010,2026-04-01,SCH-001,used,270,2230,Produksi batch kirim 2026-04-03
+MOV-00014,ING-011,2026-04-01,SCH-001,used,149,1351,Produksi batch kirim 2026-04-03
+MOV-00015,ING-012,2026-04-01,SCH-001,used,467,4033,Produksi batch kirim 2026-04-03
+MOV-00016,ING-013,2026-04-01,SCH-001,used,461,3539,Produksi batch kirim 2026-04-03
+MOV-00017,ING-013,2026-04-03,SCH-001,waste,38,3501,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00018,ING-014,2026-04-01,SCH-001,used,45,355,Produksi batch kirim 2026-04-03
+MOV-00019,ING-001,2026-04-05,SCH-002,used,3069,17933,Produksi batch kirim 2026-04-07
+MOV-00020,ING-002,2026-04-05,SCH-002,used,727,8130,Produksi batch kirim 2026-04-07
+MOV-00021,ING-003,2026-04-05,SCH-002,used,663,2491,Produksi batch kirim 2026-04-07
+MOV-00022,ING-004,2026-04-05,SCH-002,used,827,10030,Produksi batch kirim 2026-04-07
+MOV-00023,ING-005,2026-04-05,SCH-002,used,128,2665,Produksi batch kirim 2026-04-07
+MOV-00024,ING-006,2026-04-05,SCH-002,used,807,5818,Produksi batch kirim 2026-04-07
+MOV-00025,ING-006,2026-04-07,SCH-002,waste,96,5722,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00026,ING-007,2026-04-05,SCH-002,used,604,5384,Produksi batch kirim 2026-04-07
+MOV-00027,ING-007,2026-04-07,SCH-002,waste,52,5332,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00028,ING-008,2026-04-05,SCH-002,used,399,4033,Produksi batch kirim 2026-04-07
+MOV-00029,ING-009,2026-04-05,SCH-002,used,554,6562,Produksi batch kirim 2026-04-07
+MOV-00030,ING-010,2026-04-05,SCH-002,used,156,2074,Produksi batch kirim 2026-04-07
+MOV-00031,ING-011,2026-04-05,SCH-002,used,109,1242,Produksi batch kirim 2026-04-07
+MOV-00032,ING-012,2026-04-05,SCH-002,used,340,3693,Produksi batch kirim 2026-04-07
+MOV-00033,ING-013,2026-04-05,SCH-002,used,314,3187,Produksi batch kirim 2026-04-07
+MOV-00034,ING-014,2026-04-05,SCH-002,used,36,319,Produksi batch kirim 2026-04-07
+MOV-00035,ING-001,2026-04-08,SCH-003,used,3337,14596,Produksi batch kirim 2026-04-10
+MOV-00036,ING-002,2026-04-08,SCH-003,used,902,7228,Produksi batch kirim 2026-04-10
+MOV-00037,ING-003,2026-04-08,SCH-003,used,703,1788,Produksi batch kirim 2026-04-10
+MOV-00038,ING-004,2026-04-08,SCH-003,used,1002,9028,Produksi batch kirim 2026-04-10
+MOV-00039,ING-005,2026-04-08,SCH-003,used,178,2487,Produksi batch kirim 2026-04-10
+MOV-00040,ING-006,2026-04-08,SCH-003,used,976,4746,Produksi batch kirim 2026-04-10
+MOV-00041,ING-007,2026-04-08,SCH-003,used,895,4437,Produksi batch kirim 2026-04-10
+MOV-00042,ING-008,2026-04-08,SCH-003,used,554,3479,Produksi batch kirim 2026-04-10
+MOV-00043,ING-009,2026-04-08,SCH-003,used,770,5792,Produksi batch kirim 2026-04-10
+MOV-00044,ING-010,2026-04-08,SCH-003,used,225,1849,Produksi batch kirim 2026-04-10
+MOV-00045,ING-011,2026-04-08,SCH-003,used,122,1120,Produksi batch kirim 2026-04-10
+MOV-00046,ING-012,2026-04-08,SCH-003,used,413,3280,Produksi batch kirim 2026-04-10
+MOV-00047,ING-013,2026-04-08,SCH-003,used,425,2762,Produksi batch kirim 2026-04-10
+MOV-00048,ING-014,2026-04-08,SCH-003,used,42,277,Produksi batch kirim 2026-04-10
+MOV-00049,ING-001,2026-04-12,SCH-004,used,2513,12083,Produksi batch kirim 2026-04-14
+MOV-00050,ING-002,2026-04-12,SCH-004,used,577,6651,Produksi batch kirim 2026-04-14
+MOV-00051,ING-003,2026-04-11,SCH-004,in,3467,5255,Pembelian rutin supplier bahan baku
+MOV-00052,ING-003,2026-04-12,SCH-004,used,464,4791,Produksi batch kirim 2026-04-14
+MOV-00053,ING-003,2026-04-14,SCH-004,waste,39,4752,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00054,ING-004,2026-04-12,SCH-004,used,688,8340,Produksi batch kirim 2026-04-14
+MOV-00055,ING-004,2026-04-14,SCH-004,waste,17,8323,Kerusakan kemasan / tumpah saat persiapan
+MOV-00056,ING-005,2026-04-12,SCH-004,used,119,2368,Produksi batch kirim 2026-04-14
+MOV-00057,ING-006,2026-04-12,SCH-004,used,680,4066,Produksi batch kirim 2026-04-14
+MOV-00058,ING-007,2026-04-12,SCH-004,used,616,3821,Produksi batch kirim 2026-04-14
+MOV-00059,ING-007,2026-04-14,SCH-004,waste,43,3778,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00060,ING-008,2026-04-12,SCH-004,used,314,3165,Produksi batch kirim 2026-04-14
+MOV-00061,ING-009,2026-04-12,SCH-004,used,534,5258,Produksi batch kirim 2026-04-14
+MOV-00062,ING-010,2026-04-12,SCH-004,used,151,1698,Produksi batch kirim 2026-04-14
+MOV-00063,ING-011,2026-04-12,SCH-004,used,80,1040,Produksi batch kirim 2026-04-14
+MOV-00064,ING-011,2026-04-14,SCH-004,out,6,1034,Pemakaian sampel konten / uji resep internal
+MOV-00065,ING-012,2026-04-12,SCH-004,used,285,2995,Produksi batch kirim 2026-04-14
+MOV-00066,ING-013,2026-04-12,SCH-004,used,230,2532,Produksi batch kirim 2026-04-14
+MOV-00067,ING-014,2026-04-12,SCH-004,used,29,248,Produksi batch kirim 2026-04-14
+MOV-00068,ING-001,2026-04-15,SCH-005,used,3667,8416,Produksi batch kirim 2026-04-17
+MOV-00069,ING-002,2026-04-15,SCH-005,used,894,5757,Produksi batch kirim 2026-04-17
+MOV-00070,ING-003,2026-04-15,SCH-005,used,824,3928,Produksi batch kirim 2026-04-17
+MOV-00071,ING-004,2026-04-15,SCH-005,used,999,7324,Produksi batch kirim 2026-04-17
+MOV-00072,ING-005,2026-04-15,SCH-005,used,159,2209,Produksi batch kirim 2026-04-17
+MOV-00073,ING-006,2026-04-15,SCH-005,used,983,3083,Produksi batch kirim 2026-04-17
+MOV-00074,ING-007,2026-04-15,SCH-005,used,894,2884,Produksi batch kirim 2026-04-17
+MOV-00075,ING-007,2026-04-17,SCH-005,waste,75,2809,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00076,ING-008,2026-04-15,SCH-005,used,516,2649,Produksi batch kirim 2026-04-17
+MOV-00077,ING-009,2026-04-15,SCH-005,used,808,4450,Produksi batch kirim 2026-04-17
+MOV-00078,ING-010,2026-04-15,SCH-005,used,203,1495,Produksi batch kirim 2026-04-17
+MOV-00079,ING-011,2026-04-15,SCH-005,used,134,900,Produksi batch kirim 2026-04-17
+MOV-00080,ING-012,2026-04-15,SCH-005,used,392,2603,Produksi batch kirim 2026-04-17
+MOV-00081,ING-013,2026-04-15,SCH-005,used,374,2158,Produksi batch kirim 2026-04-17
+MOV-00082,ING-013,2026-04-17,SCH-005,out,30,2128,Pemakaian sampel konten / uji resep internal
+MOV-00083,ING-014,2026-04-15,SCH-005,used,40,208,Produksi batch kirim 2026-04-17
+MOV-00084,ING-001,2026-04-18,SCH-006,in,19771,28187,Pembelian rutin supplier bahan baku
+MOV-00085,ING-001,2026-04-19,SCH-006,used,2300,25887,Produksi batch kirim 2026-04-21
+MOV-00086,ING-002,2026-04-19,SCH-006,used,646,5111,Produksi batch kirim 2026-04-21
+MOV-00087,ING-003,2026-04-19,SCH-006,used,548,3380,Produksi batch kirim 2026-04-21
+MOV-00088,ING-003,2026-04-21,SCH-006,waste,74,3306,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00089,ING-004,2026-04-19,SCH-006,used,723,6601,Produksi batch kirim 2026-04-21
+MOV-00090,ING-005,2026-04-19,SCH-006,used,119,2090,Produksi batch kirim 2026-04-21
+MOV-00091,ING-006,2026-04-18,SCH-006,in,6581,9664,Pembelian rutin supplier bahan baku
+MOV-00092,ING-006,2026-04-19,SCH-006,used,665,8999,Produksi batch kirim 2026-04-21
+MOV-00093,ING-007,2026-04-19,SCH-006,used,542,2267,Produksi batch kirim 2026-04-21
+MOV-00094,ING-008,2026-04-19,SCH-006,used,392,2257,Produksi batch kirim 2026-04-21
+MOV-00095,ING-009,2026-04-19,SCH-006,used,551,3899,Produksi batch kirim 2026-04-21
+MOV-00096,ING-010,2026-04-19,SCH-006,used,154,1341,Produksi batch kirim 2026-04-21
+MOV-00097,ING-010,2026-04-21,SCH-006,out,12,1329,Pemakaian sampel konten / uji resep internal
+MOV-00098,ING-011,2026-04-19,SCH-006,used,98,802,Produksi batch kirim 2026-04-21
+MOV-00099,ING-012,2026-04-19,SCH-006,used,293,2310,Produksi batch kirim 2026-04-21
+MOV-00100,ING-013,2026-04-19,SCH-006,used,268,1860,Produksi batch kirim 2026-04-21
+MOV-00101,ING-013,2026-04-21,SCH-006,waste,24,1836,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00102,ING-014,2026-04-19,SCH-006,used,31,177,Produksi batch kirim 2026-04-21
+MOV-00103,ING-001,2026-04-22,SCH-007,used,3904,21983,Produksi batch kirim 2026-04-24
+MOV-00104,ING-002,2026-04-22,SCH-007,used,833,4278,Produksi batch kirim 2026-04-24
+MOV-00105,ING-003,2026-04-22,SCH-007,used,833,2473,Produksi batch kirim 2026-04-24
+MOV-00106,ING-004,2026-04-22,SCH-007,used,1049,5552,Produksi batch kirim 2026-04-24
+MOV-00107,ING-005,2026-04-22,SCH-007,used,184,1906,Produksi batch kirim 2026-04-24
+MOV-00108,ING-006,2026-04-22,SCH-007,used,978,8021,Produksi batch kirim 2026-04-24
+MOV-00109,ING-007,2026-04-21,SCH-007,in,4541,6808,Pembelian rutin supplier bahan baku
+MOV-00110,ING-007,2026-04-22,SCH-007,used,821,5987,Produksi batch kirim 2026-04-24
+MOV-00111,ING-007,2026-04-24,SCH-007,waste,54,5933,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00112,ING-008,2026-04-22,SCH-007,used,544,1713,Produksi batch kirim 2026-04-24
+MOV-00113,ING-009,2026-04-22,SCH-007,used,744,3155,Produksi batch kirim 2026-04-24
+MOV-00114,ING-010,2026-04-22,SCH-007,used,195,1134,Produksi batch kirim 2026-04-24
+MOV-00115,ING-011,2026-04-22,SCH-007,used,123,679,Produksi batch kirim 2026-04-24
+MOV-00116,ING-012,2026-04-22,SCH-007,used,413,1897,Produksi batch kirim 2026-04-24
+MOV-00117,ING-013,2026-04-22,SCH-007,used,358,1478,Produksi batch kirim 2026-04-24
+MOV-00118,ING-013,2026-04-24,SCH-007,waste,49,1429,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00119,ING-014,2026-04-22,SCH-007,used,45,132,Produksi batch kirim 2026-04-24
+MOV-00120,ING-001,2026-04-26,SCH-008,used,4213,17770,Produksi batch kirim 2026-04-28
+MOV-00121,ING-002,2026-04-26,SCH-008,used,925,3353,Produksi batch kirim 2026-04-28
+MOV-00122,ING-003,2026-04-26,SCH-008,used,882,1591,Produksi batch kirim 2026-04-28
+MOV-00123,ING-004,2026-04-26,SCH-008,used,1182,4370,Produksi batch kirim 2026-04-28
+MOV-00124,ING-004,2026-04-28,SCH-008,out,95,4275,Pemakaian sampel konten / uji resep internal
+MOV-00125,ING-005,2026-04-26,SCH-008,used,197,1709,Produksi batch kirim 2026-04-28
+MOV-00126,ING-006,2026-04-26,SCH-008,used,1077,6944,Produksi batch kirim 2026-04-28
+MOV-00127,ING-006,2026-04-28,SCH-008,out,86,6858,Pemakaian sampel konten / uji resep internal
+MOV-00128,ING-007,2026-04-26,SCH-008,used,857,5076,Produksi batch kirim 2026-04-28
+MOV-00129,ING-007,2026-04-28,SCH-008,waste,78,4998,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00130,ING-008,2026-04-25,SCH-008,in,3289,5002,Pembelian rutin supplier bahan baku
+MOV-00131,ING-008,2026-04-26,SCH-008,used,508,4494,Produksi batch kirim 2026-04-28
+MOV-00132,ING-009,2026-04-25,SCH-008,in,6387,9542,Pembelian rutin supplier bahan baku
+MOV-00133,ING-009,2026-04-26,SCH-008,used,834,8708,Produksi batch kirim 2026-04-28
+MOV-00134,ING-010,2026-04-26,SCH-008,used,247,887,Produksi batch kirim 2026-04-28
+MOV-00135,ING-011,2026-04-26,SCH-008,used,127,552,Produksi batch kirim 2026-04-28
+MOV-00136,ING-012,2026-04-26,SCH-008,used,501,1396,Produksi batch kirim 2026-04-28
+MOV-00137,ING-013,2026-04-25,SCH-008,in,3988,5417,Pembelian rutin supplier bahan baku
+MOV-00138,ING-013,2026-04-26,SCH-008,used,368,5049,Produksi batch kirim 2026-04-28
+MOV-00139,ING-014,2026-04-25,SCH-008,in,229,361,Pembelian rutin supplier bahan baku
+MOV-00140,ING-014,2026-04-26,SCH-008,used,42,319,Produksi batch kirim 2026-04-28
+MOV-00141,ING-001,2026-04-29,SCH-009,used,5206,12564,Produksi batch kirim 2026-05-01
+MOV-00142,ING-002,2026-04-28,SCH-009,in,7390,10743,Pembelian rutin supplier bahan baku
+MOV-00143,ING-002,2026-04-29,SCH-009,used,1342,9401,Produksi batch kirim 2026-05-01
+MOV-00144,ING-003,2026-04-28,SCH-009,in,3577,5168,Pembelian rutin supplier bahan baku
+MOV-00145,ING-003,2026-04-29,SCH-009,used,976,4192,Produksi batch kirim 2026-05-01
+MOV-00146,ING-004,2026-04-28,SCH-009,in,8284,12559,Pembelian rutin supplier bahan baku
+MOV-00147,ING-004,2026-04-29,SCH-009,used,1312,11247,Produksi batch kirim 2026-05-01
+MOV-00148,ING-005,2026-04-29,SCH-009,used,200,1509,Produksi batch kirim 2026-05-01
+MOV-00149,ING-006,2026-04-29,SCH-009,used,1215,5643,Produksi batch kirim 2026-05-01
+MOV-00150,ING-007,2026-04-29,SCH-009,used,1019,3979,Produksi batch kirim 2026-05-01
+MOV-00151,ING-007,2026-05-01,SCH-009,waste,139,3840,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00152,ING-008,2026-04-29,SCH-009,used,607,3887,Produksi batch kirim 2026-05-01
+MOV-00153,ING-009,2026-04-29,SCH-009,used,1040,7668,Produksi batch kirim 2026-05-01
+MOV-00154,ING-010,2026-04-28,SCH-009,in,1479,2366,Pembelian rutin supplier bahan baku
+MOV-00155,ING-010,2026-04-29,SCH-009,used,304,2062,Produksi batch kirim 2026-05-01
+MOV-00156,ING-011,2026-04-29,SCH-009,used,182,370,Produksi batch kirim 2026-05-01
+MOV-00157,ING-012,2026-04-28,SCH-009,in,3252,4648,Pembelian rutin supplier bahan baku
+MOV-00158,ING-012,2026-04-29,SCH-009,used,495,4153,Produksi batch kirim 2026-05-01
+MOV-00159,ING-013,2026-04-29,SCH-009,used,459,4590,Produksi batch kirim 2026-05-01
+MOV-00160,ING-014,2026-04-29,SCH-009,used,60,259,Produksi batch kirim 2026-05-01
+MOV-00161,ING-001,2026-05-03,SCH-010,used,3081,9483,Produksi batch kirim 2026-05-05
+MOV-00162,ING-002,2026-05-03,SCH-010,used,799,8602,Produksi batch kirim 2026-05-05
+MOV-00163,ING-002,2026-05-05,SCH-010,out,64,8538,Pemakaian sampel konten / uji resep internal
+MOV-00164,ING-003,2026-05-03,SCH-010,used,748,3444,Produksi batch kirim 2026-05-05
+MOV-00165,ING-004,2026-05-03,SCH-010,used,996,10251,Produksi batch kirim 2026-05-05
+MOV-00166,ING-005,2026-05-03,SCH-010,used,144,1365,Produksi batch kirim 2026-05-05
+MOV-00167,ING-006,2026-05-03,SCH-010,used,867,4776,Produksi batch kirim 2026-05-05
+MOV-00168,ING-007,2026-05-03,SCH-010,used,738,3102,Produksi batch kirim 2026-05-05
+MOV-00169,ING-007,2026-05-05,SCH-010,waste,104,2998,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00170,ING-008,2026-05-03,SCH-010,used,437,3450,Produksi batch kirim 2026-05-05
+MOV-00171,ING-009,2026-05-03,SCH-010,used,756,6912,Produksi batch kirim 2026-05-05
+MOV-00172,ING-010,2026-05-03,SCH-010,used,186,1876,Produksi batch kirim 2026-05-05
+MOV-00173,ING-011,2026-05-02,SCH-010,in,903,1273,Pembelian rutin supplier bahan baku
+MOV-00174,ING-011,2026-05-03,SCH-010,used,123,1150,Produksi batch kirim 2026-05-05
+MOV-00175,ING-012,2026-05-03,SCH-010,used,399,3754,Produksi batch kirim 2026-05-05
+MOV-00176,ING-013,2026-05-03,SCH-010,used,345,4245,Produksi batch kirim 2026-05-05
+MOV-00177,ING-014,2026-05-03,SCH-010,used,42,217,Produksi batch kirim 2026-05-05
+MOV-00178,ING-001,2026-05-06,SCH-011,used,3628,5855,Produksi batch kirim 2026-05-08
+MOV-00179,ING-002,2026-05-06,SCH-011,used,1018,7520,Produksi batch kirim 2026-05-08
+MOV-00180,ING-003,2026-05-06,SCH-011,used,817,2627,Produksi batch kirim 2026-05-08
+MOV-00181,ING-004,2026-05-06,SCH-011,used,1129,9122,Produksi batch kirim 2026-05-08
+MOV-00182,ING-005,2026-05-06,SCH-011,used,183,1182,Produksi batch kirim 2026-05-08
+MOV-00183,ING-006,2026-05-06,SCH-011,used,1007,3769,Produksi batch kirim 2026-05-08
+MOV-00184,ING-006,2026-05-08,SCH-011,waste,136,3633,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00185,ING-007,2026-05-06,SCH-011,used,781,2217,Produksi batch kirim 2026-05-08
+MOV-00186,ING-008,2026-05-06,SCH-011,used,536,2914,Produksi batch kirim 2026-05-08
+MOV-00187,ING-009,2026-05-06,SCH-011,used,846,6066,Produksi batch kirim 2026-05-08
+MOV-00188,ING-010,2026-05-06,SCH-011,used,207,1669,Produksi batch kirim 2026-05-08
+MOV-00189,ING-011,2026-05-06,SCH-011,used,129,1021,Produksi batch kirim 2026-05-08
+MOV-00190,ING-012,2026-05-06,SCH-011,used,393,3361,Produksi batch kirim 2026-05-08
+MOV-00191,ING-013,2026-05-06,SCH-011,used,415,3830,Produksi batch kirim 2026-05-08
+MOV-00192,ING-014,2026-05-06,SCH-011,used,46,171,Produksi batch kirim 2026-05-08
+MOV-00193,ING-001,2026-05-09,SCH-012,in,14308,20163,Pembelian rutin supplier bahan baku
+MOV-00194,ING-001,2026-05-10,SCH-012,used,3331,16832,Produksi batch kirim 2026-05-12
+MOV-00195,ING-002,2026-05-10,SCH-012,used,783,6737,Produksi batch kirim 2026-05-12
+MOV-00196,ING-003,2026-05-10,SCH-012,used,695,1932,Produksi batch kirim 2026-05-12
+MOV-00197,ING-004,2026-05-10,SCH-012,used,858,8264,Produksi batch kirim 2026-05-12
+MOV-00198,ING-005,2026-05-10,SCH-012,used,161,1021,Produksi batch kirim 2026-05-12
+MOV-00199,ING-006,2026-05-10,SCH-012,used,888,2745,Produksi batch kirim 2026-05-12
+MOV-00200,ING-006,2026-05-12,SCH-012,waste,90,2655,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00201,ING-007,2026-05-09,SCH-012,in,5926,8143,Pembelian rutin supplier bahan baku
+MOV-00202,ING-007,2026-05-10,SCH-012,used,758,7385,Produksi batch kirim 2026-05-12
+MOV-00203,ING-008,2026-05-10,SCH-012,used,458,2456,Produksi batch kirim 2026-05-12
+MOV-00204,ING-009,2026-05-10,SCH-012,used,614,5452,Produksi batch kirim 2026-05-12
+MOV-00205,ING-010,2026-05-10,SCH-012,used,167,1502,Produksi batch kirim 2026-05-12
+MOV-00206,ING-011,2026-05-10,SCH-012,used,118,903,Produksi batch kirim 2026-05-12
+MOV-00207,ING-012,2026-05-10,SCH-012,used,346,3015,Produksi batch kirim 2026-05-12
+MOV-00208,ING-013,2026-05-10,SCH-012,used,294,3536,Produksi batch kirim 2026-05-12
+MOV-00209,ING-013,2026-05-12,SCH-012,waste,25,3511,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00210,ING-014,2026-05-10,SCH-012,used,40,131,Produksi batch kirim 2026-05-12
+MOV-00211,ING-001,2026-05-13,SCH-013,used,3712,13120,Produksi batch kirim 2026-05-15
+MOV-00212,ING-002,2026-05-13,SCH-013,used,1060,5677,Produksi batch kirim 2026-05-15
+MOV-00213,ING-003,2026-05-13,SCH-013,used,748,1184,Produksi batch kirim 2026-05-15
+MOV-00214,ING-003,2026-05-15,SCH-013,waste,77,1107,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00215,ING-004,2026-05-13,SCH-013,used,1238,7026,Produksi batch kirim 2026-05-15
+MOV-00216,ING-005,2026-05-13,SCH-013,used,169,852,Produksi batch kirim 2026-05-15
+MOV-00217,ING-006,2026-05-12,SCH-013,in,5894,8549,Pembelian rutin supplier bahan baku
+MOV-00218,ING-006,2026-05-13,SCH-013,used,1074,7475,Produksi batch kirim 2026-05-15
+MOV-00219,ING-006,2026-05-15,SCH-013,waste,73,7402,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00220,ING-007,2026-05-13,SCH-013,used,985,6400,Produksi batch kirim 2026-05-15
+MOV-00221,ING-008,2026-05-13,SCH-013,used,544,1912,Produksi batch kirim 2026-05-15
+MOV-00222,ING-008,2026-05-15,SCH-013,waste,38,1874,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00223,ING-009,2026-05-13,SCH-013,used,765,4687,Produksi batch kirim 2026-05-15
+MOV-00224,ING-010,2026-05-13,SCH-013,used,216,1286,Produksi batch kirim 2026-05-15
+MOV-00225,ING-011,2026-05-13,SCH-013,used,142,761,Produksi batch kirim 2026-05-15
+MOV-00226,ING-012,2026-05-13,SCH-013,used,465,2550,Produksi batch kirim 2026-05-15
+MOV-00227,ING-013,2026-05-13,SCH-013,used,419,3092,Produksi batch kirim 2026-05-15
+MOV-00228,ING-014,2026-05-12,SCH-013,in,251,382,Pembelian rutin supplier bahan baku
+MOV-00229,ING-014,2026-05-13,SCH-013,used,44,338,Produksi batch kirim 2026-05-15
+MOV-00230,ING-001,2026-05-17,SCH-014,used,2694,10426,Produksi batch kirim 2026-05-19
+MOV-00231,ING-001,2026-05-19,SCH-014,out,216,10210,Pemakaian sampel konten / uji resep internal
+MOV-00232,ING-002,2026-05-17,SCH-014,used,596,5081,Produksi batch kirim 2026-05-19
+MOV-00233,ING-003,2026-05-16,SCH-014,in,2698,3805,Pembelian rutin supplier bahan baku
+MOV-00234,ING-003,2026-05-17,SCH-014,used,528,3277,Produksi batch kirim 2026-05-19
+MOV-00235,ING-004,2026-05-17,SCH-014,used,692,6334,Produksi batch kirim 2026-05-19
+MOV-00236,ING-005,2026-05-16,SCH-014,in,1286,2138,Pembelian rutin supplier bahan baku
+MOV-00237,ING-005,2026-05-17,SCH-014,used,110,2028,Produksi batch kirim 2026-05-19
+MOV-00238,ING-006,2026-05-17,SCH-014,used,690,6712,Produksi batch kirim 2026-05-19
+MOV-00239,ING-007,2026-05-17,SCH-014,used,527,5873,Produksi batch kirim 2026-05-19
+MOV-00240,ING-008,2026-05-16,SCH-014,in,3439,5313,Pembelian rutin supplier bahan baku
+MOV-00241,ING-008,2026-05-17,SCH-014,used,345,4968,Produksi batch kirim 2026-05-19
+MOV-00242,ING-009,2026-05-17,SCH-014,used,494,4193,Produksi batch kirim 2026-05-19
+MOV-00243,ING-010,2026-05-17,SCH-014,used,157,1129,Produksi batch kirim 2026-05-19
+MOV-00244,ING-011,2026-05-17,SCH-014,used,85,676,Produksi batch kirim 2026-05-19
+MOV-00245,ING-012,2026-05-17,SCH-014,used,303,2247,Produksi batch kirim 2026-05-19
+MOV-00246,ING-013,2026-05-17,SCH-014,used,236,2856,Produksi batch kirim 2026-05-19
+MOV-00247,ING-014,2026-05-17,SCH-014,used,31,307,Produksi batch kirim 2026-05-19
+MOV-00248,ING-001,2026-05-20,SCH-015,used,3707,6503,Produksi batch kirim 2026-05-22
+MOV-00249,ING-002,2026-05-20,SCH-015,used,957,4124,Produksi batch kirim 2026-05-22
+MOV-00250,ING-003,2026-05-20,SCH-015,used,721,2556,Produksi batch kirim 2026-05-22
+MOV-00251,ING-004,2026-05-20,SCH-015,used,1121,5213,Produksi batch kirim 2026-05-22
+MOV-00252,ING-004,2026-05-22,SCH-015,waste,25,5188,Kerusakan kemasan / tumpah saat persiapan
+MOV-00253,ING-005,2026-05-20,SCH-015,used,176,1852,Produksi batch kirim 2026-05-22
+MOV-00254,ING-006,2026-05-20,SCH-015,used,1038,5674,Produksi batch kirim 2026-05-22
+MOV-00255,ING-007,2026-05-20,SCH-015,used,891,4982,Produksi batch kirim 2026-05-22
+MOV-00256,ING-008,2026-05-20,SCH-015,used,525,4443,Produksi batch kirim 2026-05-22
+MOV-00257,ING-009,2026-05-20,SCH-015,used,740,3453,Produksi batch kirim 2026-05-22
+MOV-00258,ING-010,2026-05-20,SCH-015,used,243,886,Produksi batch kirim 2026-05-22
+MOV-00259,ING-011,2026-05-20,SCH-015,used,137,539,Produksi batch kirim 2026-05-22
+MOV-00260,ING-012,2026-05-20,SCH-015,used,468,1779,Produksi batch kirim 2026-05-22
+MOV-00261,ING-013,2026-05-20,SCH-015,used,404,2452,Produksi batch kirim 2026-05-22
+MOV-00262,ING-013,2026-05-22,SCH-015,waste,55,2397,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00263,ING-014,2026-05-20,SCH-015,used,49,258,Produksi batch kirim 2026-05-22
+MOV-00264,ING-001,2026-05-23,SCH-016,in,19973,26476,Pembelian rutin supplier bahan baku
+MOV-00265,ING-001,2026-05-24,SCH-016,used,3136,23340,Produksi batch kirim 2026-05-26
+MOV-00266,ING-002,2026-05-24,SCH-016,used,914,3210,Produksi batch kirim 2026-05-26
+MOV-00267,ING-003,2026-05-24,SCH-016,used,714,1842,Produksi batch kirim 2026-05-26
+MOV-00268,ING-003,2026-05-26,SCH-016,waste,114,1728,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00269,ING-004,2026-05-24,SCH-016,used,958,4230,Produksi batch kirim 2026-05-26
+MOV-00270,ING-005,2026-05-24,SCH-016,used,153,1699,Produksi batch kirim 2026-05-26
+MOV-00271,ING-006,2026-05-24,SCH-016,used,844,4830,Produksi batch kirim 2026-05-26
+MOV-00272,ING-007,2026-05-24,SCH-016,used,794,4188,Produksi batch kirim 2026-05-26
+MOV-00273,ING-008,2026-05-24,SCH-016,used,454,3989,Produksi batch kirim 2026-05-26
+MOV-00274,ING-009,2026-05-23,SCH-016,in,5516,8969,Pembelian rutin supplier bahan baku
+MOV-00275,ING-009,2026-05-24,SCH-016,used,765,8204,Produksi batch kirim 2026-05-26
+MOV-00276,ING-010,2026-05-23,SCH-016,in,1684,2570,Pembelian rutin supplier bahan baku
+MOV-00277,ING-010,2026-05-24,SCH-016,used,198,2372,Produksi batch kirim 2026-05-26
+MOV-00278,ING-010,2026-05-26,SCH-016,waste,6,2366,Kerusakan kemasan / tumpah saat persiapan
+MOV-00279,ING-011,2026-05-23,SCH-016,in,1093,1632,Pembelian rutin supplier bahan baku
+MOV-00280,ING-011,2026-05-24,SCH-016,used,119,1513,Produksi batch kirim 2026-05-26
+MOV-00281,ING-012,2026-05-23,SCH-016,in,3218,4997,Pembelian rutin supplier bahan baku
+MOV-00282,ING-012,2026-05-24,SCH-016,used,373,4624,Produksi batch kirim 2026-05-26
+MOV-00283,ING-013,2026-05-24,SCH-016,used,325,2072,Produksi batch kirim 2026-05-26
+MOV-00284,ING-014,2026-05-24,SCH-016,used,36,222,Produksi batch kirim 2026-05-26
+MOV-00285,ING-001,2026-05-27,SCH-017,used,4024,19316,Produksi batch kirim 2026-05-29
+MOV-00286,ING-002,2026-05-26,SCH-017,in,6607,9817,Pembelian rutin supplier bahan baku
+MOV-00287,ING-002,2026-05-27,SCH-017,used,1089,8728,Produksi batch kirim 2026-05-29
+MOV-00288,ING-003,2026-05-26,SCH-017,in,3180,4908,Pembelian rutin supplier bahan baku
+MOV-00289,ING-003,2026-05-27,SCH-017,used,907,4001,Produksi batch kirim 2026-05-29
+MOV-00290,ING-004,2026-05-26,SCH-017,in,9910,14140,Pembelian rutin supplier bahan baku
+MOV-00291,ING-004,2026-05-27,SCH-017,used,1257,12883,Produksi batch kirim 2026-05-29
+MOV-00292,ING-005,2026-05-27,SCH-017,used,208,1491,Produksi batch kirim 2026-05-29
+MOV-00293,ING-006,2026-05-27,SCH-017,used,1241,3589,Produksi batch kirim 2026-05-29
+MOV-00294,ING-007,2026-05-27,SCH-017,used,1009,3179,Produksi batch kirim 2026-05-29
+MOV-00295,ING-008,2026-05-27,SCH-017,used,589,3400,Produksi batch kirim 2026-05-29
+MOV-00296,ING-009,2026-05-27,SCH-017,used,801,7403,Produksi batch kirim 2026-05-29
+MOV-00297,ING-010,2026-05-27,SCH-017,used,259,2107,Produksi batch kirim 2026-05-29
+MOV-00298,ING-011,2026-05-27,SCH-017,used,141,1372,Produksi batch kirim 2026-05-29
+MOV-00299,ING-012,2026-05-27,SCH-017,used,540,4084,Produksi batch kirim 2026-05-29
+MOV-00300,ING-013,2026-05-27,SCH-017,used,490,1582,Produksi batch kirim 2026-05-29
+MOV-00301,ING-014,2026-05-27,SCH-017,used,49,173,Produksi batch kirim 2026-05-29
+MOV-00302,ING-001,2026-05-31,SCH-018,used,3543,15773,Produksi batch kirim 2026-06-02
+MOV-00303,ING-002,2026-05-31,SCH-018,used,922,7806,Produksi batch kirim 2026-06-02
+MOV-00304,ING-003,2026-05-31,SCH-018,used,728,3273,Produksi batch kirim 2026-06-02
+MOV-00305,ING-003,2026-06-02,SCH-018,waste,75,3198,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00306,ING-004,2026-05-31,SCH-018,used,1159,11724,Produksi batch kirim 2026-06-02
+MOV-00307,ING-005,2026-05-31,SCH-018,used,175,1316,Produksi batch kirim 2026-06-02
+MOV-00308,ING-006,2026-05-30,SCH-018,in,6443,10032,Pembelian rutin supplier bahan baku
+MOV-00309,ING-006,2026-05-31,SCH-018,used,989,9043,Produksi batch kirim 2026-06-02
+MOV-00310,ING-007,2026-05-31,SCH-018,used,871,2308,Produksi batch kirim 2026-06-02
+MOV-00311,ING-007,2026-06-02,SCH-018,waste,100,2208,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00312,ING-008,2026-05-31,SCH-018,used,490,2910,Produksi batch kirim 2026-06-02
+MOV-00313,ING-009,2026-05-31,SCH-018,used,739,6664,Produksi batch kirim 2026-06-02
+MOV-00314,ING-010,2026-05-31,SCH-018,used,208,1899,Produksi batch kirim 2026-06-02
+MOV-00315,ING-011,2026-05-31,SCH-018,used,121,1251,Produksi batch kirim 2026-06-02
+MOV-00316,ING-012,2026-05-31,SCH-018,used,422,3662,Produksi batch kirim 2026-06-02
+MOV-00317,ING-013,2026-05-30,SCH-018,in,2692,4274,Pembelian rutin supplier bahan baku
+MOV-00318,ING-013,2026-05-31,SCH-018,used,421,3853,Produksi batch kirim 2026-06-02
+MOV-00319,ING-014,2026-05-31,SCH-018,used,38,135,Produksi batch kirim 2026-06-02
+MOV-00320,ING-001,2026-06-03,SCH-019,used,5491,10282,Produksi batch kirim 2026-06-05
+MOV-00321,ING-002,2026-06-03,SCH-019,used,1422,6384,Produksi batch kirim 2026-06-05
+MOV-00322,ING-002,2026-06-05,SCH-019,out,114,6270,Pemakaian sampel konten / uji resep internal
+MOV-00323,ING-003,2026-06-03,SCH-019,used,960,2238,Produksi batch kirim 2026-06-05
+MOV-00324,ING-004,2026-06-03,SCH-019,used,1365,10359,Produksi batch kirim 2026-06-05
+MOV-00325,ING-005,2026-06-03,SCH-019,used,246,1070,Produksi batch kirim 2026-06-05
+MOV-00326,ING-006,2026-06-03,SCH-019,used,1583,7460,Produksi batch kirim 2026-06-05
+MOV-00327,ING-007,2026-06-02,SCH-019,in,4347,6555,Pembelian rutin supplier bahan baku
+MOV-00328,ING-007,2026-06-03,SCH-019,used,1258,5297,Produksi batch kirim 2026-06-05
+MOV-00329,ING-008,2026-06-03,SCH-019,used,707,2203,Produksi batch kirim 2026-06-05
+MOV-00330,ING-009,2026-06-03,SCH-019,used,1172,5492,Produksi batch kirim 2026-06-05
+MOV-00331,ING-010,2026-06-03,SCH-019,used,322,1577,Produksi batch kirim 2026-06-05
+MOV-00332,ING-011,2026-06-03,SCH-019,used,181,1070,Produksi batch kirim 2026-06-05
+MOV-00333,ING-012,2026-06-03,SCH-019,used,655,3007,Produksi batch kirim 2026-06-05
+MOV-00334,ING-013,2026-06-03,SCH-019,used,584,3269,Produksi batch kirim 2026-06-05
+MOV-00335,ING-014,2026-06-02,SCH-019,in,266,401,Pembelian rutin supplier bahan baku
+MOV-00336,ING-014,2026-06-03,SCH-019,used,65,336,Produksi batch kirim 2026-06-05
+MOV-00337,ING-001,2026-06-07,SCH-020,used,2838,7444,Produksi batch kirim 2026-06-09
+MOV-00338,ING-002,2026-06-07,SCH-020,used,763,5507,Produksi batch kirim 2026-06-09
+MOV-00339,ING-003,2026-06-07,SCH-020,used,547,1691,Produksi batch kirim 2026-06-09
+MOV-00340,ING-004,2026-06-07,SCH-020,used,775,9584,Produksi batch kirim 2026-06-09
+MOV-00341,ING-005,2026-06-07,SCH-020,used,131,939,Produksi batch kirim 2026-06-09
+MOV-00342,ING-006,2026-06-07,SCH-020,used,738,6722,Produksi batch kirim 2026-06-09
+MOV-00343,ING-007,2026-06-07,SCH-020,used,670,4627,Produksi batch kirim 2026-06-09
+MOV-00344,ING-007,2026-06-09,SCH-020,waste,74,4553,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00345,ING-008,2026-06-07,SCH-020,used,428,1775,Produksi batch kirim 2026-06-09
+MOV-00346,ING-008,2026-06-09,SCH-020,waste,60,1715,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00347,ING-009,2026-06-07,SCH-020,used,613,4879,Produksi batch kirim 2026-06-09
+MOV-00348,ING-010,2026-06-07,SCH-020,used,158,1419,Produksi batch kirim 2026-06-09
+MOV-00349,ING-011,2026-06-07,SCH-020,used,97,973,Produksi batch kirim 2026-06-09
+MOV-00350,ING-012,2026-06-07,SCH-020,used,363,2644,Produksi batch kirim 2026-06-09
+MOV-00351,ING-013,2026-06-07,SCH-020,used,309,2960,Produksi batch kirim 2026-06-09
+MOV-00352,ING-013,2026-06-09,SCH-020,waste,44,2916,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00353,ING-014,2026-06-07,SCH-020,used,32,304,Produksi batch kirim 2026-06-09
+MOV-00354,ING-001,2026-06-09,SCH-021,in,13064,20508,Pembelian rutin supplier bahan baku
+MOV-00355,ING-001,2026-06-10,SCH-021,used,3557,16951,Produksi batch kirim 2026-06-12
+MOV-00356,ING-001,2026-06-12,SCH-021,waste,118,16833,Kerusakan kemasan / tumpah saat persiapan
+MOV-00357,ING-002,2026-06-10,SCH-021,used,995,4512,Produksi batch kirim 2026-06-12
+MOV-00358,ING-003,2026-06-09,SCH-021,in,3188,4879,Pembelian rutin supplier bahan baku
+MOV-00359,ING-003,2026-06-10,SCH-021,used,770,4109,Produksi batch kirim 2026-06-12
+MOV-00360,ING-004,2026-06-10,SCH-021,used,980,8604,Produksi batch kirim 2026-06-12
+MOV-00361,ING-004,2026-06-12,SCH-021,waste,23,8581,Kerusakan kemasan / tumpah saat persiapan
+MOV-00362,ING-005,2026-06-10,SCH-021,used,171,768,Produksi batch kirim 2026-06-12
+MOV-00363,ING-006,2026-06-10,SCH-021,used,999,5723,Produksi batch kirim 2026-06-12
+MOV-00364,ING-007,2026-06-10,SCH-021,used,870,3683,Produksi batch kirim 2026-06-12
+MOV-00365,ING-008,2026-06-09,SCH-021,in,3585,5300,Pembelian rutin supplier bahan baku
+MOV-00366,ING-008,2026-06-10,SCH-021,used,576,4724,Produksi batch kirim 2026-06-12
+MOV-00367,ING-009,2026-06-10,SCH-021,used,766,4113,Produksi batch kirim 2026-06-12
+MOV-00368,ING-010,2026-06-10,SCH-021,used,207,1212,Produksi batch kirim 2026-06-12
+MOV-00369,ING-011,2026-06-10,SCH-021,used,130,843,Produksi batch kirim 2026-06-12
+MOV-00370,ING-012,2026-06-10,SCH-021,used,416,2228,Produksi batch kirim 2026-06-12
+MOV-00371,ING-013,2026-06-10,SCH-021,used,386,2530,Produksi batch kirim 2026-06-12
+MOV-00372,ING-014,2026-06-10,SCH-021,used,48,256,Produksi batch kirim 2026-06-12
+MOV-00373,ING-001,2026-06-14,SCH-022,used,2808,14025,Produksi batch kirim 2026-06-16
+MOV-00374,ING-002,2026-06-14,SCH-022,used,737,3775,Produksi batch kirim 2026-06-16
+MOV-00375,ING-003,2026-06-14,SCH-022,used,592,3517,Produksi batch kirim 2026-06-16
+MOV-00376,ING-004,2026-06-14,SCH-022,used,855,7726,Produksi batch kirim 2026-06-16
+MOV-00377,ING-005,2026-06-13,SCH-022,in,1639,2407,Pembelian rutin supplier bahan baku
+MOV-00378,ING-005,2026-06-14,SCH-022,used,146,2261,Produksi batch kirim 2026-06-16
+MOV-00379,ING-005,2026-06-16,SCH-022,out,12,2249,Pemakaian sampel konten / uji resep internal
+MOV-00380,ING-006,2026-06-14,SCH-022,used,904,4819,Produksi batch kirim 2026-06-16
+MOV-00381,ING-007,2026-06-14,SCH-022,used,766,2917,Produksi batch kirim 2026-06-16
+MOV-00382,ING-007,2026-06-16,SCH-022,waste,64,2853,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00383,ING-008,2026-06-14,SCH-022,used,436,4288,Produksi batch kirim 2026-06-16
+MOV-00384,ING-008,2026-06-16,SCH-022,waste,39,4249,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00385,ING-009,2026-06-14,SCH-022,used,644,3469,Produksi batch kirim 2026-06-16
+MOV-00386,ING-010,2026-06-14,SCH-022,used,176,1036,Produksi batch kirim 2026-06-16
+MOV-00387,ING-011,2026-06-14,SCH-022,used,118,725,Produksi batch kirim 2026-06-16
+MOV-00388,ING-012,2026-06-14,SCH-022,used,353,1875,Produksi batch kirim 2026-06-16
+MOV-00389,ING-013,2026-06-14,SCH-022,used,301,2229,Produksi batch kirim 2026-06-16
+MOV-00390,ING-014,2026-06-14,SCH-022,used,32,224,Produksi batch kirim 2026-06-16
+MOV-00391,ING-001,2026-06-17,SCH-023,used,4344,9681,Produksi batch kirim 2026-06-19
+MOV-00392,ING-002,2026-06-17,SCH-023,used,1029,2746,Produksi batch kirim 2026-06-19
+MOV-00393,ING-003,2026-06-17,SCH-023,used,899,2618,Produksi batch kirim 2026-06-19
+MOV-00394,ING-003,2026-06-19,SCH-023,out,72,2546,Pemakaian sampel konten / uji resep internal
+MOV-00395,ING-004,2026-06-17,SCH-023,used,1130,6596,Produksi batch kirim 2026-06-19
+MOV-00396,ING-005,2026-06-17,SCH-023,used,177,2072,Produksi batch kirim 2026-06-19
+MOV-00397,ING-006,2026-06-17,SCH-023,used,1029,3790,Produksi batch kirim 2026-06-19
+MOV-00398,ING-007,2026-06-17,SCH-023,used,991,1862,Produksi batch kirim 2026-06-19
+MOV-00399,ING-008,2026-06-17,SCH-023,used,521,3728,Produksi batch kirim 2026-06-19
+MOV-00400,ING-009,2026-06-16,SCH-023,in,6636,10105,Pembelian rutin supplier bahan baku
+MOV-00401,ING-009,2026-06-17,SCH-023,used,849,9256,Produksi batch kirim 2026-06-19
+MOV-00402,ING-010,2026-06-17,SCH-023,used,249,787,Produksi batch kirim 2026-06-19
+MOV-00403,ING-011,2026-06-17,SCH-023,used,143,582,Produksi batch kirim 2026-06-19
+MOV-00404,ING-012,2026-06-17,SCH-023,used,432,1443,Produksi batch kirim 2026-06-19
+MOV-00405,ING-013,2026-06-17,SCH-023,used,408,1821,Produksi batch kirim 2026-06-19
+MOV-00406,ING-014,2026-06-17,SCH-023,used,52,172,Produksi batch kirim 2026-06-19
+MOV-00407,ING-001,2026-06-21,SCH-024,used,2490,7191,Produksi batch kirim 2026-06-23
+MOV-00408,ING-002,2026-06-20,SCH-024,in,7913,10659,Pembelian rutin supplier bahan baku
+MOV-00409,ING-002,2026-06-21,SCH-024,used,668,9991,Produksi batch kirim 2026-06-23
+MOV-00410,ING-003,2026-06-21,SCH-024,used,554,1992,Produksi batch kirim 2026-06-23
+MOV-00411,ING-004,2026-06-21,SCH-024,used,676,5920,Produksi batch kirim 2026-06-23
+MOV-00412,ING-005,2026-06-21,SCH-024,used,102,1970,Produksi batch kirim 2026-06-23
+MOV-00413,ING-006,2026-06-21,SCH-024,used,748,3042,Produksi batch kirim 2026-06-23
+MOV-00414,ING-007,2026-06-20,SCH-024,in,4660,6522,Pembelian rutin supplier bahan baku
+MOV-00415,ING-007,2026-06-21,SCH-024,used,560,5962,Produksi batch kirim 2026-06-23
+MOV-00416,ING-007,2026-06-23,SCH-024,out,45,5917,Pemakaian sampel konten / uji resep internal
+MOV-00417,ING-008,2026-06-21,SCH-024,used,302,3426,Produksi batch kirim 2026-06-23
+MOV-00418,ING-009,2026-06-21,SCH-024,used,474,8782,Produksi batch kirim 2026-06-23
+MOV-00419,ING-010,2026-06-20,SCH-024,in,1682,2469,Pembelian rutin supplier bahan baku
+MOV-00420,ING-010,2026-06-21,SCH-024,used,145,2324,Produksi batch kirim 2026-06-23
+MOV-00421,ING-011,2026-06-21,SCH-024,used,87,495,Produksi batch kirim 2026-06-23
+MOV-00422,ING-012,2026-06-20,SCH-024,in,3153,4596,Pembelian rutin supplier bahan baku
+MOV-00423,ING-012,2026-06-21,SCH-024,used,308,4288,Produksi batch kirim 2026-06-23
+MOV-00424,ING-013,2026-06-21,SCH-024,used,281,1540,Produksi batch kirim 2026-06-23
+MOV-00425,ING-013,2026-06-23,SCH-024,waste,29,1511,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00426,ING-014,2026-06-21,SCH-024,used,30,142,Produksi batch kirim 2026-06-23
+MOV-00427,ING-001,2026-06-23,SCH-025,in,15103,22294,Pembelian rutin supplier bahan baku
+MOV-00428,ING-001,2026-06-24,SCH-025,used,4455,17839,Produksi batch kirim 2026-06-26
+MOV-00429,ING-002,2026-06-24,SCH-025,used,1347,8644,Produksi batch kirim 2026-06-26
+MOV-00430,ING-003,2026-06-24,SCH-025,used,1088,904,Produksi batch kirim 2026-06-26
+MOV-00431,ING-004,2026-06-24,SCH-025,used,1504,4416,Produksi batch kirim 2026-06-26
+MOV-00432,ING-005,2026-06-24,SCH-025,used,246,1724,Produksi batch kirim 2026-06-26
+MOV-00433,ING-006,2026-06-23,SCH-025,in,7222,10264,Pembelian rutin supplier bahan baku
+MOV-00434,ING-006,2026-06-24,SCH-025,used,1342,8922,Produksi batch kirim 2026-06-26
+MOV-00435,ING-007,2026-06-24,SCH-025,used,1169,4748,Produksi batch kirim 2026-06-26
+MOV-00436,ING-007,2026-06-26,SCH-025,waste,186,4562,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00437,ING-008,2026-06-24,SCH-025,used,676,2750,Produksi batch kirim 2026-06-26
+MOV-00438,ING-008,2026-06-26,SCH-025,waste,90,2660,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00439,ING-009,2026-06-24,SCH-025,used,1018,7764,Produksi batch kirim 2026-06-26
+MOV-00440,ING-010,2026-06-24,SCH-025,used,262,2062,Produksi batch kirim 2026-06-26
+MOV-00441,ING-011,2026-06-23,SCH-025,in,892,1387,Pembelian rutin supplier bahan baku
+MOV-00442,ING-011,2026-06-24,SCH-025,used,183,1204,Produksi batch kirim 2026-06-26
+MOV-00443,ING-012,2026-06-24,SCH-025,used,619,3669,Produksi batch kirim 2026-06-26
+MOV-00444,ING-013,2026-06-23,SCH-025,in,3355,4866,Pembelian rutin supplier bahan baku
+MOV-00445,ING-013,2026-06-24,SCH-025,used,563,4303,Produksi batch kirim 2026-06-26
+MOV-00446,ING-014,2026-06-23,SCH-025,in,260,402,Pembelian rutin supplier bahan baku
+MOV-00447,ING-014,2026-06-24,SCH-025,used,61,341,Produksi batch kirim 2026-06-26
+MOV-00448,ING-001,2026-06-28,SCH-026,used,3085,14754,Produksi batch kirim 2026-06-30
+MOV-00449,ING-002,2026-06-28,SCH-026,used,911,7733,Produksi batch kirim 2026-06-30
+MOV-00450,ING-003,2026-06-27,SCH-026,in,3334,4238,Pembelian rutin supplier bahan baku
+MOV-00451,ING-003,2026-06-28,SCH-026,used,728,3510,Produksi batch kirim 2026-06-30
+MOV-00452,ING-004,2026-06-27,SCH-026,in,8177,12593,Pembelian rutin supplier bahan baku
+MOV-00453,ING-004,2026-06-28,SCH-026,used,924,11669,Produksi batch kirim 2026-06-30
+MOV-00454,ING-005,2026-06-28,SCH-026,used,160,1564,Produksi batch kirim 2026-06-30
+MOV-00455,ING-006,2026-06-28,SCH-026,used,898,8024,Produksi batch kirim 2026-06-30
+MOV-00456,ING-007,2026-06-28,SCH-026,used,738,3824,Produksi batch kirim 2026-06-30
+MOV-00457,ING-007,2026-06-30,SCH-026,waste,214,3610,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00458,ING-008,2026-06-28,SCH-026,used,496,2164,Produksi batch kirim 2026-06-30
+MOV-00459,ING-009,2026-06-28,SCH-026,used,702,7062,Produksi batch kirim 2026-06-30
+MOV-00460,ING-010,2026-06-28,SCH-026,used,216,1846,Produksi batch kirim 2026-06-30
+MOV-00461,ING-011,2026-06-28,SCH-026,used,126,1078,Produksi batch kirim 2026-06-30
+MOV-00462,ING-012,2026-06-28,SCH-026,used,386,3283,Produksi batch kirim 2026-06-30
+MOV-00463,ING-013,2026-06-28,SCH-026,used,364,3939,Produksi batch kirim 2026-06-30
+MOV-00464,ING-013,2026-06-30,SCH-026,waste,81,3858,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00465,ING-014,2026-06-28,SCH-026,used,45,296,Produksi batch kirim 2026-06-30
+MOV-00466,ING-001,2026-07-01,SCH-027,used,4467,10287,Produksi batch kirim 2026-07-03
+MOV-00467,ING-002,2026-07-01,SCH-027,used,1170,6563,Produksi batch kirim 2026-07-03
+MOV-00468,ING-003,2026-07-01,SCH-027,used,1100,2410,Produksi batch kirim 2026-07-03
+MOV-00469,ING-004,2026-07-01,SCH-027,used,1573,10096,Produksi batch kirim 2026-07-03
+MOV-00470,ING-005,2026-07-01,SCH-027,used,246,1318,Produksi batch kirim 2026-07-03
+MOV-00471,ING-006,2026-07-01,SCH-027,used,1489,6535,Produksi batch kirim 2026-07-03
+MOV-00472,ING-007,2026-07-01,SCH-027,used,1059,2551,Produksi batch kirim 2026-07-03
+MOV-00473,ING-007,2026-07-03,SCH-027,waste,106,2445,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00474,ING-008,2026-07-01,SCH-027,used,719,1445,Produksi batch kirim 2026-07-03
+MOV-00475,ING-008,2026-07-03,SCH-027,waste,50,1395,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00476,ING-009,2026-07-01,SCH-027,used,966,6096,Produksi batch kirim 2026-07-03
+MOV-00477,ING-009,2026-07-03,SCH-027,waste,31,6065,Kerusakan kemasan / tumpah saat persiapan
+MOV-00478,ING-010,2026-07-01,SCH-027,used,285,1561,Produksi batch kirim 2026-07-03
+MOV-00479,ING-011,2026-07-01,SCH-027,used,185,893,Produksi batch kirim 2026-07-03
+MOV-00480,ING-012,2026-07-01,SCH-027,used,638,2645,Produksi batch kirim 2026-07-03
+MOV-00481,ING-013,2026-07-01,SCH-027,used,544,3314,Produksi batch kirim 2026-07-03
+MOV-00482,ING-014,2026-07-01,SCH-027,used,60,236,Produksi batch kirim 2026-07-03
+MOV-00483,ING-001,2026-07-05,SCH-028,used,2853,7434,Produksi batch kirim 2026-07-07
+MOV-00484,ING-002,2026-07-05,SCH-028,used,733,5830,Produksi batch kirim 2026-07-07
+MOV-00485,ING-003,2026-07-05,SCH-028,used,601,1809,Produksi batch kirim 2026-07-07
+MOV-00486,ING-004,2026-07-05,SCH-028,used,780,9316,Produksi batch kirim 2026-07-07
+MOV-00487,ING-005,2026-07-05,SCH-028,used,133,1185,Produksi batch kirim 2026-07-07
+MOV-00488,ING-006,2026-07-05,SCH-028,used,759,5776,Produksi batch kirim 2026-07-07
+MOV-00489,ING-006,2026-07-07,SCH-028,waste,232,5544,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00490,ING-007,2026-07-04,SCH-028,in,4848,7293,Pembelian rutin supplier bahan baku
+MOV-00491,ING-007,2026-07-05,SCH-028,used,685,6608,Produksi batch kirim 2026-07-07
+MOV-00492,ING-007,2026-07-07,SCH-028,waste,157,6451,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00493,ING-008,2026-07-04,SCH-028,in,4296,5691,Pembelian rutin supplier bahan baku
+MOV-00494,ING-008,2026-07-05,SCH-028,used,437,5254,Produksi batch kirim 2026-07-07
+MOV-00495,ING-009,2026-07-05,SCH-028,used,669,5396,Produksi batch kirim 2026-07-07
+MOV-00496,ING-010,2026-07-05,SCH-028,used,187,1374,Produksi batch kirim 2026-07-07
+MOV-00497,ING-011,2026-07-05,SCH-028,used,103,790,Produksi batch kirim 2026-07-07
+MOV-00498,ING-012,2026-07-05,SCH-028,used,343,2302,Produksi batch kirim 2026-07-07
+MOV-00499,ING-013,2026-07-05,SCH-028,used,280,3034,Produksi batch kirim 2026-07-07
+MOV-00500,ING-013,2026-07-07,SCH-028,waste,58,2976,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00501,ING-014,2026-07-05,SCH-028,used,38,198,Produksi batch kirim 2026-07-07
+MOV-00502,ING-001,2026-07-07,SCH-029,in,17398,24832,Pembelian rutin supplier bahan baku
+MOV-00503,ING-001,2026-07-08,SCH-029,used,4276,20556,Produksi batch kirim 2026-07-10
+MOV-00504,ING-002,2026-07-08,SCH-029,used,1099,4731,Produksi batch kirim 2026-07-10
+MOV-00505,ING-002,2026-07-10,SCH-029,out,88,4643,Pemakaian sampel konten / uji resep internal
+MOV-00506,ING-003,2026-07-08,SCH-029,used,805,1004,Produksi batch kirim 2026-07-10
+MOV-00507,ING-003,2026-07-10,SCH-029,waste,70,934,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00508,ING-004,2026-07-08,SCH-029,used,1058,8258,Produksi batch kirim 2026-07-10
+MOV-00509,ING-005,2026-07-08,SCH-029,used,183,1002,Produksi batch kirim 2026-07-10
+MOV-00510,ING-006,2026-07-08,SCH-029,used,1018,4526,Produksi batch kirim 2026-07-10
+MOV-00511,ING-007,2026-07-08,SCH-029,used,814,5637,Produksi batch kirim 2026-07-10
+MOV-00512,ING-007,2026-07-10,SCH-029,waste,57,5580,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00513,ING-008,2026-07-08,SCH-029,used,516,4738,Produksi batch kirim 2026-07-10
+MOV-00514,ING-009,2026-07-08,SCH-029,used,839,4557,Produksi batch kirim 2026-07-10
+MOV-00515,ING-010,2026-07-08,SCH-029,used,215,1159,Produksi batch kirim 2026-07-10
+MOV-00516,ING-011,2026-07-08,SCH-029,used,142,648,Produksi batch kirim 2026-07-10
+MOV-00517,ING-012,2026-07-08,SCH-029,used,475,1827,Produksi batch kirim 2026-07-10
+MOV-00518,ING-013,2026-07-08,SCH-029,used,453,2523,Produksi batch kirim 2026-07-10
+MOV-00519,ING-014,2026-07-08,SCH-029,used,48,150,Produksi batch kirim 2026-07-10
+MOV-00520,ING-001,2026-07-12,SCH-030,used,2953,17603,Produksi batch kirim 2026-07-14
+MOV-00521,ING-002,2026-07-12,SCH-030,used,780,3863,Produksi batch kirim 2026-07-14
+MOV-00522,ING-003,2026-07-11,SCH-030,in,2750,3684,Pembelian rutin supplier bahan baku
+MOV-00523,ING-003,2026-07-12,SCH-030,used,663,3021,Produksi batch kirim 2026-07-14
+MOV-00524,ING-004,2026-07-12,SCH-030,used,792,7466,Produksi batch kirim 2026-07-14
+MOV-00525,ING-005,2026-07-12,SCH-030,used,124,878,Produksi batch kirim 2026-07-14
+MOV-00526,ING-006,2026-07-12,SCH-030,used,721,3805,Produksi batch kirim 2026-07-14
+MOV-00527,ING-007,2026-07-12,SCH-030,used,700,4880,Produksi batch kirim 2026-07-14
+MOV-00528,ING-007,2026-07-14,SCH-030,waste,81,4799,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00529,ING-008,2026-07-12,SCH-030,used,406,4332,Produksi batch kirim 2026-07-14
+MOV-00530,ING-008,2026-07-14,SCH-030,waste,28,4304,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00531,ING-009,2026-07-12,SCH-030,used,584,3973,Produksi batch kirim 2026-07-14
+MOV-00532,ING-009,2026-07-14,SCH-030,out,47,3926,Pemakaian sampel konten / uji resep internal
+MOV-00533,ING-010,2026-07-12,SCH-030,used,185,974,Produksi batch kirim 2026-07-14
+MOV-00534,ING-011,2026-07-12,SCH-030,used,108,540,Produksi batch kirim 2026-07-14
+MOV-00535,ING-011,2026-07-14,SCH-030,out,9,531,Pemakaian sampel konten / uji resep internal
+MOV-00536,ING-012,2026-07-12,SCH-030,used,330,1497,Produksi batch kirim 2026-07-14
+MOV-00537,ING-013,2026-07-12,SCH-030,used,322,2201,Produksi batch kirim 2026-07-14
+MOV-00538,ING-014,2026-07-12,SCH-030,used,32,118,Produksi batch kirim 2026-07-14
+MOV-00539,ING-001,2026-07-15,SCH-031,used,3318,14285,Produksi batch kirim 2026-07-17
+MOV-00540,ING-002,2026-07-15,SCH-031,used,989,2874,Produksi batch kirim 2026-07-17
+MOV-00541,ING-002,2026-07-17,SCH-031,out,79,2795,Pemakaian sampel konten / uji resep internal
+MOV-00542,ING-003,2026-07-15,SCH-031,used,751,2270,Produksi batch kirim 2026-07-17
+MOV-00543,ING-003,2026-07-17,SCH-031,out,60,2210,Pemakaian sampel konten / uji resep internal
+MOV-00544,ING-004,2026-07-15,SCH-031,used,1105,6361,Produksi batch kirim 2026-07-17
+MOV-00545,ING-005,2026-07-14,SCH-031,in,1703,2581,Pembelian rutin supplier bahan baku
+MOV-00546,ING-005,2026-07-15,SCH-031,used,178,2403,Produksi batch kirim 2026-07-17
+MOV-00547,ING-006,2026-07-15,SCH-031,used,954,2851,Produksi batch kirim 2026-07-17
+MOV-00548,ING-007,2026-07-15,SCH-031,used,828,3971,Produksi batch kirim 2026-07-17
+MOV-00549,ING-008,2026-07-15,SCH-031,used,552,3752,Produksi batch kirim 2026-07-17
+MOV-00550,ING-009,2026-07-15,SCH-031,used,698,3228,Produksi batch kirim 2026-07-17
+MOV-00551,ING-010,2026-07-15,SCH-031,used,194,780,Produksi batch kirim 2026-07-17
+MOV-00552,ING-011,2026-07-14,SCH-031,in,820,1351,Pembelian rutin supplier bahan baku
+MOV-00553,ING-011,2026-07-15,SCH-031,used,119,1232,Produksi batch kirim 2026-07-17
+MOV-00554,ING-012,2026-07-14,SCH-031,in,3398,4895,Pembelian rutin supplier bahan baku
+MOV-00555,ING-012,2026-07-15,SCH-031,used,417,4478,Produksi batch kirim 2026-07-17
+MOV-00556,ING-013,2026-07-15,SCH-031,used,369,1832,Produksi batch kirim 2026-07-17
+MOV-00557,ING-013,2026-07-17,SCH-031,out,30,1802,Pemakaian sampel konten / uji resep internal
+MOV-00558,ING-013,2026-07-17,SCH-031,waste,48,1754,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00559,ING-014,2026-07-14,SCH-031,in,203,321,Pembelian rutin supplier bahan baku
+MOV-00560,ING-014,2026-07-15,SCH-031,used,46,275,Produksi batch kirim 2026-07-17
+MOV-00561,ING-001,2026-07-19,SCH-032,used,3217,11068,Produksi batch kirim 2026-07-21
+MOV-00562,ING-002,2026-07-18,SCH-032,in,7944,10739,Pembelian rutin supplier bahan baku
+MOV-00563,ING-002,2026-07-19,SCH-032,used,812,9927,Produksi batch kirim 2026-07-21
+MOV-00564,ING-003,2026-07-19,SCH-032,used,679,1531,Produksi batch kirim 2026-07-21
+MOV-00565,ING-004,2026-07-19,SCH-032,used,857,5504,Produksi batch kirim 2026-07-21
+MOV-00566,ING-005,2026-07-19,SCH-032,used,165,2238,Produksi batch kirim 2026-07-21
+MOV-00567,ING-006,2026-07-18,SCH-032,in,7283,10134,Pembelian rutin supplier bahan baku
+MOV-00568,ING-006,2026-07-19,SCH-032,used,976,9158,Produksi batch kirim 2026-07-21
+MOV-00569,ING-007,2026-07-19,SCH-032,used,733,3238,Produksi batch kirim 2026-07-21
+MOV-00570,ING-007,2026-07-21,SCH-032,out,59,3179,Pemakaian sampel konten / uji resep internal
+MOV-00571,ING-008,2026-07-19,SCH-032,used,470,3282,Produksi batch kirim 2026-07-21
+MOV-00572,ING-009,2026-07-18,SCH-032,in,5324,8552,Pembelian rutin supplier bahan baku
+MOV-00573,ING-009,2026-07-19,SCH-032,used,632,7920,Produksi batch kirim 2026-07-21
+MOV-00574,ING-010,2026-07-18,SCH-032,in,1747,2527,Pembelian rutin supplier bahan baku
+MOV-00575,ING-010,2026-07-19,SCH-032,used,197,2330,Produksi batch kirim 2026-07-21
+MOV-00576,ING-011,2026-07-19,SCH-032,used,119,1113,Produksi batch kirim 2026-07-21
+MOV-00577,ING-012,2026-07-19,SCH-032,used,349,4129,Produksi batch kirim 2026-07-21
+MOV-00578,ING-013,2026-07-18,SCH-032,in,3753,5507,Pembelian rutin supplier bahan baku
+MOV-00579,ING-013,2026-07-19,SCH-032,used,361,5146,Produksi batch kirim 2026-07-21
+MOV-00580,ING-013,2026-07-21,SCH-032,waste,26,5120,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00581,ING-014,2026-07-19,SCH-032,used,35,240,Produksi batch kirim 2026-07-21
+MOV-00582,ING-001,2026-07-22,SCH-033,used,3660,7408,Produksi batch kirim 2026-07-24
+MOV-00583,ING-001,2026-07-24,SCH-033,out,293,7115,Pemakaian sampel konten / uji resep internal
+MOV-00584,ING-002,2026-07-22,SCH-033,used,974,8953,Produksi batch kirim 2026-07-24
+MOV-00585,ING-003,2026-07-21,SCH-033,in,2601,4132,Pembelian rutin supplier bahan baku
+MOV-00586,ING-003,2026-07-22,SCH-033,used,800,3332,Produksi batch kirim 2026-07-24
+MOV-00587,ING-004,2026-07-22,SCH-033,used,1177,4327,Produksi batch kirim 2026-07-24
+MOV-00588,ING-005,2026-07-22,SCH-033,used,159,2079,Produksi batch kirim 2026-07-24
+MOV-00589,ING-006,2026-07-22,SCH-033,used,1146,8012,Produksi batch kirim 2026-07-24
+MOV-00590,ING-007,2026-07-22,SCH-033,used,775,2404,Produksi batch kirim 2026-07-24
+MOV-00591,ING-008,2026-07-22,SCH-033,used,576,2706,Produksi batch kirim 2026-07-24
+MOV-00592,ING-008,2026-07-24,SCH-033,waste,92,2614,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00593,ING-009,2026-07-22,SCH-033,used,777,7143,Produksi batch kirim 2026-07-24
+MOV-00594,ING-010,2026-07-22,SCH-033,used,202,2128,Produksi batch kirim 2026-07-24
+MOV-00595,ING-011,2026-07-22,SCH-033,used,144,969,Produksi batch kirim 2026-07-24
+MOV-00596,ING-012,2026-07-22,SCH-033,used,447,3682,Produksi batch kirim 2026-07-24
+MOV-00597,ING-013,2026-07-22,SCH-033,used,359,4761,Produksi batch kirim 2026-07-24
+MOV-00598,ING-014,2026-07-22,SCH-033,used,47,193,Produksi batch kirim 2026-07-24
+MOV-00599,ING-001,2026-07-25,SCH-034,in,14826,21941,Pembelian rutin supplier bahan baku
+MOV-00600,ING-001,2026-07-26,SCH-034,used,3958,17983,Produksi batch kirim 2026-07-28
+MOV-00601,ING-002,2026-07-26,SCH-034,used,995,7958,Produksi batch kirim 2026-07-28
+MOV-00602,ING-003,2026-07-26,SCH-034,used,923,2409,Produksi batch kirim 2026-07-28
+MOV-00603,ING-004,2026-07-25,SCH-034,in,8959,13286,Pembelian rutin supplier bahan baku
+MOV-00604,ING-004,2026-07-26,SCH-034,used,1269,12017,Produksi batch kirim 2026-07-28
+MOV-00605,ING-005,2026-07-26,SCH-034,used,198,1881,Produksi batch kirim 2026-07-28
+MOV-00606,ING-006,2026-07-26,SCH-034,used,1031,6981,Produksi batch kirim 2026-07-28
+MOV-00607,ING-007,2026-07-25,SCH-034,in,5583,7987,Pembelian rutin supplier bahan baku
+MOV-00608,ING-007,2026-07-26,SCH-034,used,1051,6936,Produksi batch kirim 2026-07-28
+MOV-00609,ING-008,2026-07-26,SCH-034,used,612,2002,Produksi batch kirim 2026-07-28
+MOV-00610,ING-009,2026-07-26,SCH-034,used,824,6319,Produksi batch kirim 2026-07-28
+MOV-00611,ING-009,2026-07-28,SCH-034,waste,32,6287,Kerusakan kemasan / tumpah saat persiapan
+MOV-00612,ING-010,2026-07-26,SCH-034,used,220,1908,Produksi batch kirim 2026-07-28
+MOV-00613,ING-011,2026-07-26,SCH-034,used,142,827,Produksi batch kirim 2026-07-28
+MOV-00614,ING-012,2026-07-26,SCH-034,used,500,3182,Produksi batch kirim 2026-07-28
+MOV-00615,ING-013,2026-07-26,SCH-034,used,441,4320,Produksi batch kirim 2026-07-28
+MOV-00616,ING-014,2026-07-26,SCH-034,used,50,143,Produksi batch kirim 2026-07-28
+MOV-00617,ING-001,2026-07-29,SCH-035,used,4946,13037,Produksi batch kirim 2026-07-31
+MOV-00618,ING-002,2026-07-29,SCH-035,used,1169,6789,Produksi batch kirim 2026-07-31
+MOV-00619,ING-003,2026-07-29,SCH-035,used,942,1467,Produksi batch kirim 2026-07-31
+MOV-00620,ING-004,2026-07-29,SCH-035,used,1383,10634,Produksi batch kirim 2026-07-31
+MOV-00621,ING-005,2026-07-29,SCH-035,used,229,1652,Produksi batch kirim 2026-07-31
+MOV-00622,ING-006,2026-07-29,SCH-035,used,1425,5556,Produksi batch kirim 2026-07-31
+MOV-00623,ING-006,2026-07-31,SCH-035,waste,163,5393,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00624,ING-007,2026-07-29,SCH-035,used,1004,5932,Produksi batch kirim 2026-07-31
+MOV-00625,ING-008,2026-07-28,SCH-035,in,3397,5399,Pembelian rutin supplier bahan baku
+MOV-00626,ING-008,2026-07-29,SCH-035,used,691,4708,Produksi batch kirim 2026-07-31
+MOV-00627,ING-009,2026-07-29,SCH-035,used,944,5343,Produksi batch kirim 2026-07-31
+MOV-00628,ING-010,2026-07-29,SCH-035,used,301,1607,Produksi batch kirim 2026-07-31
+MOV-00629,ING-010,2026-07-31,SCH-035,out,24,1583,Pemakaian sampel konten / uji resep internal
+MOV-00630,ING-011,2026-07-29,SCH-035,used,161,666,Produksi batch kirim 2026-07-31
+MOV-00631,ING-012,2026-07-29,SCH-035,used,513,2669,Produksi batch kirim 2026-07-31
+MOV-00632,ING-012,2026-07-31,SCH-035,out,41,2628,Pemakaian sampel konten / uji resep internal
+MOV-00633,ING-013,2026-07-29,SCH-035,used,549,3771,Produksi batch kirim 2026-07-31
+MOV-00634,ING-014,2026-07-28,SCH-035,in,301,444,Pembelian rutin supplier bahan baku
+MOV-00635,ING-014,2026-07-29,SCH-035,used,57,387,Produksi batch kirim 2026-07-31
+MOV-00636,ING-001,2026-08-02,SCH-036,used,4106,8931,Produksi batch kirim 2026-08-04
+MOV-00637,ING-002,2026-08-02,SCH-036,used,1116,5673,Produksi batch kirim 2026-08-04
+MOV-00638,ING-003,2026-08-01,SCH-036,in,3813,5280,Pembelian rutin supplier bahan baku
+MOV-00639,ING-003,2026-08-02,SCH-036,used,751,4529,Produksi batch kirim 2026-08-04
+MOV-00640,ING-004,2026-08-02,SCH-036,used,1125,9509,Produksi batch kirim 2026-08-04
+MOV-00641,ING-005,2026-08-02,SCH-036,used,169,1483,Produksi batch kirim 2026-08-04
+MOV-00642,ING-006,2026-08-02,SCH-036,used,1134,4259,Produksi batch kirim 2026-08-04
+MOV-00643,ING-007,2026-08-02,SCH-036,used,973,4959,Produksi batch kirim 2026-08-04
+MOV-00644,ING-008,2026-08-02,SCH-036,used,567,4141,Produksi batch kirim 2026-08-04
+MOV-00645,ING-009,2026-08-02,SCH-036,used,915,4428,Produksi batch kirim 2026-08-04
+MOV-00646,ING-010,2026-08-02,SCH-036,used,251,1332,Produksi batch kirim 2026-08-04
+MOV-00647,ING-011,2026-08-02,SCH-036,used,131,535,Produksi batch kirim 2026-08-04
+MOV-00648,ING-012,2026-08-02,SCH-036,used,462,2166,Produksi batch kirim 2026-08-04
+MOV-00649,ING-013,2026-08-02,SCH-036,used,440,3331,Produksi batch kirim 2026-08-04
+MOV-00650,ING-013,2026-08-04,SCH-036,waste,54,3277,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00651,ING-014,2026-08-02,SCH-036,used,41,346,Produksi batch kirim 2026-08-04
+MOV-00652,ING-001,2026-08-04,SCH-037,in,19723,28654,Pembelian rutin supplier bahan baku
+MOV-00653,ING-001,2026-08-05,SCH-037,used,3952,24702,Produksi batch kirim 2026-08-07
+MOV-00654,ING-001,2026-08-07,SCH-037,waste,125,24577,Kerusakan kemasan / tumpah saat persiapan
+MOV-00655,ING-002,2026-08-05,SCH-037,used,947,4726,Produksi batch kirim 2026-08-07
+MOV-00656,ING-003,2026-08-05,SCH-037,used,737,3792,Produksi batch kirim 2026-08-07
+MOV-00657,ING-004,2026-08-05,SCH-037,used,1070,8439,Produksi batch kirim 2026-08-07
+MOV-00658,ING-004,2026-08-07,SCH-037,waste,29,8410,Kerusakan kemasan / tumpah saat persiapan
+MOV-00659,ING-005,2026-08-05,SCH-037,used,178,1305,Produksi batch kirim 2026-08-07
+MOV-00660,ING-005,2026-08-07,SCH-037,waste,8,1297,Kerusakan kemasan / tumpah saat persiapan
+MOV-00661,ING-006,2026-08-05,SCH-037,used,1089,3170,Produksi batch kirim 2026-08-07
+MOV-00662,ING-006,2026-08-07,SCH-037,waste,103,3067,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00663,ING-007,2026-08-05,SCH-037,used,840,4119,Produksi batch kirim 2026-08-07
+MOV-00664,ING-007,2026-08-07,SCH-037,waste,96,4023,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00665,ING-008,2026-08-05,SCH-037,used,506,3635,Produksi batch kirim 2026-08-07
+MOV-00666,ING-009,2026-08-05,SCH-037,used,740,3688,Produksi batch kirim 2026-08-07
+MOV-00667,ING-010,2026-08-05,SCH-037,used,245,1087,Produksi batch kirim 2026-08-07
+MOV-00668,ING-011,2026-08-04,SCH-037,in,1054,1589,Pembelian rutin supplier bahan baku
+MOV-00669,ING-011,2026-08-05,SCH-037,used,143,1446,Produksi batch kirim 2026-08-07
+MOV-00670,ING-012,2026-08-05,SCH-037,used,468,1698,Produksi batch kirim 2026-08-07
+MOV-00671,ING-013,2026-08-05,SCH-037,used,381,2896,Produksi batch kirim 2026-08-07
+MOV-00672,ING-014,2026-08-05,SCH-037,used,45,301,Produksi batch kirim 2026-08-07
+MOV-00673,ING-001,2026-08-09,SCH-038,used,3289,21288,Produksi batch kirim 2026-08-11
+MOV-00674,ING-002,2026-08-09,SCH-038,used,818,3908,Produksi batch kirim 2026-08-11
+MOV-00675,ING-003,2026-08-09,SCH-038,used,710,3082,Produksi batch kirim 2026-08-11
+MOV-00676,ING-003,2026-08-11,SCH-038,out,57,3025,Pemakaian sampel konten / uji resep internal
+MOV-00677,ING-004,2026-08-09,SCH-038,used,978,7432,Produksi batch kirim 2026-08-11
+MOV-00678,ING-005,2026-08-09,SCH-038,used,137,1160,Produksi batch kirim 2026-08-11
+MOV-00679,ING-006,2026-08-08,SCH-038,in,5806,8873,Pembelian rutin supplier bahan baku
+MOV-00680,ING-006,2026-08-09,SCH-038,used,941,7932,Produksi batch kirim 2026-08-11
+MOV-00681,ING-007,2026-08-09,SCH-038,used,664,3359,Produksi batch kirim 2026-08-11
+MOV-00682,ING-008,2026-08-09,SCH-038,used,425,3210,Produksi batch kirim 2026-08-11
+MOV-00683,ING-008,2026-08-11,SCH-038,waste,58,3152,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00684,ING-009,2026-08-09,SCH-038,used,688,3000,Produksi batch kirim 2026-08-11
+MOV-00685,ING-010,2026-08-09,SCH-038,used,184,903,Produksi batch kirim 2026-08-11
+MOV-00686,ING-010,2026-08-11,SCH-038,waste,5,898,Kerusakan kemasan / tumpah saat persiapan
+MOV-00687,ING-011,2026-08-09,SCH-038,used,106,1340,Produksi batch kirim 2026-08-11
+MOV-00688,ING-012,2026-08-08,SCH-038,in,3114,4812,Pembelian rutin supplier bahan baku
+MOV-00689,ING-012,2026-08-09,SCH-038,used,400,4412,Produksi batch kirim 2026-08-11
+MOV-00690,ING-013,2026-08-09,SCH-038,used,309,2587,Produksi batch kirim 2026-08-11
+MOV-00691,ING-013,2026-08-11,SCH-038,waste,40,2547,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00692,ING-014,2026-08-09,SCH-038,used,32,269,Produksi batch kirim 2026-08-11
+MOV-00693,ING-001,2026-08-12,SCH-039,used,4119,17169,Produksi batch kirim 2026-08-14
+MOV-00694,ING-001,2026-08-14,SCH-039,waste,203,16966,Kerusakan kemasan / tumpah saat persiapan
+MOV-00695,ING-002,2026-08-12,SCH-039,used,1269,2639,Produksi batch kirim 2026-08-14
+MOV-00696,ING-003,2026-08-12,SCH-039,used,1004,2021,Produksi batch kirim 2026-08-14
+MOV-00697,ING-004,2026-08-12,SCH-039,used,1228,6204,Produksi batch kirim 2026-08-14
+MOV-00698,ING-005,2026-08-12,SCH-039,used,194,966,Produksi batch kirim 2026-08-14
+MOV-00699,ING-006,2026-08-12,SCH-039,used,1283,6649,Produksi batch kirim 2026-08-14
+MOV-00700,ING-007,2026-08-12,SCH-039,used,1175,2184,Produksi batch kirim 2026-08-14
+MOV-00701,ING-007,2026-08-14,SCH-039,waste,103,2081,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00702,ING-008,2026-08-12,SCH-039,used,612,2540,Produksi batch kirim 2026-08-14
+MOV-00703,ING-008,2026-08-14,SCH-039,waste,64,2476,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00704,ING-009,2026-08-11,SCH-039,in,5332,8332,Pembelian rutin supplier bahan baku
+MOV-00705,ING-009,2026-08-12,SCH-039,used,868,7464,Produksi batch kirim 2026-08-14
+MOV-00706,ING-010,2026-08-11,SCH-039,in,1453,2351,Pembelian rutin supplier bahan baku
+MOV-00707,ING-010,2026-08-12,SCH-039,used,244,2107,Produksi batch kirim 2026-08-14
+MOV-00708,ING-011,2026-08-12,SCH-039,used,159,1181,Produksi batch kirim 2026-08-14
+MOV-00709,ING-012,2026-08-12,SCH-039,used,574,3838,Produksi batch kirim 2026-08-14
+MOV-00710,ING-013,2026-08-12,SCH-039,used,481,2066,Produksi batch kirim 2026-08-14
+MOV-00711,ING-013,2026-08-14,SCH-039,waste,44,2022,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00712,ING-014,2026-08-12,SCH-039,used,54,215,Produksi batch kirim 2026-08-14
+MOV-00713,ING-001,2026-08-16,SCH-040,used,2640,14326,Produksi batch kirim 2026-08-18
+MOV-00714,ING-002,2026-08-15,SCH-040,in,7888,10527,Pembelian rutin supplier bahan baku
+MOV-00715,ING-002,2026-08-16,SCH-040,used,746,9781,Produksi batch kirim 2026-08-18
+MOV-00716,ING-003,2026-08-16,SCH-040,used,611,1410,Produksi batch kirim 2026-08-18
+MOV-00717,ING-004,2026-08-16,SCH-040,used,834,5370,Produksi batch kirim 2026-08-18
+MOV-00718,ING-005,2026-08-16,SCH-040,used,132,834,Produksi batch kirim 2026-08-18
+MOV-00719,ING-006,2026-08-16,SCH-040,used,775,5874,Produksi batch kirim 2026-08-18
+MOV-00720,ING-006,2026-08-18,SCH-040,out,62,5812,Pemakaian sampel konten / uji resep internal
+MOV-00721,ING-006,2026-08-18,SCH-040,waste,47,5765,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00722,ING-007,2026-08-15,SCH-040,in,4255,6336,Pembelian rutin supplier bahan baku
+MOV-00723,ING-007,2026-08-16,SCH-040,used,638,5698,Produksi batch kirim 2026-08-18
+MOV-00724,ING-008,2026-08-16,SCH-040,used,428,2048,Produksi batch kirim 2026-08-18
+MOV-00725,ING-008,2026-08-18,SCH-040,waste,43,2005,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00726,ING-009,2026-08-16,SCH-040,used,576,6888,Produksi batch kirim 2026-08-18
+MOV-00727,ING-010,2026-08-16,SCH-040,used,183,1924,Produksi batch kirim 2026-08-18
+MOV-00728,ING-011,2026-08-16,SCH-040,used,100,1081,Produksi batch kirim 2026-08-18
+MOV-00729,ING-012,2026-08-16,SCH-040,used,367,3471,Produksi batch kirim 2026-08-18
+MOV-00730,ING-013,2026-08-16,SCH-040,used,324,1698,Produksi batch kirim 2026-08-18
+MOV-00731,ING-014,2026-08-16,SCH-040,used,31,184,Produksi batch kirim 2026-08-18
+MOV-00732,ING-014,2026-08-18,SCH-040,out,2,182,Pemakaian sampel konten / uji resep internal
+MOV-00733,ING-001,2026-08-19,SCH-041,used,3716,10610,Produksi batch kirim 2026-08-21
+MOV-00734,ING-002,2026-08-19,SCH-041,used,1150,8631,Produksi batch kirim 2026-08-21
+MOV-00735,ING-002,2026-08-21,SCH-041,waste,45,8586,Kerusakan kemasan / tumpah saat persiapan
+MOV-00736,ING-003,2026-08-18,SCH-041,in,3219,4629,Pembelian rutin supplier bahan baku
+MOV-00737,ING-003,2026-08-19,SCH-041,used,816,3813,Produksi batch kirim 2026-08-21
+MOV-00738,ING-003,2026-08-21,SCH-041,waste,57,3756,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00739,ING-004,2026-08-19,SCH-041,used,1209,4161,Produksi batch kirim 2026-08-21
+MOV-00740,ING-004,2026-08-21,SCH-041,waste,54,4107,Kerusakan kemasan / tumpah saat persiapan
+MOV-00741,ING-005,2026-08-18,SCH-041,in,1941,2775,Pembelian rutin supplier bahan baku
+MOV-00742,ING-005,2026-08-19,SCH-041,used,188,2587,Produksi batch kirim 2026-08-21
+MOV-00743,ING-006,2026-08-19,SCH-041,used,1043,4722,Produksi batch kirim 2026-08-21
+MOV-00744,ING-007,2026-08-19,SCH-041,used,882,4816,Produksi batch kirim 2026-08-21
+MOV-00745,ING-008,2026-08-18,SCH-041,in,3460,5465,Pembelian rutin supplier bahan baku
+MOV-00746,ING-008,2026-08-19,SCH-041,used,520,4945,Produksi batch kirim 2026-08-21
+MOV-00747,ING-009,2026-08-19,SCH-041,used,839,6049,Produksi batch kirim 2026-08-21
+MOV-00748,ING-010,2026-08-19,SCH-041,used,243,1681,Produksi batch kirim 2026-08-21
+MOV-00749,ING-011,2026-08-19,SCH-041,used,155,926,Produksi batch kirim 2026-08-21
+MOV-00750,ING-012,2026-08-19,SCH-041,used,491,2980,Produksi batch kirim 2026-08-21
+MOV-00751,ING-013,2026-08-18,SCH-041,in,3929,5627,Pembelian rutin supplier bahan baku
+MOV-00752,ING-013,2026-08-19,SCH-041,used,448,5179,Produksi batch kirim 2026-08-21
+MOV-00753,ING-014,2026-08-19,SCH-041,used,50,132,Produksi batch kirim 2026-08-21
+MOV-00754,ING-001,2026-08-23,SCH-042,used,3799,6811,Produksi batch kirim 2026-08-25
+MOV-00755,ING-002,2026-08-23,SCH-042,used,816,7770,Produksi batch kirim 2026-08-25
+MOV-00756,ING-003,2026-08-23,SCH-042,used,792,2964,Produksi batch kirim 2026-08-25
+MOV-00757,ING-004,2026-08-22,SCH-042,in,6947,11054,Pembelian rutin supplier bahan baku
+MOV-00758,ING-004,2026-08-23,SCH-042,used,1025,10029,Produksi batch kirim 2026-08-25
+MOV-00759,ING-005,2026-08-23,SCH-042,used,154,2433,Produksi batch kirim 2026-08-25
+MOV-00760,ING-006,2026-08-23,SCH-042,used,1088,3634,Produksi batch kirim 2026-08-25
+MOV-00761,ING-007,2026-08-23,SCH-042,used,864,3952,Produksi batch kirim 2026-08-25
+MOV-00762,ING-008,2026-08-23,SCH-042,used,477,4468,Produksi batch kirim 2026-08-25
+MOV-00763,ING-009,2026-08-23,SCH-042,used,813,5236,Produksi batch kirim 2026-08-25
+MOV-00764,ING-010,2026-08-23,SCH-042,used,216,1465,Produksi batch kirim 2026-08-25
+MOV-00765,ING-011,2026-08-23,SCH-042,used,114,812,Produksi batch kirim 2026-08-25
+MOV-00766,ING-012,2026-08-23,SCH-042,used,390,2590,Produksi batch kirim 2026-08-25
+MOV-00767,ING-013,2026-08-23,SCH-042,used,360,4819,Produksi batch kirim 2026-08-25
+MOV-00768,ING-014,2026-08-22,SCH-042,in,240,372,Pembelian rutin supplier bahan baku
+MOV-00769,ING-014,2026-08-23,SCH-042,used,41,331,Produksi batch kirim 2026-08-25
+MOV-00770,ING-001,2026-08-25,SCH-043,in,19622,26433,Pembelian rutin supplier bahan baku
+MOV-00771,ING-001,2026-08-26,SCH-043,used,5426,21007,Produksi batch kirim 2026-08-28
+MOV-00772,ING-002,2026-08-26,SCH-043,used,1367,6403,Produksi batch kirim 2026-08-28
+MOV-00773,ING-003,2026-08-26,SCH-043,used,1227,1737,Produksi batch kirim 2026-08-28
+MOV-00774,ING-004,2026-08-26,SCH-043,used,1394,8635,Produksi batch kirim 2026-08-28
+MOV-00775,ING-005,2026-08-26,SCH-043,used,235,2198,Produksi batch kirim 2026-08-28
+MOV-00776,ING-006,2026-08-26,SCH-043,used,1639,1995,Produksi batch kirim 2026-08-28
+MOV-00777,ING-007,2026-08-26,SCH-043,used,1262,2690,Produksi batch kirim 2026-08-28
+MOV-00778,ING-008,2026-08-26,SCH-043,used,784,3684,Produksi batch kirim 2026-08-28
+MOV-00779,ING-008,2026-08-28,SCH-043,out,63,3621,Pemakaian sampel konten / uji resep internal
+MOV-00780,ING-009,2026-08-26,SCH-043,used,1173,4063,Produksi batch kirim 2026-08-28
+MOV-00781,ING-010,2026-08-26,SCH-043,used,296,1169,Produksi batch kirim 2026-08-28
+MOV-00782,ING-011,2026-08-26,SCH-043,used,200,612,Produksi batch kirim 2026-08-28
+MOV-00783,ING-012,2026-08-26,SCH-043,used,571,2019,Produksi batch kirim 2026-08-28
+MOV-00784,ING-013,2026-08-26,SCH-043,used,519,4300,Produksi batch kirim 2026-08-28
+MOV-00785,ING-014,2026-08-26,SCH-043,used,58,273,Produksi batch kirim 2026-08-28
+MOV-00786,ING-001,2026-08-30,SCH-044,used,3500,17507,Produksi batch kirim 2026-09-01
+MOV-00787,ING-002,2026-08-30,SCH-044,used,922,5481,Produksi batch kirim 2026-09-01
+MOV-00788,ING-003,2026-08-29,SCH-044,in,2800,4537,Pembelian rutin supplier bahan baku
+MOV-00789,ING-003,2026-08-30,SCH-044,used,823,3714,Produksi batch kirim 2026-09-01
+MOV-00790,ING-004,2026-08-30,SCH-044,used,1089,7546,Produksi batch kirim 2026-09-01
+MOV-00791,ING-005,2026-08-30,SCH-044,used,152,2046,Produksi batch kirim 2026-09-01
+MOV-00792,ING-006,2026-08-29,SCH-044,in,7174,9169,Pembelian rutin supplier bahan baku
+MOV-00793,ING-006,2026-08-30,SCH-044,used,984,8185,Produksi batch kirim 2026-09-01
+MOV-00794,ING-006,2026-09-01,SCH-044,waste,207,7978,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00795,ING-007,2026-08-29,SCH-044,in,5857,8547,Pembelian rutin supplier bahan baku
+MOV-00796,ING-007,2026-08-30,SCH-044,used,808,7739,Produksi batch kirim 2026-09-01
+MOV-00797,ING-008,2026-08-30,SCH-044,used,539,3082,Produksi batch kirim 2026-09-01
+MOV-00798,ING-008,2026-09-01,SCH-044,waste,114,2968,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00799,ING-009,2026-08-30,SCH-044,used,790,3273,Produksi batch kirim 2026-09-01
+MOV-00800,ING-010,2026-08-30,SCH-044,used,193,976,Produksi batch kirim 2026-09-01
+MOV-00801,ING-011,2026-08-30,SCH-044,used,130,482,Produksi batch kirim 2026-09-01
+MOV-00802,ING-012,2026-08-30,SCH-044,used,387,1632,Produksi batch kirim 2026-09-01
+MOV-00803,ING-013,2026-08-30,SCH-044,used,342,3958,Produksi batch kirim 2026-09-01
+MOV-00804,ING-014,2026-08-30,SCH-044,used,41,232,Produksi batch kirim 2026-09-01
+MOV-00805,ING-001,2026-09-02,SCH-045,used,4730,12777,Produksi batch kirim 2026-09-04
+MOV-00806,ING-002,2026-09-02,SCH-045,used,1295,4186,Produksi batch kirim 2026-09-04
+MOV-00807,ING-003,2026-09-02,SCH-045,used,1159,2555,Produksi batch kirim 2026-09-04
+MOV-00808,ING-004,2026-09-02,SCH-045,used,1670,5876,Produksi batch kirim 2026-09-04
+MOV-00809,ING-005,2026-09-02,SCH-045,used,258,1788,Produksi batch kirim 2026-09-04
+MOV-00810,ING-006,2026-09-02,SCH-045,used,1424,6554,Produksi batch kirim 2026-09-04
+MOV-00811,ING-007,2026-09-02,SCH-045,used,1096,6643,Produksi batch kirim 2026-09-04
+MOV-00812,ING-008,2026-09-02,SCH-045,used,733,2235,Produksi batch kirim 2026-09-04
+MOV-00813,ING-009,2026-09-01,SCH-045,in,5623,8896,Pembelian rutin supplier bahan baku
+MOV-00814,ING-009,2026-09-02,SCH-045,used,1131,7765,Produksi batch kirim 2026-09-04
+MOV-00815,ING-010,2026-09-02,SCH-045,used,295,681,Produksi batch kirim 2026-09-04
+MOV-00816,ING-011,2026-09-01,SCH-045,in,768,1250,Pembelian rutin supplier bahan baku
+MOV-00817,ING-011,2026-09-02,SCH-045,used,186,1064,Produksi batch kirim 2026-09-04
+MOV-00818,ING-012,2026-09-01,SCH-045,in,3966,5598,Pembelian rutin supplier bahan baku
+MOV-00819,ING-012,2026-09-02,SCH-045,used,654,4944,Produksi batch kirim 2026-09-04
+MOV-00820,ING-013,2026-09-02,SCH-045,used,558,3400,Produksi batch kirim 2026-09-04
+MOV-00821,ING-014,2026-09-02,SCH-045,used,65,167,Produksi batch kirim 2026-09-04
+MOV-00822,ING-001,2026-09-06,SCH-046,used,3006,9771,Produksi batch kirim 2026-09-08
+MOV-00823,ING-002,2026-09-06,SCH-046,used,776,3410,Produksi batch kirim 2026-09-08
+MOV-00824,ING-003,2026-09-06,SCH-046,used,782,1773,Produksi batch kirim 2026-09-08
+MOV-00825,ING-004,2026-09-06,SCH-046,used,1027,4849,Produksi batch kirim 2026-09-08
+MOV-00826,ING-005,2026-09-06,SCH-046,used,175,1613,Produksi batch kirim 2026-09-08
+MOV-00827,ING-005,2026-09-08,SCH-046,out,14,1599,Pemakaian sampel konten / uji resep internal
+MOV-00828,ING-006,2026-09-06,SCH-046,used,983,5571,Produksi batch kirim 2026-09-08
+MOV-00829,ING-007,2026-09-06,SCH-046,used,810,5833,Produksi batch kirim 2026-09-08
+MOV-00830,ING-007,2026-09-08,SCH-046,out,65,5768,Pemakaian sampel konten / uji resep internal
+MOV-00831,ING-008,2026-09-06,SCH-046,used,490,1745,Produksi batch kirim 2026-09-08
+MOV-00832,ING-008,2026-09-08,SCH-046,out,39,1706,Pemakaian sampel konten / uji resep internal
+MOV-00833,ING-008,2026-09-08,SCH-046,waste,61,1645,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00834,ING-009,2026-09-06,SCH-046,used,648,7117,Produksi batch kirim 2026-09-08
+MOV-00835,ING-010,2026-09-05,SCH-046,in,1514,2195,Pembelian rutin supplier bahan baku
+MOV-00836,ING-010,2026-09-06,SCH-046,used,182,2013,Produksi batch kirim 2026-09-08
+MOV-00837,ING-010,2026-09-08,SCH-046,out,15,1998,Pemakaian sampel konten / uji resep internal
+MOV-00838,ING-011,2026-09-06,SCH-046,used,107,957,Produksi batch kirim 2026-09-08
+MOV-00839,ING-012,2026-09-06,SCH-046,used,386,4558,Produksi batch kirim 2026-09-08
+MOV-00840,ING-013,2026-09-06,SCH-046,used,337,3063,Produksi batch kirim 2026-09-08
+MOV-00841,ING-014,2026-09-06,SCH-046,used,42,125,Produksi batch kirim 2026-09-08
+MOV-00842,ING-001,2026-09-09,SCH-047,used,4254,5517,Produksi batch kirim 2026-09-11
+MOV-00843,ING-002,2026-09-08,SCH-047,in,6248,9658,Pembelian rutin supplier bahan baku
+MOV-00844,ING-002,2026-09-09,SCH-047,used,1104,8554,Produksi batch kirim 2026-09-11
+MOV-00845,ING-003,2026-09-08,SCH-047,in,2712,4485,Pembelian rutin supplier bahan baku
+MOV-00846,ING-003,2026-09-09,SCH-047,used,882,3603,Produksi batch kirim 2026-09-11
+MOV-00847,ING-004,2026-09-09,SCH-047,used,1223,3626,Produksi batch kirim 2026-09-11
+MOV-00848,ING-005,2026-09-09,SCH-047,used,210,1389,Produksi batch kirim 2026-09-11
+MOV-00849,ING-006,2026-09-09,SCH-047,used,1227,4344,Produksi batch kirim 2026-09-11
+MOV-00850,ING-007,2026-09-09,SCH-047,used,890,4878,Produksi batch kirim 2026-09-11
+MOV-00851,ING-008,2026-09-08,SCH-047,in,3392,5037,Pembelian rutin supplier bahan baku
+MOV-00852,ING-008,2026-09-09,SCH-047,used,549,4488,Produksi batch kirim 2026-09-11
+MOV-00853,ING-009,2026-09-09,SCH-047,used,868,6249,Produksi batch kirim 2026-09-11
+MOV-00854,ING-010,2026-09-09,SCH-047,used,245,1753,Produksi batch kirim 2026-09-11
+MOV-00855,ING-011,2026-09-09,SCH-047,used,134,823,Produksi batch kirim 2026-09-11
+MOV-00856,ING-012,2026-09-09,SCH-047,used,469,4089,Produksi batch kirim 2026-09-11
+MOV-00857,ING-013,2026-09-09,SCH-047,used,424,2639,Produksi batch kirim 2026-09-11
+MOV-00858,ING-013,2026-09-11,SCH-047,waste,33,2606,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00859,ING-014,2026-09-08,SCH-047,in,302,427,Pembelian rutin supplier bahan baku
+MOV-00860,ING-014,2026-09-09,SCH-047,used,48,379,Produksi batch kirim 2026-09-11
+MOV-00861,ING-001,2026-09-12,SCH-048,in,16777,22294,Pembelian rutin supplier bahan baku
+MOV-00862,ING-001,2026-09-13,SCH-048,used,3320,18974,Produksi batch kirim 2026-09-15
+MOV-00863,ING-002,2026-09-13,SCH-048,used,755,7799,Produksi batch kirim 2026-09-15
+MOV-00864,ING-003,2026-09-13,SCH-048,used,713,2890,Produksi batch kirim 2026-09-15
+MOV-00865,ING-003,2026-09-15,SCH-048,waste,61,2829,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00866,ING-004,2026-09-12,SCH-048,in,7470,11096,Pembelian rutin supplier bahan baku
+MOV-00867,ING-004,2026-09-13,SCH-048,used,1046,10050,Produksi batch kirim 2026-09-15
+MOV-00868,ING-005,2026-09-13,SCH-048,used,146,1243,Produksi batch kirim 2026-09-15
+MOV-00869,ING-006,2026-09-13,SCH-048,used,1000,3344,Produksi batch kirim 2026-09-15
+MOV-00870,ING-007,2026-09-13,SCH-048,used,707,4171,Produksi batch kirim 2026-09-15
+MOV-00871,ING-008,2026-09-13,SCH-048,used,431,4057,Produksi batch kirim 2026-09-15
+MOV-00872,ING-009,2026-09-13,SCH-048,used,727,5522,Produksi batch kirim 2026-09-15
+MOV-00873,ING-010,2026-09-13,SCH-048,used,176,1577,Produksi batch kirim 2026-09-15
+MOV-00874,ING-010,2026-09-15,SCH-048,waste,5,1572,Kerusakan kemasan / tumpah saat persiapan
+MOV-00875,ING-011,2026-09-13,SCH-048,used,119,704,Produksi batch kirim 2026-09-15
+MOV-00876,ING-012,2026-09-13,SCH-048,used,416,3673,Produksi batch kirim 2026-09-15
+MOV-00877,ING-013,2026-09-13,SCH-048,used,381,2225,Produksi batch kirim 2026-09-15
+MOV-00878,ING-013,2026-09-15,SCH-048,waste,51,2174,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00879,ING-014,2026-09-13,SCH-048,used,39,340,Produksi batch kirim 2026-09-15
+MOV-00880,ING-001,2026-09-16,SCH-049,used,4498,14476,Produksi batch kirim 2026-09-18
+MOV-00881,ING-002,2026-09-16,SCH-049,used,1097,6702,Produksi batch kirim 2026-09-18
+MOV-00882,ING-003,2026-09-16,SCH-049,used,862,1967,Produksi batch kirim 2026-09-18
+MOV-00883,ING-004,2026-09-16,SCH-049,used,1272,8778,Produksi batch kirim 2026-09-18
+MOV-00884,ING-005,2026-09-16,SCH-049,used,219,1024,Produksi batch kirim 2026-09-18
+MOV-00885,ING-006,2026-09-15,SCH-049,in,5027,8371,Pembelian rutin supplier bahan baku
+MOV-00886,ING-006,2026-09-16,SCH-049,used,1331,7040,Produksi batch kirim 2026-09-18
+MOV-00887,ING-007,2026-09-16,SCH-049,used,958,3213,Produksi batch kirim 2026-09-18
+MOV-00888,ING-008,2026-09-16,SCH-049,used,702,3355,Produksi batch kirim 2026-09-18
+MOV-00889,ING-009,2026-09-16,SCH-049,used,921,4601,Produksi batch kirim 2026-09-18
+MOV-00890,ING-010,2026-09-16,SCH-049,used,280,1292,Produksi batch kirim 2026-09-18
+MOV-00891,ING-011,2026-09-16,SCH-049,used,163,541,Produksi batch kirim 2026-09-18
+MOV-00892,ING-012,2026-09-16,SCH-049,used,504,3169,Produksi batch kirim 2026-09-18
+MOV-00893,ING-013,2026-09-16,SCH-049,used,472,1702,Produksi batch kirim 2026-09-18
+MOV-00894,ING-014,2026-09-16,SCH-049,used,53,287,Produksi batch kirim 2026-09-18
+MOV-00895,ING-001,2026-09-20,SCH-050,used,2844,11632,Produksi batch kirim 2026-09-22
+MOV-00896,ING-002,2026-09-20,SCH-050,used,861,5841,Produksi batch kirim 2026-09-22
+MOV-00897,ING-003,2026-09-20,SCH-050,used,567,1400,Produksi batch kirim 2026-09-22
+MOV-00898,ING-004,2026-09-20,SCH-050,used,854,7924,Produksi batch kirim 2026-09-22
+MOV-00899,ING-005,2026-09-20,SCH-050,used,138,886,Produksi batch kirim 2026-09-22
+MOV-00900,ING-006,2026-09-20,SCH-050,used,804,6236,Produksi batch kirim 2026-09-22
+MOV-00901,ING-006,2026-09-22,SCH-050,waste,101,6135,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00902,ING-007,2026-09-20,SCH-050,used,642,2571,Produksi batch kirim 2026-09-22
+MOV-00903,ING-007,2026-09-22,SCH-050,out,51,2520,Pemakaian sampel konten / uji resep internal
+MOV-00904,ING-007,2026-09-22,SCH-050,waste,66,2454,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00905,ING-008,2026-09-20,SCH-050,used,414,2941,Produksi batch kirim 2026-09-22
+MOV-00906,ING-008,2026-09-22,SCH-050,waste,63,2878,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00907,ING-009,2026-09-20,SCH-050,used,636,3965,Produksi batch kirim 2026-09-22
+MOV-00908,ING-010,2026-09-20,SCH-050,used,182,1110,Produksi batch kirim 2026-09-22
+MOV-00909,ING-011,2026-09-20,SCH-050,used,105,436,Produksi batch kirim 2026-09-22
+MOV-00910,ING-012,2026-09-20,SCH-050,used,375,2794,Produksi batch kirim 2026-09-22
+MOV-00911,ING-013,2026-09-19,SCH-050,in,2509,4211,Pembelian rutin supplier bahan baku
+MOV-00912,ING-013,2026-09-20,SCH-050,used,310,3901,Produksi batch kirim 2026-09-22
+MOV-00913,ING-014,2026-09-20,SCH-050,used,39,248,Produksi batch kirim 2026-09-22
+MOV-00914,ING-001,2026-09-23,SCH-051,used,4789,6843,Produksi batch kirim 2026-09-25
+MOV-00915,ING-002,2026-09-23,SCH-051,used,1437,4404,Produksi batch kirim 2026-09-25
+MOV-00916,ING-003,2026-09-22,SCH-051,in,3979,5379,Pembelian rutin supplier bahan baku
+MOV-00917,ING-003,2026-09-23,SCH-051,used,1106,4273,Produksi batch kirim 2026-09-25
+MOV-00918,ING-003,2026-09-25,SCH-051,out,88,4185,Pemakaian sampel konten / uji resep internal
+MOV-00919,ING-003,2026-09-25,SCH-051,waste,304,3881,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00920,ING-004,2026-09-23,SCH-051,used,1510,6414,Produksi batch kirim 2026-09-25
+MOV-00921,ING-005,2026-09-22,SCH-051,in,1321,2207,Pembelian rutin supplier bahan baku
+MOV-00922,ING-005,2026-09-23,SCH-051,used,215,1992,Produksi batch kirim 2026-09-25
+MOV-00923,ING-006,2026-09-23,SCH-051,used,1444,4691,Produksi batch kirim 2026-09-25
+MOV-00924,ING-006,2026-09-25,SCH-051,waste,355,4336,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00925,ING-007,2026-09-22,SCH-051,in,5207,7661,Pembelian rutin supplier bahan baku
+MOV-00926,ING-007,2026-09-23,SCH-051,used,1312,6349,Produksi batch kirim 2026-09-25
+MOV-00927,ING-007,2026-09-25,SCH-051,waste,323,6026,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00928,ING-008,2026-09-23,SCH-051,used,761,2117,Produksi batch kirim 2026-09-25
+MOV-00929,ING-008,2026-09-25,SCH-051,waste,184,1933,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00930,ING-009,2026-09-23,SCH-051,used,984,2981,Produksi batch kirim 2026-09-25
+MOV-00931,ING-010,2026-09-23,SCH-051,used,313,797,Produksi batch kirim 2026-09-25
+MOV-00932,ING-011,2026-09-22,SCH-051,in,857,1293,Pembelian rutin supplier bahan baku
+MOV-00933,ING-011,2026-09-23,SCH-051,used,179,1114,Produksi batch kirim 2026-09-25
+MOV-00934,ING-012,2026-09-23,SCH-051,used,653,2141,Produksi batch kirim 2026-09-25
+MOV-00935,ING-013,2026-09-23,SCH-051,used,495,3406,Produksi batch kirim 2026-09-25
+MOV-00936,ING-013,2026-09-25,SCH-051,waste,110,3296,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-00937,ING-014,2026-09-23,SCH-051,used,54,194,Produksi batch kirim 2026-09-25
+MOV-00938,ING-001,2026-09-26,SCH-052,in,14914,21757,Pembelian rutin supplier bahan baku
+MOV-00939,ING-001,2026-09-27,SCH-052,used,3976,17781,Produksi batch kirim 2026-09-29
+MOV-00940,ING-001,2026-09-29,SCH-052,out,318,17463,Pemakaian sampel konten / uji resep internal
+MOV-00941,ING-002,2026-09-27,SCH-052,used,947,3457,Produksi batch kirim 2026-09-29
+MOV-00942,ING-003,2026-09-27,SCH-052,used,831,3050,Produksi batch kirim 2026-09-29
+MOV-00943,ING-004,2026-09-27,SCH-052,used,1226,5188,Produksi batch kirim 2026-09-29
+MOV-00944,ING-005,2026-09-27,SCH-052,used,192,1800,Produksi batch kirim 2026-09-29
+MOV-00945,ING-005,2026-09-29,SCH-052,waste,9,1791,Kerusakan kemasan / tumpah saat persiapan
+MOV-00946,ING-006,2026-09-27,SCH-052,used,1035,3301,Produksi batch kirim 2026-09-29
+MOV-00947,ING-007,2026-09-27,SCH-052,used,971,5055,Produksi batch kirim 2026-09-29
+MOV-00948,ING-008,2026-09-26,SCH-052,in,3330,5263,Pembelian rutin supplier bahan baku
+MOV-00949,ING-008,2026-09-27,SCH-052,used,493,4770,Produksi batch kirim 2026-09-29
+MOV-00950,ING-008,2026-09-29,SCH-052,waste,34,4736,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00951,ING-009,2026-09-26,SCH-052,in,7216,10197,Pembelian rutin supplier bahan baku
+MOV-00952,ING-009,2026-09-27,SCH-052,used,751,9446,Produksi batch kirim 2026-09-29
+MOV-00953,ING-010,2026-09-26,SCH-052,in,1745,2542,Pembelian rutin supplier bahan baku
+MOV-00954,ING-010,2026-09-27,SCH-052,used,216,2326,Produksi batch kirim 2026-09-29
+MOV-00955,ING-011,2026-09-27,SCH-052,used,126,988,Produksi batch kirim 2026-09-29
+MOV-00956,ING-012,2026-09-27,SCH-052,used,494,1647,Produksi batch kirim 2026-09-29
+MOV-00957,ING-013,2026-09-27,SCH-052,used,366,2930,Produksi batch kirim 2026-09-29
+MOV-00958,ING-014,2026-09-27,SCH-052,used,48,146,Produksi batch kirim 2026-09-29
+MOV-00959,ING-001,2026-09-30,SCH-053,used,5624,11839,Produksi batch kirim 2026-10-02
+MOV-00960,ING-002,2026-09-29,SCH-053,in,6565,10022,Pembelian rutin supplier bahan baku
+MOV-00961,ING-002,2026-09-30,SCH-053,used,1511,8511,Produksi batch kirim 2026-10-02
+MOV-00962,ING-003,2026-09-30,SCH-053,used,1206,1844,Produksi batch kirim 2026-10-02
+MOV-00963,ING-004,2026-09-30,SCH-053,used,1652,3536,Produksi batch kirim 2026-10-02
+MOV-00964,ING-005,2026-09-30,SCH-053,used,255,1536,Produksi batch kirim 2026-10-02
+MOV-00965,ING-006,2026-09-29,SCH-053,in,7397,10698,Pembelian rutin supplier bahan baku
+MOV-00966,ING-006,2026-09-30,SCH-053,used,1682,9016,Produksi batch kirim 2026-10-02
+MOV-00967,ING-007,2026-09-30,SCH-053,used,1234,3821,Produksi batch kirim 2026-10-02
+MOV-00968,ING-008,2026-09-30,SCH-053,used,843,3893,Produksi batch kirim 2026-10-02
+MOV-00969,ING-009,2026-09-30,SCH-053,used,1103,8343,Produksi batch kirim 2026-10-02
+MOV-00970,ING-010,2026-09-30,SCH-053,used,320,2006,Produksi batch kirim 2026-10-02
+MOV-00971,ING-011,2026-09-30,SCH-053,used,209,779,Produksi batch kirim 2026-10-02
+MOV-00972,ING-012,2026-09-29,SCH-053,in,2963,4610,Pembelian rutin supplier bahan baku
+MOV-00973,ING-012,2026-09-30,SCH-053,used,675,3935,Produksi batch kirim 2026-10-02
+MOV-00974,ING-013,2026-09-30,SCH-053,used,617,2313,Produksi batch kirim 2026-10-02
+MOV-00975,ING-014,2026-09-30,SCH-053,used,61,85,Produksi batch kirim 2026-10-02
+MOV-00976,ING-001,2026-10-04,SCH-054,used,3271,8568,Produksi batch kirim 2026-10-06
+MOV-00977,ING-002,2026-10-04,SCH-054,used,907,7604,Produksi batch kirim 2026-10-06
+MOV-00978,ING-002,2026-10-06,SCH-054,waste,25,7579,Kerusakan kemasan / tumpah saat persiapan
+MOV-00979,ING-003,2026-10-04,SCH-054,used,691,1153,Produksi batch kirim 2026-10-06
+MOV-00980,ING-004,2026-10-03,SCH-054,in,9248,12784,Pembelian rutin supplier bahan baku
+MOV-00981,ING-004,2026-10-04,SCH-054,used,940,11844,Produksi batch kirim 2026-10-06
+MOV-00982,ING-005,2026-10-04,SCH-054,used,163,1373,Produksi batch kirim 2026-10-06
+MOV-00983,ING-006,2026-10-04,SCH-054,used,883,8133,Produksi batch kirim 2026-10-06
+MOV-00984,ING-006,2026-10-06,SCH-054,waste,120,8013,Bahan perishable melewati batas kesegaran / over-prep
+MOV-00985,ING-007,2026-10-04,SCH-054,used,867,2954,Produksi batch kirim 2026-10-06
+MOV-00986,ING-008,2026-10-04,SCH-054,used,496,3397,Produksi batch kirim 2026-10-06
+MOV-00987,ING-009,2026-10-04,SCH-054,used,647,7696,Produksi batch kirim 2026-10-06
+MOV-00988,ING-010,2026-10-04,SCH-054,used,189,1817,Produksi batch kirim 2026-10-06
+MOV-00989,ING-011,2026-10-04,SCH-054,used,105,674,Produksi batch kirim 2026-10-06
+MOV-00990,ING-012,2026-10-04,SCH-054,used,418,3517,Produksi batch kirim 2026-10-06
+MOV-00991,ING-013,2026-10-04,SCH-054,used,332,1981,Produksi batch kirim 2026-10-06
+MOV-00992,ING-014,2026-10-03,SCH-054,in,239,324,Pembelian rutin supplier bahan baku
+MOV-00993,ING-014,2026-10-04,SCH-054,used,36,288,Produksi batch kirim 2026-10-06
+MOV-00994,ING-001,2026-10-06,SCH-055,in,13351,21919,Pembelian rutin supplier bahan baku
+MOV-00995,ING-001,2026-10-07,SCH-055,used,3931,17988,Produksi batch kirim 2026-10-09
+MOV-00996,ING-002,2026-10-07,SCH-055,used,1125,6454,Produksi batch kirim 2026-10-09
+MOV-00997,ING-003,2026-10-06,SCH-055,in,2788,3941,Pembelian rutin supplier bahan baku
+MOV-00998,ING-003,2026-10-07,SCH-055,used,859,3082,Produksi batch kirim 2026-10-09
+MOV-00999,ING-003,2026-10-09,SCH-055,waste,88,2994,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01000,ING-004,2026-10-07,SCH-055,used,1113,10731,Produksi batch kirim 2026-10-09
+MOV-01001,ING-005,2026-10-07,SCH-055,used,202,1171,Produksi batch kirim 2026-10-09
+MOV-01002,ING-006,2026-10-07,SCH-055,used,1065,6948,Produksi batch kirim 2026-10-09
+MOV-01003,ING-007,2026-10-07,SCH-055,used,953,2001,Produksi batch kirim 2026-10-09
+MOV-01004,ING-008,2026-10-07,SCH-055,used,629,2768,Produksi batch kirim 2026-10-09
+MOV-01005,ING-009,2026-10-07,SCH-055,used,894,6802,Produksi batch kirim 2026-10-09
+MOV-01006,ING-010,2026-10-07,SCH-055,used,237,1580,Produksi batch kirim 2026-10-09
+MOV-01007,ING-011,2026-10-07,SCH-055,used,135,539,Produksi batch kirim 2026-10-09
+MOV-01008,ING-012,2026-10-07,SCH-055,used,523,2994,Produksi batch kirim 2026-10-09
+MOV-01009,ING-013,2026-10-07,SCH-055,used,446,1535,Produksi batch kirim 2026-10-09
+MOV-01010,ING-014,2026-10-07,SCH-055,used,49,239,Produksi batch kirim 2026-10-09
+MOV-01011,ING-001,2026-10-11,SCH-056,used,3052,14936,Produksi batch kirim 2026-10-13
+MOV-01012,ING-002,2026-10-11,SCH-056,used,858,5596,Produksi batch kirim 2026-10-13
+MOV-01013,ING-003,2026-10-11,SCH-056,used,596,2398,Produksi batch kirim 2026-10-13
+MOV-01014,ING-004,2026-10-11,SCH-056,used,935,9796,Produksi batch kirim 2026-10-13
+MOV-01015,ING-005,2026-10-11,SCH-056,used,141,1030,Produksi batch kirim 2026-10-13
+MOV-01016,ING-005,2026-10-13,SCH-056,out,11,1019,Pemakaian sampel konten / uji resep internal
+MOV-01017,ING-006,2026-10-11,SCH-056,used,919,6029,Produksi batch kirim 2026-10-13
+MOV-01018,ING-006,2026-10-13,SCH-056,waste,67,5962,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01019,ING-007,2026-10-10,SCH-056,in,4343,6344,Pembelian rutin supplier bahan baku
+MOV-01020,ING-007,2026-10-11,SCH-056,used,778,5566,Produksi batch kirim 2026-10-13
+MOV-01021,ING-008,2026-10-11,SCH-056,used,428,2340,Produksi batch kirim 2026-10-13
+MOV-01022,ING-009,2026-10-11,SCH-056,used,688,6114,Produksi batch kirim 2026-10-13
+MOV-01023,ING-009,2026-10-13,SCH-056,out,55,6059,Pemakaian sampel konten / uji resep internal
+MOV-01024,ING-010,2026-10-11,SCH-056,used,165,1415,Produksi batch kirim 2026-10-13
+MOV-01025,ING-011,2026-10-10,SCH-056,in,923,1462,Pembelian rutin supplier bahan baku
+MOV-01026,ING-011,2026-10-11,SCH-056,used,114,1348,Produksi batch kirim 2026-10-13
+MOV-01027,ING-012,2026-10-11,SCH-056,used,390,2604,Produksi batch kirim 2026-10-13
+MOV-01028,ING-013,2026-10-10,SCH-056,in,2595,4130,Pembelian rutin supplier bahan baku
+MOV-01029,ING-013,2026-10-11,SCH-056,used,305,3825,Produksi batch kirim 2026-10-13
+MOV-01030,ING-014,2026-10-11,SCH-056,used,32,207,Produksi batch kirim 2026-10-13
+MOV-01031,ING-001,2026-10-14,SCH-057,used,4271,10665,Produksi batch kirim 2026-10-16
+MOV-01032,ING-002,2026-10-14,SCH-057,used,1071,4525,Produksi batch kirim 2026-10-16
+MOV-01033,ING-003,2026-10-14,SCH-057,used,884,1514,Produksi batch kirim 2026-10-16
+MOV-01034,ING-004,2026-10-14,SCH-057,used,1406,8390,Produksi batch kirim 2026-10-16
+MOV-01035,ING-005,2026-10-14,SCH-057,used,216,803,Produksi batch kirim 2026-10-16
+MOV-01036,ING-006,2026-10-14,SCH-057,used,1181,4781,Produksi batch kirim 2026-10-16
+MOV-01037,ING-007,2026-10-14,SCH-057,used,1128,4438,Produksi batch kirim 2026-10-16
+MOV-01038,ING-008,2026-10-14,SCH-057,used,575,1765,Produksi batch kirim 2026-10-16
+MOV-01039,ING-009,2026-10-14,SCH-057,used,833,5226,Produksi batch kirim 2026-10-16
+MOV-01040,ING-010,2026-10-14,SCH-057,used,258,1157,Produksi batch kirim 2026-10-16
+MOV-01041,ING-011,2026-10-14,SCH-057,used,145,1203,Produksi batch kirim 2026-10-16
+MOV-01042,ING-012,2026-10-14,SCH-057,used,470,2134,Produksi batch kirim 2026-10-16
+MOV-01043,ING-013,2026-10-14,SCH-057,used,441,3384,Produksi batch kirim 2026-10-16
+MOV-01044,ING-014,2026-10-14,SCH-057,used,49,158,Produksi batch kirim 2026-10-16
+MOV-01045,ING-001,2026-10-18,SCH-058,used,2754,7911,Produksi batch kirim 2026-10-20
+MOV-01046,ING-002,2026-10-18,SCH-058,used,859,3666,Produksi batch kirim 2026-10-20
+MOV-01047,ING-003,2026-10-17,SCH-058,in,2630,4144,Pembelian rutin supplier bahan baku
+MOV-01048,ING-003,2026-10-18,SCH-058,used,584,3560,Produksi batch kirim 2026-10-20
+MOV-01049,ING-004,2026-10-18,SCH-058,used,846,7544,Produksi batch kirim 2026-10-20
+MOV-01050,ING-005,2026-10-17,SCH-058,in,1283,2086,Pembelian rutin supplier bahan baku
+MOV-01051,ING-005,2026-10-18,SCH-058,used,145,1941,Produksi batch kirim 2026-10-20
+MOV-01052,ING-006,2026-10-18,SCH-058,used,922,3859,Produksi batch kirim 2026-10-20
+MOV-01053,ING-007,2026-10-18,SCH-058,used,684,3754,Produksi batch kirim 2026-10-20
+MOV-01054,ING-007,2026-10-20,SCH-058,waste,187,3567,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-01055,ING-008,2026-10-17,SCH-058,in,3965,5730,Pembelian rutin supplier bahan baku
+MOV-01056,ING-008,2026-10-18,SCH-058,used,385,5345,Produksi batch kirim 2026-10-20
+MOV-01057,ING-008,2026-10-20,SCH-058,waste,114,5231,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-01058,ING-009,2026-10-18,SCH-058,used,659,4567,Produksi batch kirim 2026-10-20
+MOV-01059,ING-010,2026-10-18,SCH-058,used,171,986,Produksi batch kirim 2026-10-20
+MOV-01060,ING-011,2026-10-18,SCH-058,used,115,1088,Produksi batch kirim 2026-10-20
+MOV-01061,ING-012,2026-10-18,SCH-058,used,356,1778,Produksi batch kirim 2026-10-20
+MOV-01062,ING-013,2026-10-18,SCH-058,used,336,3048,Produksi batch kirim 2026-10-20
+MOV-01063,ING-013,2026-10-20,SCH-058,waste,59,2989,Sisa bahan terbuang akibat pembatalan pesanan besar (H-2)
+MOV-01064,ING-014,2026-10-18,SCH-058,used,32,126,Produksi batch kirim 2026-10-20
+MOV-01065,ING-001,2026-10-20,SCH-059,in,12926,20837,Pembelian rutin supplier bahan baku
+MOV-01066,ING-001,2026-10-21,SCH-059,used,4463,16374,Produksi batch kirim 2026-10-23
+MOV-01067,ING-002,2026-10-21,SCH-059,used,1252,2414,Produksi batch kirim 2026-10-23
+MOV-01068,ING-003,2026-10-21,SCH-059,used,909,2651,Produksi batch kirim 2026-10-23
+MOV-01069,ING-004,2026-10-21,SCH-059,used,1426,6118,Produksi batch kirim 2026-10-23
+MOV-01070,ING-004,2026-10-23,SCH-059,waste,58,6060,Kerusakan kemasan / tumpah saat persiapan
+MOV-01071,ING-005,2026-10-21,SCH-059,used,207,1734,Produksi batch kirim 2026-10-23
+MOV-01072,ING-006,2026-10-21,SCH-059,used,1355,2504,Produksi batch kirim 2026-10-23
+MOV-01073,ING-007,2026-10-21,SCH-059,used,953,2614,Produksi batch kirim 2026-10-23
+MOV-01074,ING-008,2026-10-21,SCH-059,used,632,4599,Produksi batch kirim 2026-10-23
+MOV-01075,ING-009,2026-10-21,SCH-059,used,894,3673,Produksi batch kirim 2026-10-23
+MOV-01076,ING-010,2026-10-21,SCH-059,used,246,740,Produksi batch kirim 2026-10-23
+MOV-01077,ING-011,2026-10-21,SCH-059,used,171,917,Produksi batch kirim 2026-10-23
+MOV-01078,ING-012,2026-10-20,SCH-059,in,3399,5177,Pembelian rutin supplier bahan baku
+MOV-01079,ING-012,2026-10-21,SCH-059,used,539,4638,Produksi batch kirim 2026-10-23
+MOV-01080,ING-013,2026-10-21,SCH-059,used,447,2542,Produksi batch kirim 2026-10-23
+MOV-01081,ING-014,2026-10-20,SCH-059,in,271,397,Pembelian rutin supplier bahan baku
+MOV-01082,ING-014,2026-10-21,SCH-059,used,56,341,Produksi batch kirim 2026-10-23
+MOV-01083,ING-001,2026-10-25,SCH-060,used,4221,12153,Produksi batch kirim 2026-10-27
+MOV-01084,ING-002,2026-10-24,SCH-060,in,5161,7575,Pembelian rutin supplier bahan baku
+MOV-01085,ING-002,2026-10-25,SCH-060,used,924,6651,Produksi batch kirim 2026-10-27
+MOV-01086,ING-003,2026-10-25,SCH-060,used,799,1852,Produksi batch kirim 2026-10-27
+MOV-01087,ING-004,2026-10-25,SCH-060,used,1077,4983,Produksi batch kirim 2026-10-27
+MOV-01088,ING-005,2026-10-25,SCH-060,used,187,1547,Produksi batch kirim 2026-10-27
+MOV-01089,ING-006,2026-10-24,SCH-060,in,7211,9715,Pembelian rutin supplier bahan baku
+MOV-01090,ING-006,2026-10-25,SCH-060,used,1073,8642,Produksi batch kirim 2026-10-27
+MOV-01091,ING-007,2026-10-24,SCH-060,in,5192,7806,Pembelian rutin supplier bahan baku
+MOV-01092,ING-007,2026-10-25,SCH-060,used,905,6901,Produksi batch kirim 2026-10-27
+MOV-01093,ING-008,2026-10-25,SCH-060,used,550,4049,Produksi batch kirim 2026-10-27
+MOV-01094,ING-008,2026-10-27,SCH-060,waste,50,3999,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01095,ING-009,2026-10-25,SCH-060,used,795,2878,Produksi batch kirim 2026-10-27
+MOV-01096,ING-010,2026-10-24,SCH-060,in,1317,2057,Pembelian rutin supplier bahan baku
+MOV-01097,ING-010,2026-10-25,SCH-060,used,217,1840,Produksi batch kirim 2026-10-27
+MOV-01098,ING-011,2026-10-25,SCH-060,used,131,786,Produksi batch kirim 2026-10-27
+MOV-01099,ING-012,2026-10-25,SCH-060,used,469,4169,Produksi batch kirim 2026-10-27
+MOV-01100,ING-013,2026-10-25,SCH-060,used,428,2114,Produksi batch kirim 2026-10-27
+MOV-01101,ING-013,2026-10-27,SCH-060,waste,44,2070,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01102,ING-014,2026-10-25,SCH-060,used,50,291,Produksi batch kirim 2026-10-27
+MOV-01103,ING-001,2026-10-28,SCH-061,used,5119,7034,Produksi batch kirim 2026-10-30
+MOV-01104,ING-002,2026-10-28,SCH-061,used,1209,5442,Produksi batch kirim 2026-10-30
+MOV-01105,ING-003,2026-10-28,SCH-061,used,1109,743,Produksi batch kirim 2026-10-30
+MOV-01106,ING-004,2026-10-28,SCH-061,used,1554,3429,Produksi batch kirim 2026-10-30
+MOV-01107,ING-005,2026-10-28,SCH-061,used,253,1294,Produksi batch kirim 2026-10-30
+MOV-01108,ING-006,2026-10-28,SCH-061,used,1340,7302,Produksi batch kirim 2026-10-30
+MOV-01109,ING-007,2026-10-28,SCH-061,used,1125,5776,Produksi batch kirim 2026-10-30
+MOV-01110,ING-008,2026-10-28,SCH-061,used,659,3340,Produksi batch kirim 2026-10-30
+MOV-01111,ING-009,2026-10-27,SCH-061,in,7646,10524,Pembelian rutin supplier bahan baku
+MOV-01112,ING-009,2026-10-28,SCH-061,used,1097,9427,Produksi batch kirim 2026-10-30
+MOV-01113,ING-010,2026-10-28,SCH-061,used,315,1525,Produksi batch kirim 2026-10-30
+MOV-01114,ING-011,2026-10-28,SCH-061,used,164,622,Produksi batch kirim 2026-10-30
+MOV-01115,ING-012,2026-10-28,SCH-061,used,579,3590,Produksi batch kirim 2026-10-30
+MOV-01116,ING-013,2026-10-28,SCH-061,used,536,1534,Produksi batch kirim 2026-10-30
+MOV-01117,ING-014,2026-10-28,SCH-061,used,64,227,Produksi batch kirim 2026-10-30
+MOV-01118,ING-001,2026-10-31,SCH-062,in,18869,25903,Pembelian rutin supplier bahan baku
+MOV-01119,ING-001,2026-11-01,SCH-062,used,4918,20985,Produksi batch kirim 2026-11-03
+MOV-01120,ING-002,2026-11-01,SCH-062,used,1205,4237,Produksi batch kirim 2026-11-03
+MOV-01121,ING-003,2026-10-31,SCH-062,in,3634,4377,Pembelian rutin supplier bahan baku
+MOV-01122,ING-003,2026-11-01,SCH-062,used,907,3470,Produksi batch kirim 2026-11-03
+MOV-01123,ING-004,2026-10-31,SCH-062,in,9196,12625,Pembelian rutin supplier bahan baku
+MOV-01124,ING-004,2026-11-01,SCH-062,used,1243,11382,Produksi batch kirim 2026-11-03
+MOV-01125,ING-005,2026-11-01,SCH-062,used,219,1075,Produksi batch kirim 2026-11-03
+MOV-01126,ING-006,2026-11-01,SCH-062,used,1200,6102,Produksi batch kirim 2026-11-03
+MOV-01127,ING-007,2026-11-01,SCH-062,used,1142,4634,Produksi batch kirim 2026-11-03
+MOV-01128,ING-008,2026-11-01,SCH-062,used,657,2683,Produksi batch kirim 2026-11-03
+MOV-01129,ING-009,2026-11-01,SCH-062,used,1034,8393,Produksi batch kirim 2026-11-03
+MOV-01130,ING-009,2026-11-03,SCH-062,out,83,8310,Pemakaian sampel konten / uji resep internal
+MOV-01131,ING-010,2026-11-01,SCH-062,used,256,1269,Produksi batch kirim 2026-11-03
+MOV-01132,ING-011,2026-11-01,SCH-062,used,165,457,Produksi batch kirim 2026-11-03
+MOV-01133,ING-012,2026-11-01,SCH-062,used,581,3009,Produksi batch kirim 2026-11-03
+MOV-01134,ING-013,2026-10-31,SCH-062,in,3767,5301,Pembelian rutin supplier bahan baku
+MOV-01135,ING-013,2026-11-01,SCH-062,used,455,4846,Produksi batch kirim 2026-11-03
+MOV-01136,ING-014,2026-11-01,SCH-062,used,53,174,Produksi batch kirim 2026-11-03
+MOV-01137,ING-001,2026-11-04,SCH-063,used,4162,16823,Produksi batch kirim 2026-11-06
+MOV-01138,ING-002,2026-11-04,SCH-063,used,1326,2911,Produksi batch kirim 2026-11-06
+MOV-01139,ING-003,2026-11-04,SCH-063,used,1003,2467,Produksi batch kirim 2026-11-06
+MOV-01140,ING-004,2026-11-04,SCH-063,used,1278,10104,Produksi batch kirim 2026-11-06
+MOV-01141,ING-005,2026-11-04,SCH-063,used,199,876,Produksi batch kirim 2026-11-06
+MOV-01142,ING-006,2026-11-04,SCH-063,used,1220,4882,Produksi batch kirim 2026-11-06
+MOV-01143,ING-007,2026-11-04,SCH-063,used,1011,3623,Produksi batch kirim 2026-11-06
+MOV-01144,ING-008,2026-11-04,SCH-063,used,588,2095,Produksi batch kirim 2026-11-06
+MOV-01145,ING-009,2026-11-04,SCH-063,used,889,7421,Produksi batch kirim 2026-11-06
+MOV-01146,ING-010,2026-11-04,SCH-063,used,243,1026,Produksi batch kirim 2026-11-06
+MOV-01147,ING-011,2026-11-03,SCH-063,in,1119,1576,Pembelian rutin supplier bahan baku
+MOV-01148,ING-011,2026-11-04,SCH-063,used,173,1403,Produksi batch kirim 2026-11-06
+MOV-01149,ING-012,2026-11-04,SCH-063,used,573,2436,Produksi batch kirim 2026-11-06
+MOV-01150,ING-013,2026-11-04,SCH-063,used,473,4373,Produksi batch kirim 2026-11-06
+MOV-01151,ING-014,2026-11-04,SCH-063,used,60,114,Produksi batch kirim 2026-11-06
+MOV-01152,ING-001,2026-11-08,SCH-064,used,3173,13650,Produksi batch kirim 2026-11-10
+MOV-01153,ING-002,2026-11-07,SCH-064,in,5732,8643,Pembelian rutin supplier bahan baku
+MOV-01154,ING-002,2026-11-08,SCH-064,used,931,7712,Produksi batch kirim 2026-11-10
+MOV-01155,ING-003,2026-11-08,SCH-064,used,796,1671,Produksi batch kirim 2026-11-10
+MOV-01156,ING-004,2026-11-08,SCH-064,used,1079,9025,Produksi batch kirim 2026-11-10
+MOV-01157,ING-005,2026-11-07,SCH-064,in,1759,2635,Pembelian rutin supplier bahan baku
+MOV-01158,ING-005,2026-11-08,SCH-064,used,168,2467,Produksi batch kirim 2026-11-10
+MOV-01159,ING-006,2026-11-08,SCH-064,used,976,3906,Produksi batch kirim 2026-11-10
+MOV-01160,ING-007,2026-11-08,SCH-064,used,735,2888,Produksi batch kirim 2026-11-10
+MOV-01161,ING-008,2026-11-07,SCH-064,in,3882,5977,Pembelian rutin supplier bahan baku
+MOV-01162,ING-008,2026-11-08,SCH-064,used,514,5463,Produksi batch kirim 2026-11-10
+MOV-01163,ING-009,2026-11-08,SCH-064,used,742,6679,Produksi batch kirim 2026-11-10
+MOV-01164,ING-010,2026-11-08,SCH-064,used,186,840,Produksi batch kirim 2026-11-10
+MOV-01165,ING-010,2026-11-10,SCH-064,out,15,825,Pemakaian sampel konten / uji resep internal
+MOV-01166,ING-011,2026-11-08,SCH-064,used,127,1276,Produksi batch kirim 2026-11-10
+MOV-01167,ING-012,2026-11-08,SCH-064,used,411,2025,Produksi batch kirim 2026-11-10
+MOV-01168,ING-013,2026-11-08,SCH-064,used,353,4020,Produksi batch kirim 2026-11-10
+MOV-01169,ING-014,2026-11-07,SCH-064,in,272,386,Pembelian rutin supplier bahan baku
+MOV-01170,ING-014,2026-11-08,SCH-064,used,44,342,Produksi batch kirim 2026-11-10
+MOV-01171,ING-001,2026-11-11,SCH-065,used,4971,8679,Produksi batch kirim 2026-11-13
+MOV-01172,ING-002,2026-11-11,SCH-065,used,1222,6490,Produksi batch kirim 2026-11-13
+MOV-01173,ING-003,2026-11-10,SCH-065,in,3242,4913,Pembelian rutin supplier bahan baku
+MOV-01174,ING-003,2026-11-11,SCH-065,used,974,3939,Produksi batch kirim 2026-11-13
+MOV-01175,ING-004,2026-11-11,SCH-065,used,1310,7715,Produksi batch kirim 2026-11-13
+MOV-01176,ING-005,2026-11-11,SCH-065,used,212,2255,Produksi batch kirim 2026-11-13
+MOV-01177,ING-006,2026-11-11,SCH-065,used,1178,2728,Produksi batch kirim 2026-11-13
+MOV-01178,ING-007,2026-11-11,SCH-065,used,1116,1772,Produksi batch kirim 2026-11-13
+MOV-01179,ING-008,2026-11-11,SCH-065,used,613,4850,Produksi batch kirim 2026-11-13
+MOV-01180,ING-009,2026-11-11,SCH-065,used,896,5783,Produksi batch kirim 2026-11-13
+MOV-01181,ING-010,2026-11-10,SCH-065,in,1552,2377,Pembelian rutin supplier bahan baku
+MOV-01182,ING-010,2026-11-11,SCH-065,used,256,2121,Produksi batch kirim 2026-11-13
+MOV-01183,ING-011,2026-11-11,SCH-065,used,174,1102,Produksi batch kirim 2026-11-13
+MOV-01184,ING-012,2026-11-11,SCH-065,used,515,1510,Produksi batch kirim 2026-11-13
+MOV-01185,ING-012,2026-11-13,SCH-065,out,41,1469,Pemakaian sampel konten / uji resep internal
+MOV-01186,ING-013,2026-11-11,SCH-065,used,465,3555,Produksi batch kirim 2026-11-13
+MOV-01187,ING-014,2026-11-11,SCH-065,used,56,286,Produksi batch kirim 2026-11-13
+MOV-01188,ING-001,2026-11-14,SCH-066,in,18421,27100,Pembelian rutin supplier bahan baku
+MOV-01189,ING-001,2026-11-15,SCH-066,used,3296,23804,Produksi batch kirim 2026-11-17
+MOV-01190,ING-002,2026-11-15,SCH-066,used,836,5654,Produksi batch kirim 2026-11-17
+MOV-01191,ING-003,2026-11-15,SCH-066,used,786,3153,Produksi batch kirim 2026-11-17
+MOV-01192,ING-004,2026-11-15,SCH-066,used,960,6755,Produksi batch kirim 2026-11-17
+MOV-01193,ING-005,2026-11-15,SCH-066,used,149,2106,Produksi batch kirim 2026-11-17
+MOV-01194,ING-006,2026-11-14,SCH-066,in,5976,8704,Pembelian rutin supplier bahan baku
+MOV-01195,ING-006,2026-11-15,SCH-066,used,865,7839,Produksi batch kirim 2026-11-17
+MOV-01196,ING-007,2026-11-14,SCH-066,in,4433,6205,Pembelian rutin supplier bahan baku
+MOV-01197,ING-007,2026-11-15,SCH-066,used,884,5321,Produksi batch kirim 2026-11-17
+MOV-01198,ING-008,2026-11-15,SCH-066,used,473,4377,Produksi batch kirim 2026-11-17
+MOV-01199,ING-009,2026-11-15,SCH-066,used,805,4978,Produksi batch kirim 2026-11-17
+MOV-01200,ING-010,2026-11-15,SCH-066,used,220,1901,Produksi batch kirim 2026-11-17
+MOV-01201,ING-011,2026-11-15,SCH-066,used,127,975,Produksi batch kirim 2026-11-17
+MOV-01202,ING-011,2026-11-17,SCH-066,waste,6,969,Kerusakan kemasan / tumpah saat persiapan
+MOV-01203,ING-012,2026-11-14,SCH-066,in,3194,4663,Pembelian rutin supplier bahan baku
+MOV-01204,ING-012,2026-11-15,SCH-066,used,401,4262,Produksi batch kirim 2026-11-17
+MOV-01205,ING-013,2026-11-15,SCH-066,used,392,3163,Produksi batch kirim 2026-11-17
+MOV-01206,ING-014,2026-11-15,SCH-066,used,41,245,Produksi batch kirim 2026-11-17
+MOV-01207,ING-001,2026-11-18,SCH-067,used,4285,19519,Produksi batch kirim 2026-11-20
+MOV-01208,ING-002,2026-11-18,SCH-067,used,1186,4468,Produksi batch kirim 2026-11-20
+MOV-01209,ING-003,2026-11-18,SCH-067,used,908,2245,Produksi batch kirim 2026-11-20
+MOV-01210,ING-004,2026-11-18,SCH-067,used,1285,5470,Produksi batch kirim 2026-11-20
+MOV-01211,ING-005,2026-11-18,SCH-067,used,209,1897,Produksi batch kirim 2026-11-20
+MOV-01212,ING-006,2026-11-18,SCH-067,used,1350,6489,Produksi batch kirim 2026-11-20
+MOV-01213,ING-007,2026-11-18,SCH-067,used,1070,4251,Produksi batch kirim 2026-11-20
+MOV-01214,ING-008,2026-11-18,SCH-067,used,650,3727,Produksi batch kirim 2026-11-20
+MOV-01215,ING-009,2026-11-18,SCH-067,used,913,4065,Produksi batch kirim 2026-11-20
+MOV-01216,ING-010,2026-11-18,SCH-067,used,237,1664,Produksi batch kirim 2026-11-20
+MOV-01217,ING-011,2026-11-18,SCH-067,used,155,814,Produksi batch kirim 2026-11-20
+MOV-01218,ING-012,2026-11-18,SCH-067,used,540,3722,Produksi batch kirim 2026-11-20
+MOV-01219,ING-013,2026-11-18,SCH-067,used,429,2734,Produksi batch kirim 2026-11-20
+MOV-01220,ING-014,2026-11-18,SCH-067,used,49,196,Produksi batch kirim 2026-11-20
+MOV-01221,ING-001,2026-11-22,SCH-068,used,3632,15887,Produksi batch kirim 2026-11-24
+MOV-01222,ING-002,2026-11-22,SCH-068,used,965,3503,Produksi batch kirim 2026-11-24
+MOV-01223,ING-003,2026-11-22,SCH-068,used,786,1459,Produksi batch kirim 2026-11-24
+MOV-01224,ING-004,2026-11-22,SCH-068,used,981,4489,Produksi batch kirim 2026-11-24
+MOV-01225,ING-005,2026-11-22,SCH-068,used,177,1720,Produksi batch kirim 2026-11-24
+MOV-01226,ING-005,2026-11-24,SCH-068,out,14,1706,Pemakaian sampel konten / uji resep internal
+MOV-01227,ING-006,2026-11-22,SCH-068,used,1053,5436,Produksi batch kirim 2026-11-24
+MOV-01228,ING-007,2026-11-22,SCH-068,used,806,3445,Produksi batch kirim 2026-11-24
+MOV-01229,ING-008,2026-11-22,SCH-068,used,514,3213,Produksi batch kirim 2026-11-24
+MOV-01230,ING-009,2026-11-22,SCH-068,used,704,3361,Produksi batch kirim 2026-11-24
+MOV-01231,ING-010,2026-11-22,SCH-068,used,190,1474,Produksi batch kirim 2026-11-24
+MOV-01232,ING-011,2026-11-22,SCH-068,used,137,677,Produksi batch kirim 2026-11-24
+MOV-01233,ING-012,2026-11-22,SCH-068,used,408,3314,Produksi batch kirim 2026-11-24
+MOV-01234,ING-013,2026-11-22,SCH-068,used,376,2358,Produksi batch kirim 2026-11-24
+MOV-01235,ING-014,2026-11-22,SCH-068,used,42,154,Produksi batch kirim 2026-11-24
+MOV-01236,ING-001,2026-11-25,SCH-069,used,5187,10700,Produksi batch kirim 2026-11-27
+MOV-01237,ING-002,2026-11-24,SCH-069,in,7321,10824,Pembelian rutin supplier bahan baku
+MOV-01238,ING-002,2026-11-25,SCH-069,used,1374,9450,Produksi batch kirim 2026-11-27
+MOV-01239,ING-003,2026-11-24,SCH-069,in,3176,4635,Pembelian rutin supplier bahan baku
+MOV-01240,ING-003,2026-11-25,SCH-069,used,1113,3522,Produksi batch kirim 2026-11-27
+MOV-01241,ING-003,2026-11-27,SCH-069,waste,112,3410,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01242,ING-004,2026-11-24,SCH-069,in,8731,13220,Pembelian rutin supplier bahan baku
+MOV-01243,ING-004,2026-11-25,SCH-069,used,1693,11527,Produksi batch kirim 2026-11-27
+MOV-01244,ING-004,2026-11-27,SCH-069,out,135,11392,Pemakaian sampel konten / uji resep internal
+MOV-01245,ING-005,2026-11-25,SCH-069,used,236,1470,Produksi batch kirim 2026-11-27
+MOV-01246,ING-006,2026-11-25,SCH-069,used,1531,3905,Produksi batch kirim 2026-11-27
+MOV-01247,ING-006,2026-11-27,SCH-069,waste,106,3799,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01248,ING-007,2026-11-25,SCH-069,used,1373,2072,Produksi batch kirim 2026-11-27
+MOV-01249,ING-007,2026-11-27,SCH-069,waste,145,1927,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01250,ING-008,2026-11-25,SCH-069,used,704,2509,Produksi batch kirim 2026-11-27
+MOV-01251,ING-009,2026-11-24,SCH-069,in,5885,9246,Pembelian rutin supplier bahan baku
+MOV-01252,ING-009,2026-11-25,SCH-069,used,1027,8219,Produksi batch kirim 2026-11-27
+MOV-01253,ING-010,2026-11-25,SCH-069,used,305,1169,Produksi batch kirim 2026-11-27
+MOV-01254,ING-011,2026-11-25,SCH-069,used,198,479,Produksi batch kirim 2026-11-27
+MOV-01255,ING-011,2026-11-27,SCH-069,out,16,463,Pemakaian sampel konten / uji resep internal
+MOV-01256,ING-012,2026-11-25,SCH-069,used,605,2709,Produksi batch kirim 2026-11-27
+MOV-01257,ING-012,2026-11-27,SCH-069,waste,19,2690,Kerusakan kemasan / tumpah saat persiapan
+MOV-01258,ING-013,2026-11-25,SCH-069,used,601,1757,Produksi batch kirim 2026-11-27
+MOV-01259,ING-014,2026-11-25,SCH-069,used,69,85,Produksi batch kirim 2026-11-27
+MOV-01260,ING-001,2026-11-29,SCH-070,used,3780,6920,Produksi batch kirim 2026-12-01
+MOV-01261,ING-002,2026-11-29,SCH-070,used,950,8500,Produksi batch kirim 2026-12-01
+MOV-01262,ING-003,2026-11-29,SCH-070,used,916,2494,Produksi batch kirim 2026-12-01
+MOV-01263,ING-004,2026-11-29,SCH-070,used,1234,10158,Produksi batch kirim 2026-12-01
+MOV-01264,ING-005,2026-11-29,SCH-070,used,206,1264,Produksi batch kirim 2026-12-01
+MOV-01265,ING-006,2026-11-29,SCH-070,used,1155,2644,Produksi batch kirim 2026-12-01
+MOV-01266,ING-006,2026-12-01,SCH-070,waste,165,2479,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01267,ING-007,2026-11-28,SCH-070,in,5913,7840,Pembelian rutin supplier bahan baku
+MOV-01268,ING-007,2026-11-29,SCH-070,used,931,6909,Produksi batch kirim 2026-12-01
+MOV-01269,ING-008,2026-11-29,SCH-070,used,553,1956,Produksi batch kirim 2026-12-01
+MOV-01270,ING-008,2026-12-01,SCH-070,waste,47,1909,Bahan perishable melewati batas kesegaran / over-prep
+MOV-01271,ING-009,2026-11-29,SCH-070,used,852,7367,Produksi batch kirim 2026-12-01
+MOV-01272,ING-010,2026-11-29,SCH-070,used,228,941,Produksi batch kirim 2026-12-01
+MOV-01273,ING-011,2026-11-28,SCH-070,in,868,1331,Pembelian rutin supplier bahan baku
+MOV-01274,ING-011,2026-11-29,SCH-070,used,133,1198,Produksi batch kirim 2026-12-01
+MOV-01275,ING-012,2026-11-29,SCH-070,used,481,2209,Produksi batch kirim 2026-12-01
+MOV-01276,ING-013,2026-11-28,SCH-070,in,2641,4398,Pembelian rutin supplier bahan baku
+MOV-01277,ING-013,2026-11-29,SCH-070,used,454,3944,Produksi batch kirim 2026-12-01
+MOV-01278,ING-014,2026-11-28,SCH-070,in,287,372,Pembelian rutin supplier bahan baku
+MOV-01279,ING-014,2026-11-29,SCH-070,used,43,329,Produksi batch kirim 2026-12-01
+MOV-01280,ING-014,2026-12-01,SCH-070,out,3,326,Pemakaian sampel konten / uji resep internal
+MOV-01281,ING-001,2026-12-01,SCH-071,in,12747,19667,Pembelian rutin supplier bahan baku
+MOV-01282,ING-001,2026-12-02,SCH-071,used,5468,14199,Produksi batch kirim 2026-12-04
+MOV-01283,ING-002,2026-12-02,SCH-071,used,1466,7034,Produksi batch kirim 2026-12-04
+MOV-01284,ING-003,2026-12-02,SCH-071,used,1282,1212,Produksi batch kirim 2026-12-04
+MOV-01285,ING-004,2026-12-02,SCH-071,used,1741,8417,Produksi batch kirim 2026-12-04
+MOV-01286,ING-005,2026-12-02,SCH-071,used,277,987,Produksi batch kirim 2026-12-04
+MOV-01287,ING-005,2026-12-04,SCH-071,waste,11,976,Kerusakan kemasan / tumpah saat persiapan
+MOV-01288,ING-006,2026-12-01,SCH-071,in,5423,7902,Pembelian rutin supplier bahan baku
+MOV-01289,ING-006,2026-12-02,SCH-071,used,1595,6307,Produksi batch kirim 2026-12-04
+MOV-01290,ING-007,2026-12-02,SCH-071,used,1165,5744,Produksi batch kirim 2026-12-04
+MOV-01291,ING-008,2026-12-01,SCH-071,in,4607,6516,Pembelian rutin supplier bahan baku
+MOV-01292,ING-008,2026-12-02,SCH-071,used,735,5781,Produksi batch kirim 2026-12-04
+MOV-01293,ING-009,2026-12-02,SCH-071,used,1208,6159,Produksi batch kirim 2026-12-04
+MOV-01294,ING-010,2026-12-02,SCH-071,used,308,633,Produksi batch kirim 2026-12-04
+MOV-01295,ING-011,2026-12-02,SCH-071,used,198,1000,Produksi batch kirim 2026-12-04
+MOV-01296,ING-012,2026-12-02,SCH-071,used,658,1551,Produksi batch kirim 2026-12-04
+MOV-01297,ING-013,2026-12-02,SCH-071,used,590,3354,Produksi batch kirim 2026-12-04
+MOV-01298,ING-014,2026-12-02,SCH-071,used,63,263,Produksi batch kirim 2026-12-04
+MOV-01299,ING-001,2026-12-06,SCH-072,used,3711,10488,Produksi batch kirim 2026-12-08
+MOV-01300,ING-002,2026-12-06,SCH-072,used,971,6063,Produksi batch kirim 2026-12-08
+MOV-01301,ING-003,2026-12-05,SCH-072,in,2729,3941,Pembelian rutin supplier bahan baku
+MOV-01302,ING-003,2026-12-06,SCH-072,used,791,3150,Produksi batch kirim 2026-12-08
+MOV-01303,ING-004,2026-12-06,SCH-072,used,994,7423,Produksi batch kirim 2026-12-08
+MOV-01304,ING-005,2026-12-06,SCH-072,used,175,801,Produksi batch kirim 2026-12-08
+MOV-01305,ING-006,2026-12-06,SCH-072,used,969,5338,Produksi batch kirim 2026-12-08
+MOV-01306,ING-007,2026-12-06,SCH-072,used,928,4816,Produksi batch kirim 2026-12-08
+MOV-01307,ING-008,2026-12-06,SCH-072,used,511,5270,Produksi batch kirim 2026-12-08
+MOV-01308,ING-009,2026-12-06,SCH-072,used,859,5300,Produksi batch kirim 2026-12-08
+MOV-01309,ING-010,2026-12-05,SCH-072,in,1324,1957,Pembelian rutin supplier bahan baku
+MOV-01310,ING-010,2026-12-06,SCH-072,used,213,1744,Produksi batch kirim 2026-12-08
+MOV-01311,ING-011,2026-12-06,SCH-072,used,144,856,Produksi batch kirim 2026-12-08
+MOV-01312,ING-012,2026-12-05,SCH-072,in,3177,4728,Pembelian rutin supplier bahan baku
+MOV-01313,ING-012,2026-12-06,SCH-072,used,487,4241,Produksi batch kirim 2026-12-08
+MOV-01314,ING-013,2026-12-06,SCH-072,used,406,2948,Produksi batch kirim 2026-12-08
+MOV-01315,ING-013,2026-12-08,SCH-072,out,32,2916,Pemakaian sampel konten / uji resep internal
+MOV-01316,ING-014,2026-12-06,SCH-072,used,49,214,Produksi batch kirim 2026-12-08
+MOV-01317,ING-014,2026-12-08,SCH-072,waste,2,212,Kerusakan kemasan / tumpah saat persiapan

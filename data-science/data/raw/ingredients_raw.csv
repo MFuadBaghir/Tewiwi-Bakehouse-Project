@@ -1,0 +1,15 @@
+ingredient_id,ingredient_name,category,unit,initial_stock,min_stock_threshold,is_perishable
+ING-001,Tepung Protein Tinggi,Dry,gram,25000,5000,False
+ING-002,Tepung Whole Wheat,Dry,gram,10000,2000,False
+ING-003,Sourdough Starter (Ragi Alami),Perishable,gram,4000,1000,True
+ING-004,Gula Pasir,Dry,gram,12000,2500,False
+ING-005,Garam Sea Salt,Dry,gram,3000,500,False
+ING-006,Unsalted Butter,Perishable,gram,8000,2000,True
+ING-007,Cream Cheese,Perishable,gram,7000,1500,True
+ING-008,Selai Blueberry,Perishable,gram,5000,1200,True
+ING-009,Dark Chocolate Couverture,Semi-Perishable,gram,8000,2000,False
+ING-010,Espresso / Kopi Bubuk,Dry,gram,2500,500,False
+ING-011,Bubuk Matcha,Dry,gram,1500,300,False
+ING-012,Cranberry & Walnut,Semi-Perishable,gram,4500,1000,False
+ING-013,Sosis & Abon Sapi,Perishable,gram,4000,1000,True
+ING-014,Box Kemasan & Kartu Ucapan,Packaging,pcs,400,80,False

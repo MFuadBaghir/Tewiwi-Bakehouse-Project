@@ -1,0 +1,7 @@
+schedule_id,delivery_date,day_of_week,prep_deadline_date,max_capacity_pcs,pesanan_confirmed,unit_terisi,omzet_terkonfirmasi,sisa_kapasitas
+SCH-073,2026-12-11,Jumat,2026-12-09,85,29,76,2588000,9
+SCH-074,2026-12-15,Selasa,2026-12-13,65,19,36,1221000,29
+SCH-075,2026-12-18,Jumat,2026-12-16,85,9,26,843000,59
+SCH-076,2026-12-22,Selasa,2026-12-20,65,0,0,0,65
+SCH-077,2026-12-25,Jumat,2026-12-23,85,0,0,0,85
+SCH-078,2026-12-29,Selasa,2026-12-27,65,0,0,0,65

@@ -1,0 +1,144 @@
+{
+  "endpoint": "POST /api/v1/predict-demand",
+  "description": "Kontrak integrasi Inference API prediksi permintaan (terhubung dengan models/demand_model.joblib).",
+  "sample_request": {
+    "target_delivery_date": "2026-12-15",
+    "max_capacity_pcs": 65,
+    "product_ids": null
+  },
+  "sample_response": {
+    "target_delivery_date": "2026-12-15",
+    "day_of_week": "Selasa",
+    "max_capacity_pcs": 65,
+    "label": "perkiraan_model",
+    "disclaimer": "Prediksi dihasilkan oleh model berbasis data sintetis (seed=2026) dan berlabel perkiraan model, bukan pesanan masuk aktual.",
+    "model_version": "demand_model_v1",
+    "selected_model": "Ridge Regression (Tuned)",
+    "baseline_comparison": {
+      "baseline_name": "rolling_mean_4",
+      "baseline_mae": 0.7355,
+      "model_mae": 0.5219,
+      "mae_improvement_pct": 29.04,
+      "model_rmse": 0.6613,
+      "model_r2": 0.7804,
+      "schedule_level_baseline_mae": 7.52,
+      "schedule_level_model_mae": 1.98
+    },
+    "total_predicted_qty": 42,
+    "estimated_capacity_utilization_pct": 64.6,
+    "predictions": [
+      {
+        "product_id": "PRD-003",
+        "product_name": "Blueberry Cheese Crumble",
+        "is_best_seller": true,
+        "predicted_qty": 5,
+        "predicted_qty_raw": 5.14
+      },
+      {
+        "product_id": "PRD-002",
+        "product_name": "Espresso Fudgy Brownies L (10x20)",
+        "is_best_seller": true,
+        "predicted_qty": 5,
+        "predicted_qty_raw": 4.77
+      },
+      {
+        "product_id": "PRD-005",
+        "product_name": "Cranberry Walnut Creamcheese",
+        "is_best_seller": true,
+        "predicted_qty": 4,
+        "predicted_qty_raw": 4.5
+      },
+      {
+        "product_id": "PRD-013",
+        "product_name": "Paket Alit (11 Roti Kecil + 1 Brownies)",
+        "is_best_seller": true,
+        "predicted_qty": 4,
+        "predicted_qty_raw": 4.23
+      },
+      {
+        "product_id": "PRD-011",
+        "product_name": "Country Bread",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.41
+      },
+      {
+        "product_id": "PRD-006",
+        "product_name": "Dusty Choco Hazelnut",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.39
+      },
+      {
+        "product_id": "PRD-004",
+        "product_name": "Korean Garlic Creamcheese",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.29
+      },
+      {
+        "product_id": "PRD-014",
+        "product_name": "Paket Salt Bread (3 pcs)",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.24
+      },
+      {
+        "product_id": "PRD-009",
+        "product_name": "Sosis Abon",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.24
+      },
+      {
+        "product_id": "PRD-001",
+        "product_name": "Espresso Fudgy Brownies S (10x5)",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 2.04
+      },
+      {
+        "product_id": "PRD-010",
+        "product_name": "Shokupan Loaf (Roti Tawar Susu)",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.92
+      },
+      {
+        "product_id": "PRD-007",
+        "product_name": "Choco Classic (Meses)",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.91
+      },
+      {
+        "product_id": "PRD-016",
+        "product_name": "Sea Salt Thin Cookies (4 pcs)",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.76
+      },
+      {
+        "product_id": "PRD-008",
+        "product_name": "Black Matcha",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.71
+      },
+      {
+        "product_id": "PRD-015",
+        "product_name": "Japanesse Hotdog Salt Bread",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.67
+      },
+      {
+        "product_id": "PRD-012",
+        "product_name": "Country Bread Blueberry Cheese",
+        "is_best_seller": false,
+        "predicted_qty": 2,
+        "predicted_qty_raw": 1.65
+      }
+    ]
+  }
+}
