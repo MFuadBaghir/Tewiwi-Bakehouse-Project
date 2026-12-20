@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { ah, ApiError, mapDbError } from '../lib/errors.js';
 import { parse, parseId, text, optionalText, nonNegInt, posInt } from '../lib/validate.js';
 import { costReason, r1 } from '../lib/costs.js';
+import { packagesUsing, rebuildPackageRecipe, rebuildPackagesUsing } from '../lib/packages.js';
 
 const createSchema = z.object({
   name: text('Nama produk', { max: 120 }),
@@ -24,6 +25,24 @@ const recipeQty = z
   .positive('Jumlah bahan harus lebih dari 0')
   .max(1_000_000, 'Jumlah bahan terlalu besar')
   .refine((v) => Math.abs(v * 10000 - Math.round(v * 10000)) < 1e-6, 'Jumlah bahan maksimal 4 angka di belakang koma');
+// Isi paket: jumlah unit produk isi untuk SATU paket. Boleh pecahan (misalnya 0,25 untuk versi mini), maksimal 4 angka di belakang koma.
+const componentQty = z
+  .number({ required_error: 'Jumlah isi wajib diisi', invalid_type_error: 'Jumlah isi harus berupa angka' })
+  .positive('Jumlah isi harus lebih dari 0')
+  .max(1000, 'Jumlah isi terlalu besar')
+  .refine((v) => Math.abs(v * 10000 - Math.round(v * 10000)) < 1e-6, 'Jumlah isi maksimal 4 angka di belakang koma');
+const componentsSchema = z.object({
+  items: z
+    .array(
+      z.object({
+        component_id: z.number({ required_error: 'Produk isi wajib dipilih', invalid_type_error: 'Produk isi tidak valid' }).int().positive('Produk isi tidak valid'),
+        quantity: componentQty,
+      }),
+      { required_error: 'Daftar isi paket wajib diisi', invalid_type_error: 'Daftar isi paket tidak valid' },
+    )
+    .max(30, 'Isi paket maksimal 30 produk'),
+});
+
 const recipeSchema = z.object({
   items: z
     .array(
@@ -38,7 +57,8 @@ const recipeSchema = z.object({
 
 const SELECT = `
   SELECT p.id, p.name, p.category, p.price, p.capacity_units, p.shelf_life_note, p.is_active, p.created_at, p.updated_at,
-         pc.recipe_count, pc.unpriced_count, pc.unit_cost AS material_cost
+         pc.recipe_count, pc.unpriced_count, pc.unit_cost AS material_cost,
+         (SELECT COUNT(*) FROM product_components x WHERE x.package_id = p.id)::int AS component_count
   FROM products p JOIN product_costs pc ON pc.product_id = p.id`;
 
 // Biaya bahan dan margin per unit. Margin hanya dihitung bila resep lengkap dan semua bahan sudah berharga.
@@ -49,6 +69,7 @@ function withCost(row) {
   return {
     ...rest,
     unpriced_count: unpriced,
+    is_package: row.component_count > 0,
     cost_reason: reason,
     cost_complete: complete,
     margin: complete ? row.price - row.material_cost : null,
@@ -74,6 +95,23 @@ async function fetchRecipe(db, id) {
     [id],
   );
   return { product, lines: rows };
+}
+
+// Isi paket: produk isi, jumlah per satu paket, dan perkiraan biayanya (jumlah x biaya bahan produk isi, harga bahan terkini).
+// Biaya paket yang sebenarnya ada di product.material_cost (dihitung dari resep gabungan, jadi bisa beda beberapa rupiah karena pembulatan).
+async function fetchComponents(db, id) {
+  const product = await fetchProduct(db, id);
+  const { rows } = await db.query(
+    `SELECT pc.component_id, p.name, p.is_active, pc.quantity, c.recipe_count, c.unpriced_count, c.unit_cost AS material_cost
+     FROM product_components pc
+     JOIN products p ON p.id = pc.component_id
+     JOIN product_costs c ON c.product_id = pc.component_id
+     WHERE pc.package_id = $1
+     ORDER BY p.name`,
+    [id],
+  );
+  const lines = rows.map((l) => ({ ...l, line_cost: Math.round(l.quantity * l.material_cost) }));
+  return { product, lines };
 }
 
 // Daftar produk beserta biaya bahan dan margin (dipakai halaman Produk dan asisten Tanya Data).
@@ -141,6 +179,10 @@ export default function productsRouter({ db }) {
     '/:id',
     ah(async (req, res) => {
       const id = parseId(req.params.id);
+      const usedIn = await packagesUsing(db, id);
+      if (usedIn.length > 0) {
+        throw new ApiError(409, 'PRODUCT_IN_PACKAGE', `Produk ini masih jadi isi paket ${usedIn.join(', ')}. Keluarkan dulu dari isi paket itu.`);
+      }
       try {
         const { rowCount } = await db.query('DELETE FROM products WHERE id = $1', [id]);
         if (rowCount === 0) throw new ApiError(404, 'PRODUCT_NOT_FOUND', 'Produk tidak ditemukan');
@@ -177,6 +219,18 @@ export default function productsRouter({ db }) {
           rows: [product],
         } = await c.query('SELECT id FROM products WHERE id = $1 FOR UPDATE', [id]);
         if (!product) throw new ApiError(404, 'PRODUCT_NOT_FOUND', 'Produk tidak ditemukan');
+        const {
+          rows: [own],
+        } = await c.query('SELECT COUNT(*)::int AS n FROM product_components WHERE package_id = $1', [id]);
+        if (own.n > 0) {
+          throw new ApiError(409, 'PACKAGE_RECIPE_AUTO', 'Resep paket disusun otomatis dari isi paket. Ubah lewat tombol Isi paket, bukan lewat resep.');
+        }
+        if (ids.length === 0) {
+          const usedIn = await packagesUsing(c, id);
+          if (usedIn.length > 0) {
+            throw new ApiError(409, 'PRODUCT_IN_PACKAGE', `Resep tidak bisa dikosongkan karena produk ini jadi isi paket ${usedIn.join(', ')}. Keluarkan dulu dari isi paket itu.`);
+          }
+        }
         if (ids.length > 0) {
           const { rows: found } = await c.query('SELECT id, name, is_active FROM ingredients WHERE id = ANY($1::int[])', [ids]);
           if (found.length !== ids.length) throw new ApiError(400, 'INGREDIENT_NOT_FOUND', 'Ada bahan pada resep yang tidak ditemukan');
@@ -191,8 +245,72 @@ export default function productsRouter({ db }) {
         for (const it of items) {
           await c.query('INSERT INTO product_ingredients (product_id, ingredient_id, quantity) VALUES ($1, $2, $3)', [id, it.ingredient_id, it.quantity]);
         }
+        // Paket yang memakai produk ini mengikuti resep barunya.
+        await rebuildPackagesUsing(c, id);
       });
       res.json({ data: await fetchRecipe(db, id) });
+    }),
+  );
+
+  // Isi paket: produk lain yang menyusun sebuah paket. Resep paket ikut disusun otomatis dari sini.
+  r.get(
+    '/:id/components',
+    ah(async (req, res) => {
+      res.json({ data: await fetchComponents(db, parseId(req.params.id)) });
+    }),
+  );
+
+  // Mengganti seluruh isi paket sekaligus (daftar kosong menjadikan produk ini bukan paket lagi dan mengosongkan resepnya).
+  r.put(
+    '/:id/components',
+    ah(async (req, res) => {
+      const id = parseId(req.params.id);
+      const { items } = parse(componentsSchema, req.body);
+      const ids = items.map((i) => i.component_id);
+      if (new Set(ids).size !== ids.length) {
+        throw new ApiError(400, 'VALIDATION_ERROR', 'Satu produk hanya boleh muncul sekali di isi paket. Gabungkan jumlahnya.');
+      }
+      if (ids.includes(id)) throw new ApiError(400, 'VALIDATION_ERROR', 'Paket tidak bisa berisi dirinya sendiri');
+      await db.tx(async (c) => {
+        const {
+          rows: [product],
+        } = await c.query('SELECT id, name FROM products WHERE id = $1 FOR UPDATE', [id]);
+        if (!product) throw new ApiError(404, 'PRODUCT_NOT_FOUND', 'Produk tidak ditemukan');
+        const {
+          rows: [had],
+        } = await c.query('SELECT COUNT(*)::int AS n FROM product_components WHERE package_id = $1', [id]);
+        if (ids.length === 0 && had.n === 0) return; // bukan paket dan tetap bukan paket: resep biasa dibiarkan
+
+        if (ids.length > 0) {
+          const usedIn = await packagesUsing(c, id);
+          if (usedIn.length > 0) {
+            throw new ApiError(409, 'PRODUCT_IN_PACKAGE', `${product.name} jadi isi paket ${usedIn.join(', ')}, jadi tidak bisa dijadikan paket. Paket di dalam paket belum didukung.`);
+          }
+          const { rows: found } = await c.query(
+            `SELECT p.id, p.name,
+                    (SELECT COUNT(*) FROM product_components x WHERE x.package_id = p.id)::int AS own_components,
+                    (SELECT COUNT(*) FROM product_ingredients pi WHERE pi.product_id = p.id)::int AS recipe_lines
+             FROM products p WHERE p.id = ANY($1::int[])`,
+            [ids],
+          );
+          if (found.length !== ids.length) throw new ApiError(400, 'PRODUCT_NOT_FOUND', 'Ada produk isi yang tidak ditemukan');
+          const nested = found.filter((f) => f.own_components > 0);
+          if (nested.length > 0) {
+            throw new ApiError(400, 'VALIDATION_ERROR', `Paket tidak bisa dipakai sebagai isi paket lain: ${nested.map((f) => f.name).join(', ')}`);
+          }
+          const noRecipe = found.filter((f) => f.recipe_lines === 0);
+          if (noRecipe.length > 0) {
+            throw new ApiError(400, 'RECIPE_MISSING', `Isi resep dulu untuk: ${noRecipe.map((f) => f.name).join(', ')}. Biaya paket dihitung dari resep produk isinya.`);
+          }
+        }
+
+        await c.query('DELETE FROM product_components WHERE package_id = $1', [id]);
+        for (const it of items) {
+          await c.query('INSERT INTO product_components (package_id, component_id, quantity) VALUES ($1, $2, $3)', [id, it.component_id, it.quantity]);
+        }
+        await rebuildPackageRecipe(c, id);
+      });
+      res.json({ data: await fetchComponents(db, id) });
     }),
   );
 

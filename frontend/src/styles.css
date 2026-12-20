@@ -1066,17 +1066,6 @@ table.table {
     transform: rotate(360deg);
   }
 }
-.future {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  border: 2px dashed var(--cobalt);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  color: var(--royal-dark);
-  background: rgba(230, 241, 251, 0.6);
-}
-
 /* ---------- Login ---------- */
 .login {
   min-height: 100vh;

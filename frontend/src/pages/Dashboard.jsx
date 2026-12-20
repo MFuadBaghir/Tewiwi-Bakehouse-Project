@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle, ChefHat, ClipboardList, Hourglass, PackageX, Sparkles, Wallet } from 'lucide-react';
+import { AlertTriangle, ChefHat, ClipboardList, Hourglass, PackageX, Wallet } from 'lucide-react';
 import { get } from '../api.js';
 import { useFetch } from '../hooks.js';
 import { useAuth } from '../auth.jsx';
@@ -239,13 +239,6 @@ export default function DashboardPage() {
               </ul>
             )}
           </section>
-        </div>
-      </div>
-
-      <div className="future" style={{ marginTop: 24 }}>
-        <Sparkles size={22} aria-hidden="true" />
-        <div>
-          <strong>Tahap berikutnya:</strong> prediksi permintaan per produk dan ringkasan otomatis akan muncul di halaman ini setelah modelnya siap.
         </div>
       </div>
     </>

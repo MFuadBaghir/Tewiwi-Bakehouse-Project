@@ -151,6 +151,19 @@ CREATE TABLE IF NOT EXISTS product_ingredients (
 );
 CREATE INDEX IF NOT EXISTS product_ingredients_ingredient_idx ON product_ingredients (ingredient_id);
 
+-- Isi paket: produk paket (misalnya Paket Alit) terdiri dari beberapa produk lain.
+-- quantity = jumlah unit produk isi untuk SATU paket (boleh pecahan, misalnya 0,25 untuk versi mini).
+-- Resep paket disusun otomatis dari resep produk isinya (lihat src/lib/packages.js), jadi biaya bahan,
+-- kebutuhan bahan di rekap produksi, dan pemakaian stok paket selalu mengikuti produk isinya.
+CREATE TABLE IF NOT EXISTS product_components (
+  package_id   INTEGER NOT NULL REFERENCES products (id) ON DELETE CASCADE,
+  component_id INTEGER NOT NULL REFERENCES products (id) ON DELETE RESTRICT,
+  quantity     NUMERIC(12, 4) NOT NULL CHECK (quantity > 0),
+  PRIMARY KEY (package_id, component_id),
+  CHECK (package_id <> component_id)
+);
+CREATE INDEX IF NOT EXISTS product_components_component_idx ON product_components (component_id);
+
 -- ---------- Harga bahan per tanggal ----------
 -- Harga bahan berubah dari hari ke hari, jadi disimpan sebagai riwayat per tanggal, bukan satu angka.
 -- Sumber harga ada dua:

@@ -9,6 +9,7 @@ import { migrate } from './migrate.js';
 import { addDays, today } from './lib/clock.js';
 import { createOrder, changeStatus } from './lib/orders.js';
 import { generatePayroll } from './lib/payroll.js';
+import { rebuildPackageRecipe } from './lib/packages.js';
 
 const SOFT = 'Soft sourdough: tahan kurang dari 24 jam di suhu ruang dan 3 hari di kulkas (sesuai keterangan form pemesanan).';
 
@@ -71,8 +72,8 @@ const MOVEMENTS = [
 const MANUAL_PRICES = [['Gula pasir', -2, 17500, 'Harga pasar naik (cek warung langganan)']];
 
 // Resep contoh: jumlah bahan untuk SATU unit produk, dalam satuan bahan (kg, liter, atau butir).
-// Angka ini rekaan untuk demo, bukan resep Tewiwi. "Paket Alit" sengaja dikosongkan karena isi paketnya belum dipastikan,
-// sehingga peringatan "resep belum diisi" bisa dilihat dan diisi lewat halaman Produk.
+// Angka ini rekaan untuk demo, bukan resep Tewiwi. Produk paket (Paket Alit) tidak punya resep sendiri:
+// resepnya disusun otomatis dari isi paket di bawah (lihat PACKAGES).
 const SD = 'Starter sourdough (ragi alami)';
 const FLOUR = 'Tepung roti (bread flour)';
 const RECIPES = {
@@ -86,6 +87,22 @@ const RECIPES = {
   'Country Bread': [[FLOUR, 0.6], [SD, 0.12], ['Garam', 0.012]],
   'Espresso Fudgy Brownies (S, 10x5)': [['Dark chocolate', 0.04], ['Mentega', 0.03], ['Gula pasir', 0.04], ['Telur', 0.5], [FLOUR, 0.015], ['Bubuk espresso', 0.002]],
   'Espresso Fudgy Brownies (L, 10x20)': [['Dark chocolate', 0.16], ['Mentega', 0.12], ['Gula pasir', 0.16], ['Telur', 2], [FLOUR, 0.06], ['Bubuk espresso', 0.008]],
+};
+
+// Isi paket (contoh): [nama paket, [[nama produk isi, jumlah produk isi untuk SATU paket], ...]].
+// Menu Tewiwi menyebut Paket Alit = 11 varian roti kecil + espresso brownies. Karena roti mini belum jadi produk sendiri,
+// angkanya didekati dengan 0,4 roti ukuran biasa untuk tiap 6 varian roti di katalog (sekitar 11 roti mini) ditambah 1 brownies S.
+// Ini asumsi demo: ubah lewat tombol "Isi paket" di halaman Produk bila isi sebenarnya berbeda.
+export const PACKAGES = {
+  'Paket Alit (Semua Varian)': [
+    ['Espresso Fudgy Brownies (S, 10x5)', 1],
+    ['Korean Garlic Creamcheese', 0.4],
+    ['Blueberry Cheese Crumble', 0.4],
+    ['Cranberry Walnut Creamcheese', 0.4],
+    ['Dusty Choco Hazelnut', 0.4],
+    ['Salt Bread Original', 0.4],
+    ['Sei Cheese Salt Bread (Sei Sapi + Cheese)', 0.4],
+  ],
 };
 
 function nextDeliveryDates(fromIso, toIso) {
@@ -109,7 +126,7 @@ export async function seed(db, { reset = false } = {}) {
   }
   if (reset) {
     await db.query(
-      'TRUNCATE payroll_entries, employees, product_ingredients, ingredient_prices, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
+      'TRUNCATE payroll_entries, employees, product_components, product_ingredients, ingredient_prices, stock_movements, ingredients, order_items, orders, delivery_schedules, products, users RESTART IDENTITY CASCADE',
     );
   }
 
@@ -228,6 +245,13 @@ export async function seed(db, { reset = false } = {}) {
     for (const [ingredient, quantity] of lines) {
       await db.query('INSERT INTO product_ingredients (product_id, ingredient_id, quantity) VALUES ($1, $2, $3)', [productIds[product], ingredientIds[ingredient], quantity]);
     }
+  }
+  // Paket: isi paket dicatat, lalu resepnya disusun dari resep produk isinya.
+  for (const [pack, parts] of Object.entries(PACKAGES)) {
+    for (const [component, quantity] of parts) {
+      await db.query('INSERT INTO product_components (package_id, component_id, quantity) VALUES ($1, $2, $3)', [productIds[pack], productIds[component], quantity]);
+    }
+    await rebuildPackageRecipe(db, productIds[pack]);
   }
 
   // Karyawan contoh (nama dan angka rekaan, bukan data Tewiwi). Slip bulan lalu sudah dibayar,

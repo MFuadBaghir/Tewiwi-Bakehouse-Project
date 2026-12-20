@@ -1,0 +1,20 @@
+cd backend
+copy .env.example .env      # on Mac/Linux: cp .env.example .env
+npm install
+npm run migrate
+npm run seed
+npm run dev
+
+Open backend/.env and change JWT_SECRET to any long random text.
+DATABASE_URL in .env.example matches the Docker setup. If you installed PostgreSQL yourself, change it to your own user and password, for example postgres://postgres:YOURPASSWORD@localhost:5432/tewiwi.
+The backend is ready when it listens on port 4000. You can check by opening http://localhost:4000/api/health.
+
+cd frontend
+npm install
+npm run dev
+
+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 = Grog API
+
+e85d09011568b137df430b7be8dba8afdf681f4f40879f6d99a12a563f4f117b01c4744771d0cf043c255d7b35103e9c = Secret
+
+JWT

@@ -6,8 +6,14 @@ pg.types.setTypeParser(1082, (v) => v);
 pg.types.setTypeParser(1700, (v) => Number(v));
 pg.types.setTypeParser(20, (v) => Number(v));
 
-export function createPool(connectionString) {
-  return new pg.Pool({ connectionString });
+export function createPool(connectionString, { max } = {}) {
+  const pool = new pg.Pool({ connectionString, ...(max ? { max } : {}) });
+  // Database di hosting gratis (misalnya Neon) bisa memutus koneksi yang menganggur. Tanpa penangan ini,
+  // galat pada koneksi menganggur membuat seluruh proses Node berhenti.
+  pool.on('error', (err) => {
+    console.error(`[db] koneksi menganggur terputus: ${err.message}`);
+  });
+  return pool;
 }
 
 // Pembungkus kecil: query biasa dan transaksi.

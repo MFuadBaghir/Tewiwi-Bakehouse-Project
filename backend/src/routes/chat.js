@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { ah, ApiError } from '../lib/errors.js';
 import { parse } from '../lib/validate.js';
 import { today } from '../lib/clock.js';
-import { LlmError, isConfigured, runToolConversation } from '../lib/llm.js';
+import { DEFAULT_LLM_MODEL, LlmError, isConfigured, runToolConversation } from '../lib/llm.js';
 import { ASSISTANT_NAME, buildSystemPrompt, buildToolset } from '../lib/chatTools.js';
 
 const MAX_MESSAGES = 12;
@@ -63,6 +63,9 @@ export function createChatLimiter({ perMinute, perDay, now = () => Date.now(), d
   };
 }
 
+const MODEL_GONE = /model/i;
+const MODEL_GONE_WORDS = /(does not exist|not found|decommission|deprecat|no access|do not have access)/i;
+
 function toApiError(err) {
   if (!(err instanceof LlmError)) return err;
   switch (err.kind) {
@@ -76,8 +79,17 @@ function toApiError(err) {
       return new ApiError(504, 'CHAT_TIMEOUT', 'Penyedia model terlalu lama menjawab. Coba lagi.');
     case 'network':
       return new ApiError(502, 'CHAT_PROVIDER_UNREACHABLE', 'Server tidak bisa menghubungi penyedia model. Periksa koneksi internet server.');
-    case 'bad_request':
-      return new ApiError(502, 'CHAT_PROVIDER_REJECTED', `Penyedia model menolak permintaan: ${err.message}. Periksa LLM_MODEL di .env backend.`);
+    case 'bad_request': {
+      const detail = String(err.message).replace(/[.\s]+$/, '');
+      if (MODEL_GONE.test(detail) && MODEL_GONE_WORDS.test(detail)) {
+        return new ApiError(
+          502,
+          'CHAT_PROVIDER_REJECTED',
+          `Model AI tidak tersedia untuk kunci ini (${detail}). Groq menghentikan model lama secara berkala, jadi ganti LLM_MODEL di .env backend (contoh: ${DEFAULT_LLM_MODEL}) lalu jalankan ulang backend.`,
+        );
+      }
+      return new ApiError(502, 'CHAT_PROVIDER_REJECTED', `Penyedia model menolak permintaan: ${detail}. Periksa LLM_MODEL di .env backend.`);
+    }
     default:
       return new ApiError(502, 'CHAT_PROVIDER_ERROR', 'Penyedia model sedang bermasalah. Coba lagi sebentar lagi.');
   }

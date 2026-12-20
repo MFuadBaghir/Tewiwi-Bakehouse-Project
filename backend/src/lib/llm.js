@@ -11,6 +11,33 @@ export class LlmError extends Error {
   }
 }
 
+// Model bawaan. Groq sudah mematikan llama-3.3-70b-versatile untuk paket gratis dan developer sejak 16 Agustus 2026
+// (penggantinya yang direkomendasikan Groq: openai/gpt-oss-120b). Daftar model yang tersedia sering berubah,
+// jadi nilai ini bisa diganti lewat LLM_MODEL tanpa mengubah kode.
+export const DEFAULT_LLM_MODEL = 'openai/gpt-oss-120b';
+
+const EFFORTS = new Set(['low', 'medium', 'high']);
+
+// Fungsi murni (mudah diuji): membaca variabel lingkungan dan menghasilkan pengaturan chatbot.
+export function resolveLlmConfig(env = {}) {
+  const model = (env.LLM_MODEL ?? DEFAULT_LLM_MODEL).trim() || DEFAULT_LLM_MODEL;
+  // Model penalar (gpt-oss) menghabiskan token untuk berpikir. Usaha "low" membuat jawaban lebih cepat dan hemat kuota.
+  // Parameter ini hanya dikirim bila ada nilainya, karena model lain bisa menolaknya.
+  const rawEffort = env.LLM_REASONING_EFFORT === undefined ? (model.startsWith('openai/gpt-oss') ? 'low' : '') : String(env.LLM_REASONING_EFFORT).trim().toLowerCase();
+  return {
+    apiKey: (env.LLM_API_KEY ?? env.GROQ_API_KEY ?? '').trim(),
+    baseUrl: (env.LLM_BASE_URL ?? 'https://api.groq.com/openai/v1').trim().replace(/\/+$/, ''),
+    model,
+    reasoningEffort: EFFORTS.has(rawEffort) ? rawEffort : '',
+    timeoutMs: Number(env.LLM_TIMEOUT_MS ?? 25000),
+    maxOutputTokens: Number(env.LLM_MAX_TOKENS ?? 1000),
+    perMinute: Number(env.CHAT_PER_MINUTE ?? 3),
+    perDay: Number(env.CHAT_PER_DAY ?? 40),
+    // Data gaji dan laba bersih tidak dikirim ke penyedia model kecuali owner mengaktifkannya sendiri.
+    includePayroll: (env.CHAT_INCLUDE_PAYROLL ?? 'false').toLowerCase() === 'true',
+  };
+}
+
 export const isConfigured = (llm) => Boolean(llm?.apiKey && llm?.baseUrl && llm?.model);
 
 // Satu panggilan /chat/completions. Mengembalikan pesan assistant (content dan/atau tool_calls).
@@ -20,8 +47,9 @@ export async function chatCompletion(llm, { messages, tools, toolChoice = 'auto'
     model: llm.model,
     messages,
     temperature: 0.2,
-    max_tokens: llm.maxOutputTokens ?? 700,
+    max_tokens: llm.maxOutputTokens ?? 1000,
   };
+  if (llm.reasoningEffort) body.reasoning_effort = llm.reasoningEffort;
   if (tools?.length) {
     body.tools = tools;
     body.tool_choice = toolChoice;

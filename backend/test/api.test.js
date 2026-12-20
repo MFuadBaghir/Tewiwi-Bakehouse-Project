@@ -1237,3 +1237,125 @@ describe('Harga bahan, resep, pesanan, dan gaji saling terhubung', () => {
     assert.equal((await ingredient(lama3.id)).unit_cost, 25_000);
   });
 });
+
+describe('Paket produk (isi paket)', () => {
+  const mkIng = async (body) => (await api('POST', '/api/ingredients', body)).body.data;
+  const setRecipe = (id, items) => api('PUT', `/api/products/${id}/recipe`, { items });
+  const setPack = (id, items) => api('PUT', `/api/products/${id}/components`, { items });
+  const productRow = async (id) => (await api('GET', '/api/products')).body.data.find((p) => p.id === id);
+  const lineOf = (id, q) => ({ component_id: id, quantity: q });
+  let tepung;
+  let gula;
+  let a;
+  let b;
+  let paket;
+
+  it('biaya dan resep paket disusun dari resep produk isinya', async () => {
+    tepung = await mkIng({ name: 'Tepung Paket', unit: 'kg', initial_stock: 50, unit_cost: 10_000 });
+    gula = await mkIng({ name: 'Gula Paket', unit: 'kg', initial_stock: 50, unit_cost: 20_000 });
+    a = await mkProduct('Roti Isi A', 20_000);
+    b = await mkProduct('Roti Isi B', 25_000);
+    paket = await mkProduct('Paket Uji', 50_000, { category: 'Paket' });
+    assert.equal(paket.is_package, false);
+    assert.equal(paket.cost_reason, 'tanpa_resep');
+
+    // Produk isi harus punya resep dulu, supaya biaya paket tidak diam-diam kurang.
+    const early = await setPack(paket.id, [lineOf(a.id, 1)]);
+    assert.equal(early.status, 400);
+    assert.equal(early.body.error.code, 'RECIPE_MISSING');
+
+    assert.equal((await setRecipe(a.id, [{ ingredient_id: tepung.id, quantity: 0.1 }])).status, 200); // 1.000
+    assert.equal((await setRecipe(b.id, [{ ingredient_id: tepung.id, quantity: 0.2 }, { ingredient_id: gula.id, quantity: 0.05 }])).status, 200); // 2.000 + 1.000
+
+    const saved = await setPack(paket.id, [lineOf(a.id, 1), lineOf(b.id, 0.5)]);
+    assert.equal(saved.status, 200);
+    assert.equal(saved.body.data.lines.length, 2);
+    // tepung 0,1 + 0,5 x 0,2 = 0,2 kg (2.000); gula 0,5 x 0,05 = 0,025 kg (500)
+    const row = await productRow(paket.id);
+    assert.equal(row.is_package, true);
+    assert.equal(row.component_count, 2);
+    assert.equal(row.recipe_count, 2);
+    assert.equal(row.material_cost, 2_500);
+    assert.equal(row.cost_complete, true);
+    assert.equal(row.margin, 47_500);
+
+    // Resep produk isi berubah, biaya paket ikut berubah (tepung B jadi 0,4: 0,1 + 0,2 = 0,3 kg).
+    assert.equal((await setRecipe(b.id, [{ ingredient_id: tepung.id, quantity: 0.4 }, { ingredient_id: gula.id, quantity: 0.05 }])).status, 200);
+    assert.equal((await productRow(paket.id)).material_cost, 3_500);
+  });
+
+  it('menolak isi paket yang salah dan menjaga resep paket tetap otomatis', async () => {
+    assert.equal((await setPack(paket.id, [lineOf(paket.id, 1)])).status, 400, 'tidak boleh berisi dirinya sendiri');
+    assert.equal((await setPack(paket.id, [lineOf(a.id, 1), lineOf(a.id, 2)])).status, 400, 'produk isi tidak boleh ganda');
+    assert.equal((await setPack(paket.id, [lineOf(a.id, 0)])).status, 400);
+    assert.equal((await setPack(paket.id, [lineOf(a.id, 0.00001)])).status, 400, 'maksimal 4 angka di belakang koma');
+    assert.equal((await setPack(paket.id, [lineOf(999_999, 1)])).body.error.code, 'PRODUCT_NOT_FOUND');
+    assert.equal((await api('PUT', `/api/products/${paket.id}/components`, {})).status, 400);
+    assert.equal((await setPack(999_999, [])).status, 404);
+    assert.equal((await api('GET', '/api/products/999999/components')).status, 404);
+
+    const paket2 = await mkProduct('Paket Uji 2', 40_000, { category: 'Paket' });
+    assert.equal((await setPack(paket2.id, [lineOf(paket.id, 1)])).status, 400, 'paket tidak bisa jadi isi paket lain');
+    assert.equal((await setPack(a.id, [lineOf(b.id, 1)])).body.error.code, 'PRODUCT_IN_PACKAGE', 'produk isi tidak bisa dijadikan paket');
+
+    const noRecipe = await mkProduct('Roti Isi Tanpa Resep', 10_000);
+    assert.equal((await setPack(paket.id, [lineOf(noRecipe.id, 1)])).body.error.code, 'RECIPE_MISSING');
+    assert.equal((await productRow(paket.id)).material_cost, 3_500, 'isi paket lama tidak berubah bila simpan gagal');
+
+    // Resep paket tidak diketik manual; resep produk isi tidak boleh dikosongkan; produk isi tidak boleh dihapus.
+    assert.equal((await setRecipe(paket.id, [{ ingredient_id: tepung.id, quantity: 1 }])).body.error.code, 'PACKAGE_RECIPE_AUTO');
+    assert.equal((await setRecipe(b.id, [])).body.error.code, 'PRODUCT_IN_PACKAGE');
+    const del = await api('DELETE', `/api/products/${b.id}`);
+    assert.equal(del.status, 409);
+    assert.equal(del.body.error.code, 'PRODUCT_IN_PACKAGE');
+
+    // Mengosongkan isi pada produk biasa tidak menghapus resepnya sendiri.
+    const solo = await mkProduct('Roti Isi Solo', 15_000);
+    await setRecipe(solo.id, [{ ingredient_id: tepung.id, quantity: 0.3 }]);
+    assert.equal((await setPack(solo.id, [])).status, 200);
+    assert.equal((await productRow(solo.id)).recipe_count, 1);
+  });
+
+  it('pesanan paket mengalir ke omzet, biaya bahan, dan kebutuhan bahan tanpa peringatan resep kosong', async () => {
+    const s = await mkSchedule('2029-05-15', 100);
+    const order = await mkOrder(s.id, [{ product_id: paket.id, quantity: 2 }], { status: 'terkonfirmasi' });
+    assert.equal(order.status, 201);
+
+    const rev = (await api('GET', '/api/revenue?from=2029-05-15&to=2029-05-15')).body.data;
+    assert.equal(rev.estimated_revenue, 100_000);
+    assert.equal(rev.material_cost, 7_000);
+    assert.equal(rev.cost_coverage.complete, true);
+    assert.deepEqual(rev.cost_coverage.incomplete_products, []);
+
+    const recap = (await api('GET', '/api/production?date=2029-05-15')).body.data;
+    const need = (id) => recap.needs.ingredients.find((i) => i.ingredient_id === id);
+    assert.equal(need(tepung.id).needed, 0.6);
+    assert.equal(need(gula.id).needed, 0.05);
+    assert.deepEqual(recap.needs.incomplete_products, []);
+  });
+
+  it('mengosongkan isi paket mengembalikan produk menjadi non-paket dan menghapus paket ikut menghapus isinya', async () => {
+    const temp = await mkProduct('Paket Sementara', 30_000, { category: 'Paket' });
+    assert.equal((await setPack(temp.id, [lineOf(a.id, 2)])).status, 200);
+    assert.equal((await productRow(temp.id)).recipe_count, 1);
+    assert.equal((await setPack(temp.id, [])).status, 200);
+    const cleared = await productRow(temp.id);
+    assert.equal(cleared.is_package, false);
+    assert.equal(cleared.recipe_count, 0);
+
+    assert.equal((await setPack(temp.id, [lineOf(a.id, 1)])).status, 200);
+    assert.equal((await api('DELETE', `/api/products/${temp.id}`)).status, 204);
+    const { rows } = await db.query('SELECT COUNT(*)::int AS n FROM product_components WHERE package_id = $1', [temp.id]);
+    assert.equal(rows[0].n, 0);
+  });
+});
+
+describe('Pool database', () => {
+  it('punya penangan galat untuk koneksi menganggur agar proses tidak berhenti saat database hosting memutus koneksi', async () => {
+    const pool = createPool('postgres://u:p@127.0.0.1:1/x');
+    assert.ok(pool.listenerCount('error') >= 1);
+    // Galat pada koneksi menganggur tidak boleh melempar.
+    assert.doesNotThrow(() => pool.emit('error', new Error('terminating connection due to administrator command')));
+    await pool.end();
+  });
+});

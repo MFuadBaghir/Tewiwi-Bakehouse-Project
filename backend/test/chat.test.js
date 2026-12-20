@@ -10,7 +10,7 @@ import { migrate } from '../src/migrate.js';
 import { createApp } from '../src/app.js';
 import { setToday } from '../src/lib/clock.js';
 import { createChatLimiter } from '../src/routes/chat.js';
-import { plainText, cleanContent } from '../src/lib/llm.js';
+import { plainText, cleanContent, resolveLlmConfig, DEFAULT_LLM_MODEL } from '../src/lib/llm.js';
 import { availableTools, rp } from '../src/lib/chatTools.js';
 
 const url = process.env.TEST_DATABASE_URL;
@@ -590,6 +590,51 @@ describe('Chatbot: pembatas laju dan galat penyedia model', () => {
     assert.equal((await ask('hai')).body.error.code, 'CHAT_PROVIDER_ERROR');
     mock.queue.push({ json: { choices: [{ message: { role: 'assistant', content: '<think>mikir</think>' } }] } });
     assert.equal((await ask('hai')).body.error.code, 'CHAT_PROVIDER_ERROR', 'jawaban yang hanya berisi proses berpikir dianggap kosong');
+  });
+
+  it('model bawaan adalah pengganti resmi Groq, dan reasoning_effort hanya dikirim bila ada nilainya', async () => {
+    const d = resolveLlmConfig({ LLM_API_KEY: '  kunci-uji  ' });
+    assert.equal(DEFAULT_LLM_MODEL, 'openai/gpt-oss-120b');
+    assert.equal(d.model, 'openai/gpt-oss-120b');
+    assert.equal(d.apiKey, 'kunci-uji');
+    assert.equal(d.reasoningEffort, 'low', 'model gpt-oss diberi usaha berpikir rendah agar hemat token dan cepat');
+    assert.equal(d.maxOutputTokens, 1000);
+    assert.equal(d.baseUrl, 'https://api.groq.com/openai/v1');
+    assert.equal(resolveLlmConfig({ LLM_MODEL: 'qwen/qwen3.8-27b' }).reasoningEffort, '', 'model lain tidak diberi parameter yang mungkin ditolak');
+    assert.equal(resolveLlmConfig({ LLM_REASONING_EFFORT: 'HIGH' }).reasoningEffort, 'high');
+    assert.equal(resolveLlmConfig({ LLM_REASONING_EFFORT: 'none' }).reasoningEffort, '', 'nilai yang tidak dikenal diabaikan');
+    assert.equal(resolveLlmConfig({ LLM_REASONING_EFFORT: '' }).reasoningEffort, '', 'dikosongkan berarti tidak dikirim');
+    assert.equal(resolveLlmConfig({ LLM_MODEL: '   ' }).model, DEFAULT_LLM_MODEL);
+
+    // Yang benar-benar dikirim ke penyedia model.
+    mock.reset();
+    mock.queue.push(reply('Halo!'));
+    const withEffort = await startApp({ ...llmOk(), model: 'openai/gpt-oss-120b', reasoningEffort: 'low' });
+    assert.equal((await ask('hai', { baseUrl: withEffort })).status, 200);
+    assert.equal(mock.requests[0].body.model, 'openai/gpt-oss-120b');
+    assert.equal(mock.requests[0].body.reasoning_effort, 'low');
+
+    mock.reset();
+    mock.queue.push(reply('Halo!'));
+    assert.equal((await ask('hai')).status, 200);
+    assert.equal('reasoning_effort' in mock.requests[0].body, false);
+  });
+
+  it('model yang sudah dihentikan Groq menghasilkan petunjuk yang bisa langsung dikerjakan', async () => {
+    mock.queue.push(failure(404, { message: 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', code: 'model_not_found' }));
+    const gone = await ask('hai');
+    assert.equal(gone.status, 502);
+    assert.equal(gone.body.error.code, 'CHAT_PROVIDER_REJECTED');
+    assert.match(gone.body.error.message, /llama-3\.3-70b-versatile/);
+    assert.match(gone.body.error.message, /LLM_MODEL/);
+    assert.match(gone.body.error.message, /openai\/gpt-oss-120b/);
+    assert.equal(gone.body.error.message.includes('..'), false, 'tidak ada titik ganda');
+
+    // Penolakan lain tetap memakai pesan umum.
+    mock.queue.push(failure(400, { message: 'messages must not be empty' }));
+    const generic = await ask('hai');
+    assert.equal(generic.body.error.code, 'CHAT_PROVIDER_REJECTED');
+    assert.match(generic.body.error.message, /^Penyedia model menolak permintaan: messages must not be empty\. Periksa LLM_MODEL/);
   });
 
   it('tool_use_failed dari Groq dicoba ulang sekali, dan gagal dua kali menjadi galat', async () => {
